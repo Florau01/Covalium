@@ -1,0 +1,1514 @@
+{
+"méthane": [
+"VNWKTOKETHGBQD-UHFFFAOYSA-N"
+],
+"éthane": [
+"OTMSDBZUPAUEDD-UHFFFAOYSA-N"
+],
+"propane": [
+"ATUOYWHBWRKTHZ-UHFFFAOYSA-N"
+],
+"butane": [
+"IJDNQMDRQITEOD-UHFFFAOYSA-N"
+],
+"2-méthylpropane": [
+"NNPPMTNAJDCUHE-UHFFFAOYSA-N"
+],
+"pentane": [
+"OFBQJSOFQDEBGM-UHFFFAOYSA-N"
+],
+"2-méthylbutane": [
+"QWTDNUCVQCZILF-UHFFFAOYSA-N"
+],
+"2,2-diméthylpropane": [
+"CRSOQBOWXPBRES-UHFFFAOYSA-N"
+],
+"hexane": [
+"VLKZOEOYAKHREP-UHFFFAOYSA-N"
+],
+"heptane": [
+"IMNFDUFMRHMDMM-UHFFFAOYSA-N"
+],
+"octane": [
+"TVMXDCGIABBOFY-UHFFFAOYSA-N"
+],
+"2,2,4-triméthylpentane": [
+"NHTMVDHEPJAVLT-UHFFFAOYSA-N"
+],
+"nonane": [
+"BKIMMITUMNQMOS-UHFFFAOYSA-N"
+],
+"décane": [
+"DIOQZVSQGTUSAI-UHFFFAOYSA-N"
+],
+"dodécane": [
+"SNRUBQQJIBEYMU-UHFFFAOYSA-N"
+],
+"éthène": [
+"VGGSQFUCUMXWEO-UHFFFAOYSA-N"
+],
+"propène": [
+"QQONPFPTGQHPMA-UHFFFAOYSA-N"
+],
+"but-1-ène": [
+"VXNZUUAINFGPBY-UHFFFAOYSA-N"
+],
+"(E)-but-2-ène": [
+"IAQRGUVFOMOMEM-ONEGZZNKSA-N"
+],
+"(Z)-but-2-ène": [
+"IAQRGUVFOMOMEM-ARJAWSKDSA-N"
+],
+"2-méthylpropène": [
+"VQTUBCCKSQIDNK-UHFFFAOYSA-N"
+],
+"pent-1-ène": [
+"YWAKXRMUMFPDSH-UHFFFAOYSA-N"
+],
+"hex-1-ène": [
+"LIKMAJRDDDTEIG-UHFFFAOYSA-N"
+],
+"oct-1-ène": [
+"KWKAKUADMBZCLK-UHFFFAOYSA-N"
+],
+"2-méthylbut-2-ène": [
+"BKOOMYPCSUNDGP-UHFFFAOYSA-N"
+],
+"buta-1,3-diène": [
+"KAKZBPTYRLMSJV-UHFFFAOYSA-N"
+],
+"2-méthylbuta-1,3-diène": [
+"RRHGJUQNOFWUDK-UHFFFAOYSA-N"
+],
+"éthyne": [
+"HSFWRNGVRCDJHI-UHFFFAOYSA-N"
+],
+"propyne": [
+"MWWATHDPGQKSAR-UHFFFAOYSA-N"
+],
+"but-2-yne": [
+"XNMQEEKYCVKGBD-UHFFFAOYSA-N"
+],
+"hex-1-yne": [
+"CGHIBGNXEGJPQZ-UHFFFAOYSA-N"
+],
+"phényléthyne": [
+"UEXCJVNBTNXOEH-UHFFFAOYSA-N"
+],
+"cyclopropane": [
+"LVZWSLJZHVFIQJ-UHFFFAOYSA-N"
+],
+"cyclobutane": [
+"PMPVIKIVABFJJI-UHFFFAOYSA-N"
+],
+"cyclopentane": [
+"RGSFGYAAUTVSQA-UHFFFAOYSA-N"
+],
+"cyclohexane": [
+"XDTMQSROBMDMFD-UHFFFAOYSA-N"
+],
+"cycloheptane": [
+"DMEGYFMYUHOHGS-UHFFFAOYSA-N"
+],
+"cyclooctane": [
+"WJTCGQSWYFHTAC-UHFFFAOYSA-N"
+],
+"méthylcyclohexane": [
+"UAEPNZWRGJTJPN-UHFFFAOYSA-N"
+],
+"cyclopentène": [
+"LPIQUOYDBNQMRZ-UHFFFAOYSA-N"
+],
+"cyclohexène": [
+"HGCIXCUEYOPUTN-UHFFFAOYSA-N"
+],
+"cyclopenta-1,3-diène": [
+"ZSWFCLXCOIISFI-UHFFFAOYSA-N"
+],
+"cyclohexa-1,3-diène": [
+"MGNZXYYWBUKAII-UHFFFAOYSA-N"
+],
+"norbornène": [
+"JFNLZVQOOSMTJK-UHFFFAOYSA-N"
+],
+"norbornane": [
+"UMRZSTCPUPJPOJ-UHFFFAOYSA-N"
+],
+"adamantane": [
+"ORILYTVJVMAKLC-UHFFFAOYSA-N"
+],
+"benzène": [
+"UHOVQNZJYSORNB-UHFFFAOYSA-N"
+],
+"toluène": [
+"YXFVVABEGXRONW-UHFFFAOYSA-N"
+],
+"o-xylène": [
+"CTQNGGLPUBDAKN-UHFFFAOYSA-N"
+],
+"m-xylène": [
+"IVSZLXZYQVIEFR-UHFFFAOYSA-N"
+],
+"p-xylène": [
+"URLKBWYHVLBVBO-UHFFFAOYSA-N"
+],
+"mésitylène": [
+"AUHZEENZYGFFBQ-UHFFFAOYSA-N"
+],
+"éthylbenzène": [
+"YNQLUTRBYVCPMQ-UHFFFAOYSA-N"
+],
+"cumène": [
+"RWGFKTVRMDUZSP-UHFFFAOYSA-N"
+],
+"tert-butylbenzène": [
+"YTZKOQUCBOVLHL-UHFFFAOYSA-N"
+],
+"styrène": [
+"PPBRXRYQALVLMV-UHFFFAOYSA-N"
+],
+"biphényle": [
+"ZUOUZKKEUPVFJK-UHFFFAOYSA-N"
+],
+"naphtalène": [
+"UFWIBTONFRDIAS-UHFFFAOYSA-N"
+],
+"anthracène": [
+"MWPLVEDNUUSJAV-UHFFFAOYSA-N"
+],
+"phénanthrène": [
+"YNPNZTXNASCQKK-UHFFFAOYSA-N"
+],
+"pyrène": [
+"BBEAQIROQSPTKN-UHFFFAOYSA-N"
+],
+"(E)-stilbène": [
+"PJANXHGTPQOBST-VAWYXSNFSA-N"
+],
+"(Z)-stilbène": [
+"PJANXHGTPQOBST-QXMHVHEDSA-N"
+],
+"diphénylméthane": [
+"CZZYITDELCSZES-UHFFFAOYSA-N"
+],
+"triphénylméthane": [
+"AAAQKTZKLRYKHR-UHFFFAOYSA-N"
+],
+"nitrobenzène": [
+"LQNUZADURLCDLV-UHFFFAOYSA-N"
+],
+"1,3-dinitrobenzène": [
+"WDCYWAQPCXBPJA-UHFFFAOYSA-N"
+],
+"4-nitrotoluène": [
+"ZPTVNYMJQHSSEA-UHFFFAOYSA-N"
+],
+"2-nitrotoluène": [
+"PLAZTCDQAHEYBI-UHFFFAOYSA-N"
+],
+"dichlorométhane": [
+"YMWUJEATGCHHMB-UHFFFAOYSA-N"
+],
+"chloroforme": [
+"HEDRZPFGACZZDS-UHFFFAOYSA-N"
+],
+"tétrachlorométhane": [
+"VZGDMQKNWNREIO-UHFFFAOYSA-N"
+],
+"1,2-dichloroéthane": [
+"WSLDOOZREJYCGB-UHFFFAOYSA-N"
+],
+"iodométhane": [
+"INQOMBQAUSQDDS-UHFFFAOYSA-N"
+],
+"bromoéthane": [
+"RDHPKYGYEGBMSE-UHFFFAOYSA-N"
+],
+"iodoéthane": [
+"HVTICUPFWKNHNG-UHFFFAOYSA-N"
+],
+"1-chlorobutane": [
+"VFWCMGCRMGJXDK-UHFFFAOYSA-N"
+],
+"1-bromobutane": [
+"MPPPKRYCTPRNTB-UHFFFAOYSA-N"
+],
+"2-bromobutane": [
+"UPSXAPQYNGXVBF-UHFFFAOYSA-N"
+],
+"1-iodobutane": [
+"KMGBZBJJOKUPIA-UHFFFAOYSA-N"
+],
+"2-chloro-2-méthylpropane": [
+"NBRKLOOSMBRFMH-UHFFFAOYSA-N"
+],
+"2-bromo-2-méthylpropane": [
+"RKSOPLXZQNSWAS-UHFFFAOYSA-N"
+],
+"2-bromopropane": [
+"NAMYKGVDVNBCFQ-UHFFFAOYSA-N"
+],
+"1-bromopropane": [
+"CYNYIHKIEHGYOZ-UHFFFAOYSA-N"
+],
+"3-bromoprop-1-ène": [
+"BHELZAPQIKSEDF-UHFFFAOYSA-N"
+],
+"3-chloroprop-1-ène": [
+"OSDWBNJEKMUWAV-UHFFFAOYSA-N"
+],
+"chlorométhylbenzène": [
+"KCXMKQUNVWSEMD-UHFFFAOYSA-N"
+],
+"bromométhylbenzène": [
+"AGEZXYOZHKGVCM-UHFFFAOYSA-N"
+],
+"bromocyclohexane": [
+"AQNQQHJNRPDOQV-UHFFFAOYSA-N"
+],
+"chlorocyclohexane": [
+"UNFUYWDGSFDHCW-UHFFFAOYSA-N"
+],
+"1,2-dibromoéthane": [
+"PAAZPARNPHGIKF-UHFFFAOYSA-N"
+],
+"fluorobenzène": [
+"PYLWMHQQBFSUBP-UHFFFAOYSA-N"
+],
+"chlorobenzène": [
+"MVPPADPHJFYWMZ-UHFFFAOYSA-N"
+],
+"bromobenzène": [
+"QARVLSVVCXYDNA-UHFFFAOYSA-N"
+],
+"iodobenzène": [
+"SNHMUERNLJLMHN-UHFFFAOYSA-N"
+],
+"4-bromotoluène": [
+"ZBTMRBYMKUEVEU-UHFFFAOYSA-N"
+],
+"1-chloro-2,4-dinitrobenzène": [
+"VYZAHLCBVHPDDF-UHFFFAOYSA-N"
+],
+"iodoforme": [
+"OKJPEAGHQZHRQV-UHFFFAOYSA-N"
+],
+"méthanol": [
+"OKKJLVBELUTLKV-UHFFFAOYSA-N"
+],
+"éthanol": [
+"LFQSCWFLJHTTHZ-UHFFFAOYSA-N"
+],
+"propan-1-ol": [
+"BDERNNFJNOPAEC-UHFFFAOYSA-N"
+],
+"propan-2-ol": [
+"KFZMGEQAYNKOFK-UHFFFAOYSA-N"
+],
+"butan-1-ol": [
+"LRHPLDYGYMQRHN-UHFFFAOYSA-N"
+],
+"butan-2-ol": [
+"BTANRVKWQNVYAZ-UHFFFAOYSA-N"
+],
+"(R)-butan-2-ol": [
+"BTANRVKWQNVYAZ-SCSAIBSYSA-N"
+],
+"(S)-butan-2-ol": [
+"BTANRVKWQNVYAZ-BYPYZUCNSA-N"
+],
+"2-méthylpropan-1-ol": [
+"ZXEKIIBDNHEJCQ-UHFFFAOYSA-N"
+],
+"2-méthylpropan-2-ol": [
+"DKGAVHZHDRPRBM-UHFFFAOYSA-N"
+],
+"pentan-1-ol": [
+"AMQJEAYHLZJPGS-UHFFFAOYSA-N"
+],
+"3-méthylbutan-1-ol": [
+"PHTQWCKDNZKARW-UHFFFAOYSA-N"
+],
+"2-méthylbutan-2-ol": [
+"MSXVEPNJUHWQHW-UHFFFAOYSA-N"
+],
+"hexan-1-ol": [
+"ZSIAUFGUXNUGDI-UHFFFAOYSA-N"
+],
+"octan-1-ol": [
+"KBPLFHHGFOOTCA-UHFFFAOYSA-N"
+],
+"octan-2-ol": [
+"SJWFXCIHNDVPSH-UHFFFAOYSA-N"
+],
+"prop-2-én-1-ol": [
+"XXROGKLTLUQVRX-UHFFFAOYSA-N"
+],
+"prop-2-yn-1-ol": [
+"TVDSBUOJIPERQY-UHFFFAOYSA-N"
+],
+"cyclopentanol": [
+"XCIXKGXIYUWCLL-UHFFFAOYSA-N"
+],
+"cyclohexanol": [
+"HPXRVTGHNJAIIH-UHFFFAOYSA-N"
+],
+"1-méthylcyclohexan-1-ol": [
+"VTBOTOBFGSVRMA-UHFFFAOYSA-N"
+],
+"phénylméthanol": [
+"WVDDGKGOMKODPV-UHFFFAOYSA-N"
+],
+"2-phényléthanol": [
+"WRMNZCZEMHIOCP-UHFFFAOYSA-N"
+],
+"1-phényléthanol": [
+"WAPNOHKVXSQRPX-UHFFFAOYSA-N"
+],
+"diphénylméthanol": [
+"QILSFLSDHQAZET-UHFFFAOYSA-N"
+],
+"triphénylméthanol": [
+"LZTRCELOJRDYMQ-UHFFFAOYSA-N"
+],
+"éthane-1,2-diol": [
+"LYCAIKOWRPUZTN-UHFFFAOYSA-N"
+],
+"propane-1,2-diol": [
+"DNIAPMSPPWPWGF-UHFFFAOYSA-N"
+],
+"propane-1,3-diol": [
+"YPFDHNVEDLHUCE-UHFFFAOYSA-N"
+],
+"propane-1,2,3-triol": [
+"PEDCQBHIVMGVHV-UHFFFAOYSA-N"
+],
+"butane-1,4-diol": [
+"WERYXYBDKMZEQL-UHFFFAOYSA-N"
+],
+"2,3-diméthylbutane-2,3-diol": [
+"IVDFJHOHABJVEH-UHFFFAOYSA-N"
+],
+"phénol": [
+"ISWSIDIOOBJBQZ-UHFFFAOYSA-N"
+],
+"2-méthylphénol": [
+"QWVGKYWNOKOFNN-UHFFFAOYSA-N"
+],
+"4-méthylphénol": [
+"IWDCLRJOBJJRNH-UHFFFAOYSA-N"
+],
+"4-nitrophénol": [
+"BTJIUGUIPKRLHP-UHFFFAOYSA-N"
+],
+"2-nitrophénol": [
+"IQUPABOKLQSFBK-UHFFFAOYSA-N"
+],
+"2,4,6-trinitrophénol": [
+"OXNIZHLAWKMVMX-UHFFFAOYSA-N"
+],
+"catéchol": [
+"YCIMNLLNPGFGHC-UHFFFAOYSA-N"
+],
+"résorcinol": [
+"GHMLBKRAJCXXBS-UHFFFAOYSA-N"
+],
+"hydroquinone": [
+"QIGBRXMKCJKVMJ-UHFFFAOYSA-N"
+],
+"naphtalén-1-ol": [
+"KJCVRFUGPWSIIH-UHFFFAOYSA-N"
+],
+"naphtalén-2-ol": [
+"JWAZRIHNYRIHIV-UHFFFAOYSA-N"
+],
+"gaïacol": [
+"LHGVFZTZFXWLCP-UHFFFAOYSA-N"
+],
+"BHT": [
+"NLZUEZXRPGMBCV-UHFFFAOYSA-N"
+],
+"thymol": [
+"MGSRCZKZVOBKFT-UHFFFAOYSA-N"
+],
+"carvacrol": [
+"RECUKUPTGUEGMW-UHFFFAOYSA-N"
+],
+"bisphénol A": [
+"IISBACLAFKSPIT-UHFFFAOYSA-N"
+],
+"éther diéthylique": [
+"RTZKZFJDLAIYFH-UHFFFAOYSA-N"
+],
+"MTBE": [
+"BZLVMXJERCGZMT-UHFFFAOYSA-N"
+],
+"tétrahydrofurane": [
+"WYURNTSHIVDZCO-UHFFFAOYSA-N"
+],
+"1,4-dioxane": [
+"RYHBNJHYFVUHQT-UHFFFAOYSA-N"
+],
+"1,2-diméthoxyéthane": [
+"XTHFKEDIFFGKHM-UHFFFAOYSA-N"
+],
+"anisole": [
+"RDOXTESZEPMUJZ-UHFFFAOYSA-N"
+],
+"phénétole": [
+"DLRJIFUOBPOJNS-UHFFFAOYSA-N"
+],
+"oxyde de diphényle": [
+"USIUVYZYUHIAEV-UHFFFAOYSA-N"
+],
+"oxirane": [
+"IAYPIBMASNFSPL-UHFFFAOYSA-N"
+],
+"2-méthyloxirane": [
+"GOOHAUXETOMSMM-UHFFFAOYSA-N"
+],
+"2-phényloxirane": [
+"AWMVMTVKBNGEAK-UHFFFAOYSA-N"
+],
+"7-oxabicyclo[4.1.0]heptane": [
+"ZWAJLVLEBYIOTI-UHFFFAOYSA-N"
+],
+"3,4-dihydro-2H-pyrane": [
+"BUDQDWGNQVEFAC-UHFFFAOYSA-N"
+],
+"18-couronne-6": [
+"XEZNGIUYQVAUSS-UHFFFAOYSA-N"
+],
+"méthanal": [
+"WSFSSNUMVMOOMR-UHFFFAOYSA-N"
+],
+"éthanal": [
+"IKHGUXGNUITLKF-UHFFFAOYSA-N"
+],
+"propanal": [
+"NBBJYMSMWIIQGU-UHFFFAOYSA-N"
+],
+"butanal": [
+"ZTQSAGDEMFDKMZ-UHFFFAOYSA-N"
+],
+"2-méthylpropanal": [
+"AMIMRNSIRUDHCM-UHFFFAOYSA-N"
+],
+"prop-2-énal": [
+"HGINCPLSRVDWNT-UHFFFAOYSA-N"
+],
+"(E)-but-2-énal": [
+"MLUCVPSAIODCQM-NSCUHMNNSA-N"
+],
+"benzaldéhyde": [
+"HUMNYLRZRPPJDN-UHFFFAOYSA-N"
+],
+"4-méthoxybenzaldéhyde": [
+"ZRSNZINYAWTAHE-UHFFFAOYSA-N"
+],
+"4-nitrobenzaldéhyde": [
+"BXRFQSNOROATLV-UHFFFAOYSA-N"
+],
+"4-chlorobenzaldéhyde": [
+"AVPYQKSLYISFPO-UHFFFAOYSA-N"
+],
+"2-hydroxybenzaldéhyde": [
+"SMQUZDBALVYZAC-UHFFFAOYSA-N"
+],
+"4-(diméthylamino)benzaldéhyde": [
+"BGNGWHSBYQYVRX-UHFFFAOYSA-N"
+],
+"(E)-cinnamaldéhyde": [
+"KJPRLNWUNMBNBZ-QPJJXVBHSA-N"
+],
+"vanilline": [
+"MWOOGOJBHIARFG-UHFFFAOYSA-N"
+],
+"pipéronal": [
+"SATCULPHIDQDRE-UHFFFAOYSA-N"
+],
+"furfural": [
+"HYBBIBNJHNGZAN-UHFFFAOYSA-N"
+],
+"glyoxal": [
+"LEQAOMBKQFMDFZ-UHFFFAOYSA-N"
+],
+"propanone": [
+"CSCPPACGZOOCGX-UHFFFAOYSA-N"
+],
+"butanone": [
+"ZWEHNKRNPOVVGH-UHFFFAOYSA-N"
+],
+"pentan-2-one": [
+"XNLICIUVMPYHGG-UHFFFAOYSA-N"
+],
+"pentan-3-one": [
+"FDPIMTJIUBPUKL-UHFFFAOYSA-N"
+],
+"4-méthylpentan-2-one": [
+"NTIZESTWPVYFNL-UHFFFAOYSA-N"
+],
+"4-hydroxy-4-méthylpentan-2-one": [
+"SWXVUIWOUIDPGS-UHFFFAOYSA-N"
+],
+"4-méthylpent-3-én-2-one": [
+"SHOJXDKTYKFBRD-UHFFFAOYSA-N"
+],
+"but-3-én-2-one": [
+"FUSUHKVFWTUUBE-UHFFFAOYSA-N"
+],
+"cyclopentanone": [
+"BGTOWKSIORTVQH-UHFFFAOYSA-N"
+],
+"cyclohexanone": [
+"JHIVVAPYMSGYDF-UHFFFAOYSA-N"
+],
+"2-méthylcyclohexanone": [
+"LFSAPCRASZRSKS-UHFFFAOYSA-N"
+],
+"4-tert-butylcyclohexanone": [
+"YKFKEYKJGVSEIX-UHFFFAOYSA-N"
+],
+"cyclohex-2-én-1-one": [
+"FWFSEYBSWVRWGL-UHFFFAOYSA-N"
+],
+"acétophénone": [
+"KWOLFJPFCHCOCG-UHFFFAOYSA-N"
+],
+"benzophénone": [
+"RWCCWEUUXYIKHB-UHFFFAOYSA-N"
+],
+"chalcone": [
+"DQFBYFPFKXHELB-VAWYXSNFSA-N"
+],
+"dibenzylidèneacétone": [
+"WMKGGPCROCCUDY-PHEQNACWSA-N"
+],
+"pentane-2,4-dione": [
+"YRKCREAYFQTBPV-UHFFFAOYSA-N"
+],
+"butane-2,3-dione": [
+"QSJXEFYPDANLFS-UHFFFAOYSA-N"
+],
+"benzile": [
+"WURBFLDFSFBTLW-UHFFFAOYSA-N"
+],
+"benzoïne": [
+"ISAOCJYIOMOJEB-UHFFFAOYSA-N"
+],
+"1,4-benzoquinone": [
+"AZQWKYJCGOJGHM-UHFFFAOYSA-N"
+],
+"naphtalène-1,4-dione": [
+"FRASJONUBLZVQX-UHFFFAOYSA-N"
+],
+"anthraquinone": [
+"RZVHIXYEVGDQDX-UHFFFAOYSA-N"
+],
+"ninhydrine": [
+"FEMOMIGRRWSMCU-UHFFFAOYSA-N"
+],
+"acide formique": [
+"BDAGIHXWWSANSR-UHFFFAOYSA-N"
+],
+"acide acétique": [
+"QTBSBXVTEAMEQO-UHFFFAOYSA-N"
+],
+"acide propanoïque": [
+"XBDQKXXYIPTUBI-UHFFFAOYSA-N"
+],
+"acide butanoïque": [
+"FERIUCNNQQJTOY-UHFFFAOYSA-N"
+],
+"acide 2-méthylpropanoïque": [
+"KQNPFQTWMSNSAP-UHFFFAOYSA-N"
+],
+"acide 2,2-diméthylpropanoïque": [
+"IUGYQRQAERSCNH-UHFFFAOYSA-N"
+],
+"acide pentanoïque": [
+"NQPDZGIKBAWPEJ-UHFFFAOYSA-N"
+],
+"acide hexanoïque": [
+"FUZZWVXGSFPDMH-UHFFFAOYSA-N"
+],
+"acide dodécanoïque": [
+"POULHZVOKOAJMA-UHFFFAOYSA-N"
+],
+"acide hexadécanoïque": [
+"IPCSVZSSVZVIGE-UHFFFAOYSA-N"
+],
+"acide octadécanoïque": [
+"QIQXTHQIDYTFRH-UHFFFAOYSA-N"
+],
+"acide oléique": [
+"ZQPPMHVWECSIRJ-KTKRTIGZSA-N"
+],
+"acide linoléique": [
+"OYHQOLUKZRVURQ-HZJYTTRNSA-N"
+],
+"acide acrylique": [
+"NIXOWILDQLNWCW-UHFFFAOYSA-N"
+],
+"acide chloroacétique": [
+"FOCAUTSVDIKZOP-UHFFFAOYSA-N"
+],
+"acide trichloroacétique": [
+"YNJBWRMUSHSURL-UHFFFAOYSA-N"
+],
+"acide trifluoroacétique": [
+"DTQVDTLACAAQTR-UHFFFAOYSA-N"
+],
+"acide benzoïque": [
+"WPYMKLBDIGXBTP-UHFFFAOYSA-N"
+],
+"acide 4-méthylbenzoïque": [
+"LPNBBFKOUUSUDB-UHFFFAOYSA-N"
+],
+"acide 4-nitrobenzoïque": [
+"OTLNPYWUJOZPPA-UHFFFAOYSA-N"
+],
+"acide 4-aminobenzoïque": [
+"ALYNCZNDIQEVRV-UHFFFAOYSA-N"
+],
+"acide anthranilique": [
+"RWZYAGGXGHYGMB-UHFFFAOYSA-N"
+],
+"acide salicylique": [
+"YGSDEFSMJLZEOE-UHFFFAOYSA-N"
+],
+"acide 4-hydroxybenzoïque": [
+"FJKROLUGYXJWQN-UHFFFAOYSA-N"
+],
+"acide phénylacétique": [
+"WLJVXDMOQOGPHL-UHFFFAOYSA-N"
+],
+"acide (E)-cinnamique": [
+"WBYWAXJHAXSJNI-VOTSOKGWSA-N"
+],
+"acide oxalique": [
+"MUBZPKHOEPUJKR-UHFFFAOYSA-N"
+],
+"acide malonique": [
+"OFOBLEOULBTSOW-UHFFFAOYSA-N"
+],
+"acide succinique": [
+"KDYFGRWQOYBRFD-UHFFFAOYSA-N"
+],
+"acide adipique": [
+"WNLRTRBMVRJNCN-UHFFFAOYSA-N"
+],
+"acide maléique": [
+"VZCYOOQTPOCHFL-UPHRSURJSA-N"
+],
+"acide fumarique": [
+"VZCYOOQTPOCHFL-OWOJBTEDSA-N"
+],
+"acide phtalique": [
+"XNGIFLGASWRNHJ-UHFFFAOYSA-N"
+],
+"acide téréphtalique": [
+"KKEYFWRCBNTPAC-UHFFFAOYSA-N"
+],
+"acide citrique": [
+"KRKNYBCHXYNGOX-UHFFFAOYSA-N"
+],
+"acide (S)-lactique": [
+"JVTAAEKCZFNVCJ-REOHCLBHSA-N"
+],
+"acide (R)-lactique": [
+"JVTAAEKCZFNVCJ-UWTATZPHSA-N"
+],
+"acide lactique": [
+"JVTAAEKCZFNVCJ-UHFFFAOYSA-N"
+],
+"acide L-tartrique": [
+"FEWJPZIEWOKRBE-JCYAYHJZSA-N"
+],
+"acide D-tartrique": [
+"FEWJPZIEWOKRBE-LWMBPPNESA-N"
+],
+"acide mésotartrique": [
+"FEWJPZIEWOKRBE-XIXRPRMCSA-N"
+],
+"acide L-malique": [
+"BJEPYKJPYRNKOW-REOHCLBHSA-N"
+],
+"acide (R)-mandélique": [
+"IWYDHOAUDWTVEP-SSDOTTSWSA-N"
+],
+"acide mandélique": [
+"IWYDHOAUDWTVEP-UHFFFAOYSA-N"
+],
+"acide pyruvique": [
+"LCTONWCANYUPML-UHFFFAOYSA-N"
+],
+"acide p-toluènesulfonique": [
+"JOXIMZWYDAKGHI-UHFFFAOYSA-N"
+],
+"acide méthanesulfonique": [
+"AFVFQIVMOAPDHO-UHFFFAOYSA-N"
+],
+"formiate d'éthyle": [
+"WBJINCZRORDGAQ-UHFFFAOYSA-N"
+],
+"acétate de méthyle": [
+"KXKVLQRXCPHEJC-UHFFFAOYSA-N"
+],
+"acétate d'éthyle": [
+"XEKOWRVHYACXOJ-UHFFFAOYSA-N"
+],
+"acétate de butyle": [
+"DKPFZGUDAPQIHT-UHFFFAOYSA-N"
+],
+"acétate d'isoamyle": [
+"MLFHJEHSLIIPHL-UHFFFAOYSA-N"
+],
+"acétate de benzyle": [
+"QUKGYYKBILRGFE-UHFFFAOYSA-N"
+],
+"acétate de phényle": [
+"IPBVNPXQWQGGJP-UHFFFAOYSA-N"
+],
+"acétate de vinyle": [
+"XTXRWKRVRITETP-UHFFFAOYSA-N"
+],
+"butanoate d'éthyle": [
+"OBNCKNCVKJNDBV-UHFFFAOYSA-N"
+],
+"butanoate de méthyle": [
+"UUIQMZJEGPQKFD-UHFFFAOYSA-N"
+],
+"benzoate de méthyle": [
+"QPJVMBTYPHYUOC-UHFFFAOYSA-N"
+],
+"benzoate d'éthyle": [
+"MTZQAGJQAFMTAQ-UHFFFAOYSA-N"
+],
+"salicylate de méthyle": [
+"OSWPMRLSEDHDFF-UHFFFAOYSA-N"
+],
+"acrylate de méthyle": [
+"BAPJBEWLBFYGME-UHFFFAOYSA-N"
+],
+"méthacrylate de méthyle": [
+"VVQNEPGJFQJSBK-UHFFFAOYSA-N"
+],
+"malonate de diéthyle": [
+"IYXGSMUGOJNHAZ-UHFFFAOYSA-N"
+],
+"acétylacétate d'éthyle": [
+"XYIBRDXRRQCHLP-UHFFFAOYSA-N"
+],
+"phtalate de diéthyle": [
+"FLKPEMZONWLCSK-UHFFFAOYSA-N"
+],
+"γ-butyrolactone": [
+"YEJRWHAVMIAJKC-UHFFFAOYSA-N"
+],
+"carbonate de diméthyle": [
+"IEJIGPNLZYLLBP-UHFFFAOYSA-N"
+],
+"anhydride acétique": [
+"WFDIJRYMOXRFFG-UHFFFAOYSA-N"
+],
+"anhydride maléique": [
+"FPYJFEHAWHCUMM-UHFFFAOYSA-N"
+],
+"anhydride succinique": [
+"RINCXYDBBGOEEQ-UHFFFAOYSA-N"
+],
+"anhydride phtalique": [
+"LGRFSURHDFAFJT-UHFFFAOYSA-N"
+],
+"chlorure d'acétyle": [
+"WETWJCDKMRHUPV-UHFFFAOYSA-N"
+],
+"chlorure de benzoyle": [
+"PASDCCFISLVPSO-UHFFFAOYSA-N"
+],
+"chlorure d'oxalyle": [
+"CTSLXHKWHWQRSH-UHFFFAOYSA-N"
+],
+"chlorure de tosyle": [
+"YYROPELSRYBVMQ-UHFFFAOYSA-N"
+],
+"chlorure de mésyle": [
+"QARBMVPHQWIHKH-UHFFFAOYSA-N"
+],
+"méthanamine": [
+"BAVYZALUXZFZLV-UHFFFAOYSA-N"
+],
+"diméthylamine": [
+"ROSDSFDQCJNGOL-UHFFFAOYSA-N"
+],
+"triméthylamine": [
+"GETQZCLCWQTVFV-UHFFFAOYSA-N"
+],
+"éthanamine": [
+"QUSNBJAOOMFDIB-UHFFFAOYSA-N"
+],
+"diéthylamine": [
+"HPNMFZURTQLUMO-UHFFFAOYSA-N"
+],
+"triéthylamine": [
+"ZMANZCXQSJIPKH-UHFFFAOYSA-N"
+],
+"DIPEA": [
+"JGFZNNIVVJXRND-UHFFFAOYSA-N"
+],
+"diisopropylamine": [
+"UAOMVDZJSHZZME-UHFFFAOYSA-N"
+],
+"butan-1-amine": [
+"HQABUPZFAYXKJW-UHFFFAOYSA-N"
+],
+"2-méthylpropan-2-amine": [
+"YBRBMKDOPFTVDT-UHFFFAOYSA-N"
+],
+"cyclohexanamine": [
+"PAFZNILMFXTMIY-UHFFFAOYSA-N"
+],
+"phénylméthanamine": [
+"WGQKYBSKWIADBV-UHFFFAOYSA-N"
+],
+"(R)-1-phényléthan-1-amine": [
+"RQEUFEKYXDPUSK-SSDOTTSWSA-N"
+],
+"(S)-1-phényléthan-1-amine": [
+"RQEUFEKYXDPUSK-ZETCQYMHSA-N"
+],
+"aniline": [
+"PAYRUJLWNCNPSJ-UHFFFAOYSA-N"
+],
+"N-méthylaniline": [
+"AFBPFSWMIHJQDM-UHFFFAOYSA-N"
+],
+"N,N-diméthylaniline": [
+"JLTDJTHDQAWBAV-UHFFFAOYSA-N"
+],
+"4-méthylaniline": [
+"RZXMPPFPUUCRFN-UHFFFAOYSA-N"
+],
+"4-méthoxyaniline": [
+"BHAAPTBBJKJZER-UHFFFAOYSA-N"
+],
+"4-nitroaniline": [
+"TYMLOMAKGOJONV-UHFFFAOYSA-N"
+],
+"2-nitroaniline": [
+"DPJCXCZTLWNFOH-UHFFFAOYSA-N"
+],
+"4-aminophénol": [
+"PLIKAWJENQZMHA-UHFFFAOYSA-N"
+],
+"diphénylamine": [
+"DMBHHRLKUKUOEG-UHFFFAOYSA-N"
+],
+"éthane-1,2-diamine": [
+"PIICEJLVQHRZGT-UHFFFAOYSA-N"
+],
+"hexane-1,6-diamine": [
+"NAQMVNRVTILPCV-UHFFFAOYSA-N"
+],
+"2-aminoéthan-1-ol": [
+"HZAXFHJVJLSVMW-UHFFFAOYSA-N"
+],
+"triéthanolamine": [
+"GSEJCLTVZPLZKY-UHFFFAOYSA-N"
+],
+"TMEDA": [
+"KWYHDKDOAIKMQN-UHFFFAOYSA-N"
+],
+"EDTA": [
+"KCXVZYZYPLLWCC-UHFFFAOYSA-N"
+],
+"phénylhydrazine": [
+"HKOOXMFOFWEVGF-UHFFFAOYSA-N"
+],
+"2,4-dinitrophénylhydrazine": [
+"HORQAOAYAYGIBM-UHFFFAOYSA-N"
+],
+"formamide": [
+"ZHNUHDYFZUAESO-UHFFFAOYSA-N"
+],
+"DMF": [
+"ZMXDDKWLCZADIW-UHFFFAOYSA-N"
+],
+"acétamide": [
+"DLFVBJFMPXGRIB-UHFFFAOYSA-N"
+],
+"N,N-diméthylacétamide": [
+"FXHOOIRPVKKKFG-UHFFFAOYSA-N"
+],
+"benzamide": [
+"KXDAEFPNCMNJSK-UHFFFAOYSA-N"
+],
+"acétanilide": [
+"FZERHIULMFGESH-UHFFFAOYSA-N"
+],
+"urée": [
+"XSQUKJJJFZCRTK-UHFFFAOYSA-N"
+],
+"ε-caprolactame": [
+"JBKVHLHDHHXQEQ-UHFFFAOYSA-N"
+],
+"NMP": [
+"SECXISVLQFMRJM-UHFFFAOYSA-N"
+],
+"succinimide": [
+"KZNICNPSHKQLFF-UHFFFAOYSA-N"
+],
+"NBS": [
+"PCLIMKBDDGJMGD-UHFFFAOYSA-N"
+],
+"phtalimide": [
+"XKJCHHZQLQNZHY-UHFFFAOYSA-N"
+],
+"acétonitrile": [
+"WEVYAHXRMPXWCK-UHFFFAOYSA-N"
+],
+"propanenitrile": [
+"FVSKHRXBFJPNKK-UHFFFAOYSA-N"
+],
+"prop-2-ènenitrile": [
+"NLHHRLWOUZZQLW-UHFFFAOYSA-N"
+],
+"benzonitrile": [
+"JFDZBHWFFUWGJE-UHFFFAOYSA-N"
+],
+"nitrométhane": [
+"LYGJENNIWJXYER-UHFFFAOYSA-N"
+],
+"DMSO": [
+"IAZDPXIOMUYVGZ-UHFFFAOYSA-N"
+],
+"HMPA": [
+"GNOIPBMMFNIUFM-UHFFFAOYSA-N"
+],
+"DCC": [
+"QOSSAOTZNIDXMA-UHFFFAOYSA-N"
+],
+"AIBN": [
+"OZAIFHULBGXAKX-UHFFFAOYSA-N"
+],
+"pyridine": [
+"JUJWROOIHBZHMG-UHFFFAOYSA-N"
+],
+"2,6-diméthylpyridine": [
+"OISVCGZHLKNMSJ-UHFFFAOYSA-N"
+],
+"DMAP": [
+"VHYFNPMBLIVWCW-UHFFFAOYSA-N"
+],
+"pyrrole": [
+"KAESVJOAVNADME-UHFFFAOYSA-N"
+],
+"pyrrolidine": [
+"RWRDLPDLKQPQOW-UHFFFAOYSA-N"
+],
+"pipéridine": [
+"NQRYJNQNLNOLGT-UHFFFAOYSA-N"
+],
+"pipérazine": [
+"GLUUGHFHXGJENI-UHFFFAOYSA-N"
+],
+"morpholine": [
+"YNAVUWVOSKDBBP-UHFFFAOYSA-N"
+],
+"furane": [
+"YLQBMQCUIZJEEH-UHFFFAOYSA-N"
+],
+"thiophène": [
+"YTPLMLYBLZKORZ-UHFFFAOYSA-N"
+],
+"imidazole": [
+"RAXXELZNTBOGNW-UHFFFAOYSA-N"
+],
+"pyrazole": [
+"WTKZEGDFNFYCGP-UHFFFAOYSA-N"
+],
+"pyrimidine": [
+"CZPWVGJYEJSRLH-UHFFFAOYSA-N"
+],
+"indole": [
+"SIKJAQJRHWYJAI-UHFFFAOYSA-N"
+],
+"quinoléine": [
+"SMWDFEZZVXVKRB-UHFFFAOYSA-N"
+],
+"isoquinoléine": [
+"AWJUIBRHMBBTKR-UHFFFAOYSA-N"
+],
+"2,2'-bipyridine": [
+"ROFVEXUMMXZLPA-UHFFFAOYSA-N"
+],
+"1,10-phénanthroline": [
+"DGEZNRSVGBDHLK-UHFFFAOYSA-N"
+],
+"DBU": [
+"GQHTUMJGOHRCHB-UHFFFAOYSA-N"
+],
+"DABCO": [
+"IMNIMPAHZVJRPE-UHFFFAOYSA-N"
+],
+"glycine": [
+"DHMQDGOQFOQNFH-UHFFFAOYSA-N"
+],
+"L-alanine": [
+"QNAYBMKLOCPYGJ-REOHCLBHSA-N"
+],
+"D-alanine": [
+"QNAYBMKLOCPYGJ-UWTATZPHSA-N"
+],
+"L-valine": [
+"KZSNJWFQEVHDMF-BYPYZUCNSA-N"
+],
+"L-leucine": [
+"ROHFNLRQFUQHCH-YFKPBYRVSA-N"
+],
+"L-isoleucine": [
+"AGPKZVBTJJNPAG-WHFBIAKZSA-N"
+],
+"L-méthionine": [
+"FFEARJCKVFRZRR-BYPYZUCNSA-N"
+],
+"L-proline": [
+"ONIBWKKTOPOVIA-BYPYZUCNSA-N"
+],
+"L-phénylalanine": [
+"COLNVLDHVKWLRT-QMMMGPOBSA-N"
+],
+"L-tyrosine": [
+"OUYCCCASQSFEME-QMMMGPOBSA-N"
+],
+"L-tryptophane": [
+"QIVBCDIJIAJPQS-VIFPVBQESA-N"
+],
+"L-sérine": [
+"MTCFGRXMJLQNBG-REOHCLBHSA-N"
+],
+"L-thréonine": [
+"AYFVYJQAPQTCCC-GBXIJSLDSA-N"
+],
+"L-cystéine": [
+"XUJNEKJLAYXESH-REOHCLBHSA-N"
+],
+"L-asparagine": [
+"DCXYFEDJOCDNAF-REOHCLBHSA-N"
+],
+"L-glutamine": [
+"ZDXPYRJPNDTMRX-VKHMYHEASA-N"
+],
+"acide L-aspartique": [
+"CKLJMWTZIZZHCS-REOHCLBHSA-N"
+],
+"acide L-glutamique": [
+"WHUUTDBJXJRKMK-VKHMYHEASA-N"
+],
+"L-lysine": [
+"KDXKERNSBIXSRK-YFKPBYRVSA-N"
+],
+"L-arginine": [
+"ODKSFYDXXFIFQN-BYPYZUCNSA-N"
+],
+"L-histidine": [
+"HNDVDQJCIGZPNO-YFKPBYRVSA-N"
+],
+"D-glucose": [
+"GZCGUPFRVQAUEE-SLPGGIOYSA-N"
+],
+"β-D-glucopyranose": [
+"WQZGKKKJIJFFOK-VFUOTHLCSA-N"
+],
+"α-D-glucopyranose": [
+"WQZGKKKJIJFFOK-DVKNGEFBSA-N"
+],
+"saccharose": [
+"CZMRCDWAGMRECN-UGDNZRGBSA-N"
+],
+"acide L-ascorbique": [
+"CIWBSHSKHKDKBQ-JLAZNSOCSA-N"
+],
+"xylitol": [
+"HEBKCHPVOIAQTA-SCDXWVJYSA-N"
+],
+"D-mannitol": [
+"FBPFZTCFMRRESA-KVTDHHQDSA-N"
+],
+"D-sorbitol": [
+"FBPFZTCFMRRESA-JGWLITMVSA-N"
+],
+"(R)-limonène": [
+"XMGQYMWWDOXHJM-JTQLQIEISA-N"
+],
+"(S)-limonène": [
+"XMGQYMWWDOXHJM-SNVBAGLBSA-N"
+],
+"(−)-menthol": [
+"NOOLISFMXDJSKH-KXUCPTDWSA-N"
+],
+"(−)-menthone": [
+"NFLGAXVYCFJBMK-BDAKNGLRSA-N"
+],
+"(R)-carvone": [
+"ULDHMXUKGWMISQ-SECBINFHSA-N"
+],
+"(S)-carvone": [
+"ULDHMXUKGWMISQ-VIFPVBQESA-N"
+],
+"(+)-camphre": [
+"DSSYKIVIOFKYAU-XCBNKYQSSA-N"
+],
+"camphre": [
+"DSSYKIVIOFKYAU-UHFFFAOYSA-N"
+],
+"(+)-α-pinène": [
+"GRWFGVWFFZKLTI-RKDXNWHRSA-N"
+],
+"(−)-β-pinène": [
+"WTARULDDTDQWMU-IUCAKERBSA-N"
+],
+"géraniol": [
+"GLZPCOQZEFWAFX-JXMROGBWSA-N"
+],
+"nérol": [
+"GLZPCOQZEFWAFX-YFHOEESVSA-N"
+],
+"géranial": [
+"WTEVQBCEXWBHNA-JXMROGBWSA-N"
+],
+"linalol": [
+"CDOSHBSSFJOMGT-UHFFFAOYSA-N"
+],
+"citronellal": [
+"NEHNMFOYXAPHSD-UHFFFAOYSA-N"
+],
+"eugénol": [
+"RRAFCDWBNXTKKO-UHFFFAOYSA-N"
+],
+"(E)-isoeugénol": [
+"BJIOGJUNALELMI-ONEGZZNKSA-N"
+],
+"(E)-anéthole": [
+"RUVINXPYWBROJD-ONEGZZNKSA-N"
+],
+"estragole": [
+"ZFMSMUAANRJZFM-UHFFFAOYSA-N"
+],
+"coumarine": [
+"ZYGHJZDHTFUPRJ-UHFFFAOYSA-N"
+],
+"indigo": [
+"COHYTHOBJLSHDF-BUHFOSPRSA-N"
+],
+"caféine": [
+"RYYVLZVUVIJVGH-UHFFFAOYSA-N"
+],
+"théobromine": [
+"YAPQBXQYLJRXSA-UHFFFAOYSA-N"
+],
+"nicotine": [
+"SNICXCGAKADSCV-JTQLQIEISA-N"
+],
+"quinine": [
+"LOUPRKONTZGTKE-WZBLMQSHSA-N"
+],
+"cholestérol": [
+"HVYWMOMLDIMFJA-DPAQBDIFSA-N"
+],
+"testostérone": [
+"MUMGGOZAMZWBJJ-DYKIIFRCSA-N"
+],
+"progestérone": [
+"RJKFOVLPORLFTN-LEKSSAKUSA-N"
+],
+"estradiol": [
+"VOXZDWNPVJITMN-ZBRFXRBCSA-N"
+],
+"squalène": [
+"YYGNTYWPHWGJRM-AAJYLUCBSA-N"
+],
+"β-carotène": [
+"OENHQHLEOONYIE-JLTXGRSLSA-N"
+],
+"aspirine": [
+"BSYNRYMUTXBXSQ-UHFFFAOYSA-N"
+],
+"paracétamol": [
+"RZVAJINKPMORJF-UHFFFAOYSA-N"
+],
+"ibuprofène": [
+"HEFNNWSXXWATRW-UHFFFAOYSA-N"
+],
+"(S)-ibuprofène": [
+"HEFNNWSXXWATRW-JTQLQIEISA-N"
+],
+"naproxène": [
+"CMWTZPSULFXXJA-VIFPVBQESA-N"
+],
+"benzocaïne": [
+"BLFLLBZGZJTVJG-UHFFFAOYSA-N"
+],
+"lidocaïne": [
+"NNJVILVZKWQKPM-UHFFFAOYSA-N"
+],
+"phénacétine": [
+"CPJSUEIXXCENMM-UHFFFAOYSA-N"
+],
+"sulfanilamide": [
+"FDDDEECHVMSUSB-UHFFFAOYSA-N"
+],
+"phénytoïne": [
+"CXOFVDLJLONNDW-UHFFFAOYSA-N"
+],
+"phénolphtaléine": [
+"KJFMBFZCATUALV-UHFFFAOYSA-N"
+],
+"fluorescéine": [
+"GNBHRKFJIUUOQI-UHFFFAOYSA-N"
+],
+"bleu de méthylène": [
+"CXKWCBBOMKCUKX-UHFFFAOYSA-M"
+],
+"hélianthine": [
+"IETWCRRCPURZOC-UHFFFAOYSA-N"
+],
+"azobenzène": [
+"DMLAVOWQYNRWNQ-BUHFOSPRSA-N"
+],
+"bromure de phénylmagnésium": [
+"ANRQGKOBLBYXFM-UHFFFAOYSA-M"
+],
+"bromure d'éthylmagnésium": [
+"TWTWFMUQSOFTRN-UHFFFAOYSA-M"
+],
+"n-butyllithium": [
+"MZRVEZGGRBJDDB-UHFFFAOYSA-N"
+],
+"triphénylphosphine": [
+"RIOQSEWOXXDEQQ-UHFFFAOYSA-N"
+],
+"oxyde de triphénylphosphine": [
+"FIQMHBFVRAXMOP-UHFFFAOYSA-N"
+],
+"chlorure de triméthylsilyle": [
+"IJOOHPMOJXWVHK-UHFFFAOYSA-N"
+],
+"tétraméthylsilane": [
+"CZDYPVPMEAXLPK-UHFFFAOYSA-N"
+],
+"borohydrure de sodium": [
+"YOQDYZUWIQVZSF-UHFFFAOYSA-N"
+],
+"hydrure d'aluminium et de lithium": [
+"OCZDCIYGECBNKL-UHFFFAOYSA-N"
+],
+"hydrure de sodium": [
+"BZKBCQXYZZXSCO-UHFFFAOYSA-N"
+],
+"éthanolate de sodium": [
+"QDRKDTQENPPHOJ-UHFFFAOYSA-N"
+],
+"méthanolate de sodium": [
+"WQDUMFSSJAZKTM-UHFFFAOYSA-N"
+],
+"tert-butanolate de potassium": [
+"LPNYRYFBWFDTMA-UHFFFAOYSA-N"
+],
+"acétate de sodium": [
+"VMHLLURERBWHNL-UHFFFAOYSA-M"
+],
+"benzoate de sodium": [
+"WXMKPNITSTVMEF-UHFFFAOYSA-M"
+],
+"mCPBA": [
+"NHQDETIJWKXCTC-UHFFFAOYSA-N"
+],
+"eau": [
+"XLYOFNOQVPJJNP-UHFFFAOYSA-N"
+],
+"acide chlorhydrique": [
+"VEXZGXHMUGYJMC-UHFFFAOYSA-N"
+],
+"bromure d'hydrogène": [
+"CPELXLSAUQHCOX-UHFFFAOYSA-N"
+],
+"iodure d'hydrogène": [
+"XMBWDFGMSWQBCA-UHFFFAOYSA-N"
+],
+"acide sulfurique": [
+"QAOWNCQODCNURD-UHFFFAOYSA-N"
+],
+"acide nitrique": [
+"GRYLNZFGIOXLOG-UHFFFAOYSA-N"
+],
+"acide phosphorique": [
+"NBIIXXVUZAFLBC-UHFFFAOYSA-N"
+],
+"acide borique": [
+"KGBXLFKZBHKPEV-UHFFFAOYSA-N"
+],
+"ammoniac": [
+"QGZKDVFQNNGYKY-UHFFFAOYSA-N"
+],
+"hydroxyde de sodium": [
+"HEMHJVSKTPXQMS-UHFFFAOYSA-M"
+],
+"hydroxyde de potassium": [
+"KWYUFKZDYYNOTN-UHFFFAOYSA-M"
+],
+"hydroxyde de lithium": [
+"WMFOQBRAJBCJND-UHFFFAOYSA-M"
+],
+"hydroxyde de calcium": [
+"AXCZMVOFGPJBDE-UHFFFAOYSA-L"
+],
+"carbonate de sodium": [
+"CDBYLPFSWZWCQE-UHFFFAOYSA-L"
+],
+"carbonate de potassium": [
+"BWHMMNNQKKPAPP-UHFFFAOYSA-L"
+],
+"carbonate de calcium": [
+"VTYYLEPIZMXCLO-UHFFFAOYSA-L"
+],
+"hydrogénocarbonate de sodium": [
+"UIIMBOGNXHQVGW-UHFFFAOYSA-M"
+],
+"chlorure de sodium": [
+"FAPWRFPIFSIZLT-UHFFFAOYSA-M"
+],
+"chlorure de potassium": [
+"WCUXLLCKKVVCTQ-UHFFFAOYSA-M"
+],
+"chlorure de calcium": [
+"UXVMQQNJUSDDNG-UHFFFAOYSA-L"
+],
+"chlorure d'ammonium": [
+"NLXLAEXVIDQMFP-UHFFFAOYSA-N"
+],
+"bromure de sodium": [
+"JHJLBTNAGRQEKS-UHFFFAOYSA-M"
+],
+"bromure de potassium": [
+"IOLCXVTUBQKXJR-UHFFFAOYSA-M"
+],
+"iodure de sodium": [
+"FVAUCKIRQBBSSJ-UHFFFAOYSA-M"
+],
+"iodure de potassium": [
+"NLKNQRATVPKPDG-UHFFFAOYSA-M"
+],
+"sulfate de sodium": [
+"PMZURENOXWZQFD-UHFFFAOYSA-L"
+],
+"sulfate de magnésium": [
+"CSNNHWWHGAXBCP-UHFFFAOYSA-L"
+],
+"sulfate de cuivre(II)": [
+"ARUVKPQLZAKDPS-UHFFFAOYSA-L"
+],
+"nitrate d'argent": [
+"SQGYOTSLMSWVJD-UHFFFAOYSA-N"
+],
+"nitrite de sodium": [
+"LPXPTNMVRIOKMN-UHFFFAOYSA-M"
+],
+"thiosulfate de sodium": [
+"AKHNMLFCWUSKQB-UHFFFAOYSA-L"
+],
+"hydrogénosulfite de sodium": [
+"DWAQJAXMDSEUJJ-UHFFFAOYSA-M"
+],
+"hydrogénophtalate de potassium": [
+"IWZKICVEHNUQTL-UHFFFAOYSA-M"
+],
+"cyanure de sodium": [
+"MNWBNISUBARLIT-UHFFFAOYSA-N"
+],
+"azoture de sodium": [
+"PXIPVTKHYLBLMZ-UHFFFAOYSA-N"
+],
+"chlorure d'aluminium": [
+"VSCWAEJMTAWNJL-UHFFFAOYSA-K"
+],
+"chlorure de fer(III)": [
+"RBTARNINKXHZNM-UHFFFAOYSA-K"
+],
+"chlorure de zinc": [
+"JIAARYAFYJHUJI-UHFFFAOYSA-L"
+],
+"chlorure de thionyle": [
+"FYSNRJHAOHDILO-UHFFFAOYSA-N"
+],
+"pentachlorure de phosphore": [
+"UHZYTMXLRWXGPK-UHFFFAOYSA-N"
+],
+"trichlorure de phosphore": [
+"FAIAAWCVCHQXDN-UHFFFAOYSA-N"
+],
+"tribromure de phosphore": [
+"IPNPIHIZVLFAFP-UHFFFAOYSA-N"
+],
+"trifluorure de bore": [
+"WTEOIRVLGSZEPR-UHFFFAOYSA-N"
+],
+"permanganate de potassium": [
+"VZJVWSHVAAUDKD-UHFFFAOYSA-N"
+],
+"dichromate de potassium": [
+"KMUONIBRACKNSN-UHFFFAOYSA-N"
+],
+"trioxyde de chrome": [
+"WGLPBDUCMAPZCE-UHFFFAOYSA-N"
+],
+"hypochlorite de sodium": [
+"SUKJFIGYRHOWBL-UHFFFAOYSA-N"
+],
+"peroxyde d'hydrogène": [
+"MHAJPDPJQMAIIY-UHFFFAOYSA-N"
+],
+"tétroxyde d'osmium": [
+"VUVGYHUDAICLFK-UHFFFAOYSA-N"
+],
+"periodate de sodium": [
+"RCJRZYJJWVOOKH-UHFFFAOYSA-N"
+],
+"dioxyde de carbone": [
+"CURLTUGMZLYLDI-UHFFFAOYSA-N"
+],
+"monoxyde de carbone": [
+"UGFAIRIUMAVXCW-UHFFFAOYSA-N"
+],
+"dichlore": [
+"KZBUYRJDOAKODT-UHFFFAOYSA-N"
+],
+"dibrome": [
+"GDTBXPJZTBHREO-UHFFFAOYSA-N"
+],
+"diiode": [
+"PNDPGZBMCMUPRI-UHFFFAOYSA-N"
+],
+"dihydrogène": [
+"UFHFLCQGNIYNRP-UHFFFAOYSA-N"
+],
+"dioxygène": [
+"MYMOFIZGZYHOMD-UHFFFAOYSA-N"
+],
+"diazote": [
+"IJGRMHOSHXDMSA-UHFFFAOYSA-N"
+],
+"ozone": [
+"CBENFWSGALASAD-UHFFFAOYSA-N"
+],
+"magnésium": [
+"FYYHWMGAXLPEAU-UHFFFAOYSA-N"
+],
+"zinc": [
+"HCHKCACWOHOZIP-UHFFFAOYSA-N"
+],
+"sodium": [
+"KEAYESYHFKHZAL-UHFFFAOYSA-N"
+]
+}

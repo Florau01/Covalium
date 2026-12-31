@@ -1,0 +1,271 @@
+# Une fiche par élément. a = aspect, e = explication, f = anecdote, y = année ; découvreurs. Français | anglais.
+H
+a: gaz incolore et inodore | colourless, odourless gas
+e: L’atome le plus simple : un proton et un électron. Il forme presque toute la matière visible des étoiles et se trouve dans l’eau et dans toutes les molécules organiques. Industriellement, il sert surtout à fabriquer l’ammoniac. | The simplest atom: one proton and one electron. It makes up most of the visible matter in stars and is found in water and in every organic molecule. Industry uses it mainly to make ammonia.
+f: Au cœur du Soleil, environ 600 millions de tonnes d’hydrogène fusionnent en hélium chaque seconde. | In the core of the Sun, about 600 million tonnes of hydrogen fuse into helium every second.
+y: 1766 ; Henry Cavendish
+He
+a: gaz incolore, lueur orangée sous décharge électrique | colourless gas, orange glow in an electric discharge
+e: Sa couche 1s complète le rend presque totalement inerte. Il refroidit les aimants supraconducteurs des IRM et gonfle les ballons sans risque d’explosion. | Its full 1s shell makes it almost completely inert. It cools the superconducting magnets of MRI scanners and fills balloons with no risk of explosion.
+f: Il a été repéré dans la lumière du Soleil en 1868, 27 ans avant d’être isolé sur Terre : d’où son nom, du grec hélios. | It was spotted in sunlight in 1868, 27 years before it was isolated on Earth: hence its name, from the Greek helios.
+y: 1868 ; Norman Lockyer, Jules Janssen
+Li
+a: métal blanc argenté, ternit vite à l’air | silvery-white metal, tarnishes quickly in air
+e: Métal alcalin qui cède très facilement son unique électron 2s. Cette propriété, jointe à sa légèreté, en fait la base des batteries lithium-ion. | An alkali metal that gives up its single 2s electron very easily. That, together with its lightness, makes it the basis of lithium-ion batteries.
+f: C’est le métal le moins dense : il flotte sur l’eau, et même sur l’huile (en réagissant avec l’eau). | It is the least dense metal: it floats on water, and even on oil (while reacting with the water).
+y: 1817 ; Johan August Arfwedson
+Be
+a: métal gris clair, dur et cassant | light grey metal, hard and brittle
+e: Métal très léger et très rigide, transparent aux rayons X. Il sert de fenêtre aux tubes à rayons X et durcit le cuivre dans des alliages à ressorts. | A very light, very stiff metal that lets X-rays through. It is used for X-ray tube windows and to harden copper in spring alloys.
+f: Les miroirs du télescope spatial James-Webb sont en béryllium recouvert d’or. | The mirrors of the James Webb Space Telescope are made of beryllium coated with gold.
+y: 1798 ; Louis-Nicolas Vauquelin
+B
+a: poudre brune (amorphe) ou cristaux noirs très durs | brown powder (amorphous) or very hard black crystals
+e: Métalloïde à trois électrons de valence, donc avide d’électrons : ses composés trivalents sont des acides de Lewis. Il entre dans le verre borosilicaté, qui résiste aux chocs thermiques. | A metalloid with three valence electrons, hence electron-deficient: its trivalent compounds are Lewis acids. It goes into borosilicate glass, which withstands thermal shock.
+f: Le bore ne se forme presque pas dans les étoiles : il naît surtout quand des rayons cosmiques brisent des noyaux plus lourds. | Boron hardly forms in stars: it is mostly born when cosmic rays shatter heavier nuclei.
+y: 1808 ; Louis Joseph Gay-Lussac, Louis Jacques Thénard, Humphry Davy
+C
+a: noir et feuilleté (graphite) ou transparent (diamant) | black and flaky (graphite) or transparent (diamond)
+e: Quatre électrons de valence, donc quatre liaisons solides : le carbone s’enchaîne à l’infini et porte toute la chimie organique et la vie. | Four valence electrons, hence four strong bonds: carbon can chain endlessly and carries all of organic chemistry and life.
+f: Le diamant brûle : chauffé fort dans l’oxygène, il part entièrement en CO₂, comme Lavoisier l’a montré dans les années 1770. | Diamond burns: heated strongly in oxygen it turns entirely into CO₂, as Lavoisier showed in the 1770s.
+y: Préhistoire | Prehistory ; charbon et suie, connus des premiers humains | charcoal and soot, known to early humans
+N
+a: gaz incolore et inodore | colourless, odourless gas
+e: Il forme N₂, à triple liaison très solide, qui constitue 78 % de l’air. Le rendre réactif (procédé Haber-Bosch) a permis les engrais modernes. | It forms N₂, with a very strong triple bond, which makes up 78% of the air. Making it reactive (the Haber–Bosch process) allowed modern fertilisers.
+f: « Azote » veut dire « sans vie » : Lavoisier l’a nommé ainsi parce que les animaux étouffent dans ce gaz pur. | Its French name, “azote”, means “lifeless”: Lavoisier chose it because animals suffocate in the pure gas.
+y: 1772 ; Daniel Rutherford
+O
+a: gaz incolore, liquide bleu pâle | colourless gas, pale blue liquid
+e: Très électronégatif, il oxyde presque tous les éléments. Il représente 21 % de l’air et près de la moitié de la masse de la croûte terrestre. | Highly electronegative, it oxidises almost every element. It makes up 21% of the air and nearly half the mass of the Earth’s crust.
+f: L’oxygène liquide est attiré par un aimant : O₂ possède deux électrons célibataires. | Liquid oxygen is attracted by a magnet: O₂ has two unpaired electrons.
+y: 1774 ; Carl Wilhelm Scheele, Joseph Priestley
+F
+a: gaz jaune très pâle | very pale yellow gas
+e: L’élément le plus électronégatif : il arrache des électrons à presque tout. Lié au carbone, il donne au contraire des matériaux inertes comme le PTFE des poêles. | The most electronegative element: it pulls electrons from almost everything. Bound to carbon, it gives very inert materials instead, such as the PTFE in non-stick pans.
+f: Plusieurs chimistes ont été intoxiqués ou tués en cherchant à l’isoler ; Henri Moissan y est parvenu en 1886 et a reçu le prix Nobel en 1906. | Several chemists were poisoned or killed trying to isolate it; Henri Moissan succeeded in 1886 and won the Nobel Prize in 1906.
+y: 1886 ; Henri Moissan
+Ne
+a: gaz incolore, lueur rouge orangé sous décharge | colourless gas, red-orange glow in a discharge
+e: Gaz noble à couche externe complète : on ne lui connaît aucun composé chimique stable. Il sert aux enseignes lumineuses et comme fluide cryogénique. | A noble gas with a full outer shell: no stable chemical compound of it is known. It is used in glowing signs and as a cryogenic fluid.
+f: Seuls les tubes rouge orangé sont vraiment au néon : les autres couleurs viennent d’autres gaz ou de poudres fluorescentes. | Only red-orange tubes are truly neon: other colours come from other gases or fluorescent powders.
+y: 1898 ; William Ramsay, Morris Travers
+Na
+a: métal blanc argenté, mou, se coupe au couteau | silvery-white metal, soft enough to cut with a knife
+e: Métal alcalin très réducteur, conservé sous huile. Sous forme d’ion Na⁺, il est indispensable à l’influx nerveux et compose le sel de cuisine avec le chlore. | A strongly reducing alkali metal, stored under oil. As the Na⁺ ion it is essential to nerve signals and makes table salt with chlorine.
+f: La lumière jaune des anciens lampadaires est son doublet d’émission à 589 nm. | The yellow light of old street lamps is its emission doublet at 589 nm.
+y: 1807 ; Humphry Davy
+Mg
+a: métal gris clair brillant | shiny light grey metal
+e: Métal alcalino-terreux léger, très utilisé en alliages. En chimie organique, il forme les réactifs de Grignard ; dans les plantes, il est au centre de la chlorophylle. | A light alkaline earth metal, widely used in alloys. In organic chemistry it forms Grignard reagents; in plants it sits at the centre of chlorophyll.
+f: Il brûle même dans le dioxyde de carbone : un extincteur à CO₂ ne l’éteint pas. | It burns even in carbon dioxide: a CO₂ extinguisher will not put it out.
+y: 1755 ; Joseph Black (isolé par Humphry Davy en 1808) | Joseph Black (isolated by Humphry Davy in 1808)
+Al
+a: métal gris argenté | silvery-grey metal
+e: Le métal le plus abondant de la croûte terrestre. Une fine couche d’oxyde le protège de la corrosion, d’où son usage dans l’aviation, l’emballage et le bâtiment. | The most abundant metal in the Earth’s crust. A thin oxide layer protects it from corrosion, hence its use in aircraft, packaging and buildings.
+f: Au milieu du XIXᵉ siècle, il coûtait plus cher que l’or : Napoléon III le réservait à ses invités de marque. | In the mid-19th century it cost more than gold: Napoleon III kept aluminium cutlery for his guests of honour.
+y: 1825 ; Hans Christian Ørsted
+Si
+a: solide gris foncé à reflets bleutés | dark grey solid with a bluish sheen
+e: Métalloïde semi-conducteur, au-dessous du carbone dans le tableau. Il forme les silicates des roches, le verre et, très pur, les puces électroniques. | A semiconducting metalloid, just below carbon in the table. It forms the silicates of rocks, glass and, when very pure, computer chips.
+f: Le silicium des puces est l’une des matières les plus pures fabriquées : environ un atome étranger par milliard. | Chip-grade silicon is among the purest materials ever made: about one foreign atom per billion.
+y: 1823 ; Jöns Jacob Berzelius
+P
+a: blanc et cireux, rouge en poudre, ou noir et feuilleté | white and waxy, red powder, or black and flaky
+e: Le phosphore blanc P₄ s’enflamme à l’air ; le rouge, stable, sert au frottoir des boîtes d’allumettes. Les phosphates portent l’ADN et l’énergie des cellules (ATP). | White phosphorus, P₄, catches fire in air; the stable red form is used on matchbox strikers. Phosphates carry DNA and the energy of cells (ATP).
+f: Hennig Brand l’a découvert en 1669 en distillant de l’urine, à la recherche de la pierre philosophale. | Hennig Brand discovered it in 1669 by distilling urine in search of the philosopher’s stone.
+y: 1669 ; Hennig Brand
+S
+a: solide jaune citron, cassant | brittle lemon-yellow solid
+e: À température ambiante, il existe en couronnes S₈. Il sert surtout à produire l’acide sulfurique et à vulcaniser le caoutchouc ; les acides aminés cystéine et méthionine en contiennent. | At room temperature it exists as S₈ crowns. It is mostly used to make sulfuric acid and to vulcanise rubber; the amino acids cysteine and methionine contain it.
+f: Les couleurs jaunes et rouges de Io, une lune de Jupiter, viennent du soufre rejeté par ses volcans. | The yellow and red colours of Io, a moon of Jupiter, come from sulfur thrown out by its volcanoes.
+y: Antiquité | Antiquity ; connu au Moyen-Orient avant 2000 av. J.-C. | known in the Middle East before 2000 BC
+Cl
+a: gaz jaune-vert à odeur piquante | yellow-green gas with a pungent smell
+e: Halogène très oxydant. Il désinfecte l’eau, sert à fabriquer le PVC et de nombreux intermédiaires, et existe surtout dans la nature sous forme d’ion chlorure. | A strongly oxidising halogen. It disinfects water, is used to make PVC and many intermediates, and mostly occurs in nature as the chloride ion.
+f: L’eau de Javel porte le nom d’un ancien village devenu quartier de Paris, où elle fut fabriquée à la fin du XVIIIᵉ siècle. | The French name for bleach, “eau de Javel”, comes from a village that is now part of Paris, where it was made in the late 18th century.
+y: 1774 ; Carl Wilhelm Scheele
+Ar
+a: gaz incolore, lueur violette sous décharge | colourless gas, violet glow in a discharge
+e: Troisième gaz de l’air sec (0,93 %). Inerte et bon marché, il protège les soudures et les réactions sensibles à l’air au laboratoire. | The third most abundant gas in dry air (0.93%). Inert and cheap, it protects welds and air-sensitive reactions in the laboratory.
+f: Presque tout l’argon de l’air vient de la désintégration du potassium 40 contenu dans les roches. | Almost all the argon in the air comes from the decay of potassium-40 in rocks.
+y: 1894 ; Lord Rayleigh, William Ramsay
+K
+a: métal blanc argenté, très mou | silvery-white, very soft metal
+e: Métal alcalin plus réactif que le sodium : il s’enflamme au contact de l’eau. L’ion K⁺ est vital pour les nerfs et les muscles, et un engrais majeur. | An alkali metal more reactive than sodium: it catches fire on contact with water. The K⁺ ion is vital to nerves and muscles, and a major fertiliser.
+f: Son isotope 40 rend votre corps légèrement radioactif : environ 4 000 désintégrations par seconde. | Its isotope 40 makes your body slightly radioactive: about 4,000 decays per second.
+y: 1807 ; Humphry Davy
+Ca
+a: métal gris argenté terne | dull silvery-grey metal
+e: Métal alcalino-terreux, cinquième élément de la croûte terrestre. On le trouve dans le calcaire, le ciment, les coquilles et les os. | An alkaline earth metal, the fifth most abundant element in the Earth’s crust. It is found in limestone, cement, shells and bones.
+f: Un adulte en porte environ un kilogramme, dont 99 % dans les os et les dents. | An adult carries about one kilogram of it, 99% of it in bones and teeth.
+y: 1808 ; Humphry Davy
+Sc
+a: métal blanc argenté, jaunit légèrement à l’air | silvery-white metal, turns slightly yellow in air
+e: Premier métal du bloc d, presque toujours à l’état +3. Quelques dixièmes de pour cent suffisent à renforcer nettement l’aluminium. | The first d-block metal, almost always in the +3 state. A few tenths of a percent are enough to strengthen aluminium markedly.
+f: Mendeleïev avait prédit son existence en 1871, sous le nom d’« eka-bore », huit ans avant sa découverte. | Mendeleev predicted it in 1871 as “eka-boron”, eight years before it was discovered.
+y: 1879 ; Lars Fredrik Nilson
+Ti
+a: métal gris clair brillant | shiny light grey metal
+e: Aussi résistant que beaucoup d’aciers pour près de moitié moins lourd, et bien toléré par le corps : avions, implants, prothèses. Son oxyde TiO₂ est le pigment blanc le plus courant. | As strong as many steels at little more than half the weight, and well tolerated by the body: aircraft, implants, prostheses. Its oxide TiO₂ is the most common white pigment.
+f: Le musée Guggenheim de Bilbao est recouvert d’environ 33 000 fines plaques de titane. | The Guggenheim Museum in Bilbao is clad in about 33,000 thin titanium sheets.
+y: 1791 ; William Gregor
+V
+a: métal gris bleuté | bluish-grey metal
+e: Métal de transition surtout utilisé pour durcir les aciers à outils. Ses états +2, +3, +4 et +5 donnent en solution quatre couleurs : violet, vert, bleu et jaune. | A transition metal mostly used to harden tool steels. Its +2, +3, +4 and +5 states give four colours in solution: violet, green, blue and yellow.
+f: Son nom vient de Vanadís, autre nom de Freyja, la déesse nordique de la beauté, à cause de ses composés colorés. | It is named after Vanadís, another name of Freyja, the Norse goddess of beauty, because of its colourful compounds.
+y: 1801 ; Andrés Manuel del Río
+Cr
+a: métal gris argenté très brillant | very shiny silvery-grey metal
+e: Très résistant à la corrosion grâce à son film d’oxyde, il rend l’acier inoxydable (au moins 10,5 %). Cr(III) est peu toxique, Cr(VI) est cancérogène. | Very resistant to corrosion thanks to its oxide film, it makes steel stainless (at least 10.5%). Cr(III) has low toxicity, Cr(VI) is carcinogenic.
+f: Le rouge du rubis et le vert de l’émeraude viennent tous deux de traces d’ions Cr³⁺. | The red of ruby and the green of emerald both come from traces of Cr³⁺ ions.
+y: 1797 ; Louis-Nicolas Vauquelin
+Mn
+a: métal gris argenté, dur et cassant | silvery-grey metal, hard and brittle
+e: Il présente de nombreux états d’oxydation, de +2 (rose pâle) à +7 (violet du permanganate). Il est indispensable à l’acier et à la photosynthèse. | It shows many oxidation states, from +2 (pale pink) to +7 (the purple of permanganate). It is essential to steel and to photosynthesis.
+f: Le fond des océans est parsemé de nodules de manganèse, qui grossissent de quelques millimètres par million d’années. | The ocean floor is scattered with manganese nodules that grow by a few millimetres per million years.
+y: 1774 ; Johan Gottlieb Gahn
+Fe
+a: métal gris brillant, rouille à l’air humide | shiny grey metal, rusts in moist air
+e: Le métal le plus utilisé, sous forme d’acier. Ses états +2 et +3 s’échangent facilement ; dans l’hémoglobine, Fe²⁺ transporte l’oxygène. | The most widely used metal, in the form of steel. Its +2 and +3 states interconvert easily; in haemoglobin, Fe²⁺ carries oxygen.
+f: La fusion nucléaire des étoiles s’arrête au fer et au nickel : au-delà, fusionner coûte de l’énergie au lieu d’en libérer. | Nuclear fusion in stars stops at iron and nickel: beyond them, fusing costs energy instead of releasing it.
+y: Préhistoire | Prehistory ; connu au Moyen-Orient avant 5000 av. J.-C. | known in the Middle East before 5000 BC
+Co
+a: métal gris dur et brillant | hard, shiny grey metal
+e: Métal ferromagnétique utilisé dans les aimants, les alliages résistant à la chaleur et les batteries. La vitamine B₁₂ contient un atome de cobalt. | A ferromagnetic metal used in magnets, heat-resistant alloys and batteries. Vitamin B₁₂ contains a cobalt atom.
+f: Son nom vient des kobolds, des lutins que les mineurs allemands accusaient de gâter leur minerai. | Its name comes from kobolds, goblins that German miners blamed for spoiling their ore.
+y: 1735 ; Georg Brandt
+Ni
+a: métal argenté à reflet légèrement doré | silvery metal with a slight golden tinge
+e: Ferromagnétique et résistant à la corrosion, il entre dans les aciers inoxydables, les pièces de monnaie et les batteries. Divisé, il catalyse les hydrogénations. | Ferromagnetic and corrosion-resistant, it goes into stainless steels, coins and batteries. Finely divided, it catalyses hydrogenations.
+f: Les mineurs l’appelaient Kupfernickel, « cuivre du diable » : son minerai ressemblait au cuivre mais n’en donnait pas. | Miners called it Kupfernickel, “the devil’s copper”: its ore looked like copper ore but yielded none.
+y: 1751 ; Axel Fredrik Cronstedt
+Cu
+a: métal rouge orangé, verdit avec le temps | red-orange metal, turns green over time
+e: Excellent conducteur, il est dans presque tous les fils électriques. Il s’allie à l’étain (bronze) et au zinc (laiton) ; l’ion Cu²⁺ donne des solutions bleues. | An excellent conductor, it is found in almost all electrical wiring. It alloys with tin (bronze) and zinc (brass); the Cu²⁺ ion gives blue solutions.
+f: Le sang des pieuvres est bleu : il transporte l’oxygène avec du cuivre au lieu du fer. | Octopus blood is blue: it carries oxygen with copper instead of iron.
+y: Préhistoire | Prehistory ; travaillé au Moyen-Orient vers 9000 av. J.-C. | worked in the Middle East around 9000 BC
+Zn
+a: métal gris bleuté | bluish-grey metal
+e: Il protège l’acier de la rouille en se corrodant à sa place (galvanisation). C’est aussi un oligoélément présent dans des centaines d’enzymes. | It protects steel from rust by corroding in its place (galvanising). It is also a trace element found in hundreds of enzymes.
+f: Les toits gris de Paris sont en grande partie couverts de zinc. | The grey roofs of Paris are largely covered in zinc.
+y: Antiquité | Antiquity ; métallurgistes indiens, avant 1000 av. J.-C. | Indian metallurgists, before 1000 BC
+Ga
+a: métal argenté brillant | shiny silvery metal
+e: Au-dessous de l’aluminium dans le tableau, il reste liquide sur plus de 2 000 °C. Ses composés GaAs et GaN servent aux LED et à l’électronique rapide. | Below aluminium in the table, it stays liquid over a range of more than 2,000 °C. Its compounds GaAs and GaN are used in LEDs and fast electronics.
+f: Il fond dans la main, à 29,8 °C. | It melts in your hand, at 29.8 °C.
+y: 1875 ; Paul-Émile Lecoq de Boisbaudran
+Ge
+a: solide gris-blanc brillant | shiny grey-white solid
+e: Semi-conducteur de la même famille que le silicium, transparent à l’infrarouge : on en fait des lentilles de caméras thermiques et des fibres optiques. | A semiconductor from the same family as silicon, transparent to infrared: it is used for thermal camera lenses and optical fibres.
+f: Le premier transistor, en 1947, était en germanium et non en silicium. | The first transistor, in 1947, was made of germanium, not silicon.
+y: 1886 ; Clemens Winkler
+As
+a: solide gris métallique, cassant | brittle grey metallic solid
+e: Métalloïde célèbre pour sa toxicité. Il sert aujourd’hui surtout de dopant et dans les semi-conducteurs comme l’arséniure de gallium. | A metalloid famous for its toxicity. Today it is mostly used as a dopant and in semiconductors such as gallium arsenide.
+f: Poison favori des romans, il est devenu facile à détecter en 1836 grâce au test du chimiste James Marsh. | The favourite poison of novels, it became easy to detect in 1836 thanks to the test of the chemist James Marsh.
+y: Antiquité | Antiquity ; connu en Égypte vers 300 ; isolé par Johann Schröder en 1641 | known in Egypt around AD 300; isolated by Johann Schröder in 1641
+Se
+a: gris métallique (stable), rouge ou noir | metallic grey (stable), red or black
+e: Proche du soufre, il est indispensable à très faible dose et toxique au-delà. Le sélénium gris conduit mieux l’électricité quand on l’éclaire. | Close to sulfur, it is essential in tiny amounts and toxic beyond. Grey selenium conducts electricity better when light shines on it.
+f: Il est nommé d’après la Lune (Séléné), parce qu’il ressemble au tellure, nommé d’après la Terre. | It is named after the Moon (Selene), because it resembles tellurium, named after the Earth.
+y: 1817 ; Jöns Jacob Berzelius, Johan Gottlieb Gahn
+Br
+a: liquide rouge-brun, vapeurs orangées | red-brown liquid with orange vapour
+e: Halogène moins réactif que le chlore. Au laboratoire, il s’additionne sur les doubles liaisons : la décoloration de l’eau de brome révèle un alcène. | A halogen less reactive than chlorine. In the lab it adds across double bonds: bromine water losing its colour reveals an alkene.
+f: C’est le seul non-métal liquide à température ambiante. Son nom vient du grec brômos, « puanteur ». | It is the only non-metal that is liquid at room temperature. Its name comes from the Greek bromos, “stench”.
+y: 1825 ; Antoine-Jérôme Balard, Carl Löwig
+Kr
+a: gaz incolore, lueur blanchâtre sous décharge | colourless gas, whitish glow in a discharge
+e: Gaz noble rare de l’air, utilisé dans des lampes, des lasers et des doubles vitrages. On connaît quelques composés, dont KrF₂. | A rare noble gas in the air, used in lamps, lasers and double glazing. A few compounds are known, including KrF₂.
+f: De 1960 à 1983, le mètre était défini par la longueur d’onde d’une raie orange du krypton 86. | From 1960 to 1983 the metre was defined by the wavelength of an orange line of krypton-86.
+y: 1898 ; William Ramsay, Morris Travers
+Rb
+a: métal blanc argenté, très mou | silvery-white, very soft metal
+e: Métal alcalin qui s’enflamme spontanément à l’air. Il sert dans des horloges atomiques et dans les expériences sur les atomes ultrafroids. | An alkali metal that catches fire spontaneously in air. It is used in atomic clocks and in experiments with ultracold atoms.
+f: Le premier condensat de Bose-Einstein, en 1995, a été obtenu avec environ 2 000 atomes de rubidium. | The first Bose–Einstein condensate, in 1995, was made with about 2,000 rubidium atoms.
+y: 1861 ; Robert Bunsen, Gustav Kirchhoff
+Sr
+a: métal argenté, jaunit à l’air | silvery metal, turns yellow in air
+e: Métal alcalino-terreux proche du calcium, qu’il peut remplacer dans les os. Ses sels donnent une flamme rouge vif. | An alkaline earth metal close to calcium, which it can replace in bones. Its salts give a bright red flame.
+f: Le rouge des feux d’artifice vient du strontium. Son nom est celui de Strontian, un village écossais. | The red of fireworks comes from strontium. It is named after Strontian, a Scottish village.
+y: 1790 ; Adair Crawford
+Y
+a: métal blanc argenté | silvery-white metal
+e: Métal du groupe 3 classé parmi les terres rares. On le trouve dans les luminophores, les lasers Nd:YAG et le supraconducteur YBaCuO. | A group 3 metal counted among the rare earths. It is found in phosphors, Nd:YAG lasers and the superconductor YBCO.
+f: Le village suédois d’Ytterby a donné son nom à quatre éléments : yttrium, ytterbium, terbium et erbium. | The Swedish village of Ytterby gave its name to four elements: yttrium, ytterbium, terbium and erbium.
+y: 1794 ; Johan Gadolin
+Zr
+a: métal gris argenté | silvery-grey metal
+e: Très résistant à la corrosion et presque transparent aux neutrons : on en fait les gaines du combustible nucléaire. L’oxyde ZrO₂ sert aux couronnes dentaires. | Very resistant to corrosion and almost transparent to neutrons: it is used to clad nuclear fuel. The oxide ZrO₂ is used for dental crowns.
+f: Les plus vieux matériaux terrestres connus sont des cristaux de zircon (ZrSiO₄) d’environ 4,4 milliards d’années. | The oldest known materials on Earth are zircon crystals (ZrSiO₄) about 4.4 billion years old.
+y: 1789 ; Martin Heinrich Klaproth
+Nb
+a: métal gris, bleuté une fois oxydé | grey metal, bluish when oxidised
+e: Il renforce les aciers des gazoducs et des voitures. Ses alliages avec le titane forment les fils supraconducteurs des aimants d’IRM. | It strengthens the steels of pipelines and cars. Its alloys with titanium make the superconducting wires of MRI magnets.
+f: Il s’est appelé « columbium » aux États-Unis jusqu’en 1949, et ce nom s’y rencontre encore. | It was called “columbium” in the United States until 1949, and the name is still seen there.
+y: 1801 ; Charles Hatchett
+Mo
+a: métal gris clair | light grey metal
+e: Il durcit l’acier et fond au-delà de 2 600 °C. MoS₂ est un lubrifiant solide, et le molybdène est présent dans l’enzyme qui fixe l’azote de l’air. | It hardens steel and melts above 2,600 °C. MoS₂ is a solid lubricant, and molybdenum is found in the enzyme that fixes nitrogen from the air.
+f: Son nom vient du grec molybdos, « plomb » : on a longtemps confondu son minerai avec le plomb et le graphite. | Its name comes from the Greek molybdos, “lead”: its ore was long confused with lead and graphite.
+y: 1778 ; Carl Wilhelm Scheele
+Tc
+a: métal gris argenté | silvery-grey metal
+e: Le plus léger des éléments sans isotope stable. Son isomère ⁹⁹ᵐTc, qui émet un rayon γ facile à détecter, est le plus utilisé en imagerie médicale nucléaire. | The lightest element with no stable isotope. Its isomer ⁹⁹ᵐTc, which emits an easily detected γ ray, is the most widely used in nuclear medical imaging.
+f: Son nom veut dire « artificiel » : c’est le premier élément découvert par synthèse. | Its name means “artificial”: it was the first element to be discovered by making it.
+y: 1937 ; Carlo Perrier, Emilio Segrè
+Ru
+a: métal blanc argenté, dur | hard silvery-white metal
+e: Métal du groupe du platine. Les catalyseurs de Grubbs, qui réarrangent les doubles liaisons (métathèse), en contiennent. | A platinum-group metal. Grubbs catalysts, which rearrange double bonds (metathesis), contain it.
+f: Son nom vient de Ruthenia, nom latin d’une région qui couvrait une partie de la Russie : Karl Klaus l’a découvert à Kazan. | It is named after Ruthenia, the Latin name of a region covering part of Russia: Karl Klaus discovered it in Kazan.
+y: 1844 ; Karl Klaus
+Rh
+a: métal blanc argenté très réfléchissant | highly reflective silvery-white metal
+e: Métal précieux qui réduit les oxydes d’azote dans les pots catalytiques. Le catalyseur de Wilkinson, RhCl(PPh₃)₃, hydrogène les alcènes. | A precious metal that reduces nitrogen oxides in catalytic converters. Wilkinson’s catalyst, RhCl(PPh₃)₃, hydrogenates alkenes.
+f: Son nom vient du grec rhodon, « rose », à cause de la couleur de ses sels. | Its name comes from the Greek rhodon, “rose”, after the colour of its salts.
+y: 1804 ; William Hyde Wollaston
+Pd
+a: métal blanc argenté | silvery-white metal
+e: Métal du groupe du platine et catalyseur vedette des couplages C–C (Suzuki, Heck, Negishi), récompensés par le Nobel 2010. | A platinum-group metal and the star catalyst of C–C couplings (Suzuki, Heck, Negishi), honoured by the 2010 Nobel Prize.
+f: Il peut absorber jusqu’à environ 900 fois son propre volume d’hydrogène. | It can absorb up to about 900 times its own volume of hydrogen.
+y: 1802 ; William Hyde Wollaston
+Ag
+a: métal blanc très brillant, noircit avec le soufre | very shiny white metal, blackened by sulfur
+e: Métal précieux et malléable. Ses halogénures noircissent à la lumière, ce qui a rendu possible la photographie argentique. | A precious, malleable metal. Its halides darken in light, which made film photography possible.
+f: De tous les métaux, c’est celui qui conduit le mieux l’électricité et la chaleur. | Of all metals, it conducts electricity and heat best.
+y: Préhistoire | Prehistory ; connu en Asie Mineure avant 5000 av. J.-C. | known in Asia Minor before 5000 BC
+Cd
+a: métal gris bleuté, mou | soft bluish-grey metal
+e: Proche du zinc mais toxique, il s’accumule dans les reins. Ses usages (batteries Ni-Cd, pigments) sont aujourd’hui très limités. | Close to zinc but toxic, it builds up in the kidneys. Its uses (Ni–Cd batteries, pigments) are now very limited.
+f: Claude Monet appréciait ses pigments jaunes, le sulfure de cadmium. | Claude Monet was fond of its yellow pigments, made of cadmium sulfide.
+y: 1817 ; Friedrich Stromeyer, Karl Samuel Hermann
+In
+a: métal argenté très mou | very soft silvery metal
+e: Allié à l’étain dans l’oxyde ITO, à la fois transparent et conducteur, il est dans presque tous les écrans tactiles. | Combined with tin in the oxide ITO, both transparent and conducting, it is found in almost every touchscreen.
+f: Quand on plie un lingot d’indium, il émet un « cri » : le bruit des cristaux qui se réorientent. | Bend an indium bar and it “cries”: the sound of crystals reorienting.
+y: 1863 ; Ferdinand Reich, Theodor Richter
+Sn
+a: métal blanc argenté (β) ou poudre grise (α) | silvery-white metal (β) or grey powder (α)
+e: Il protège l’acier des boîtes de conserve, forme le bronze avec le cuivre et constitue l’essentiel des soudures électroniques. | It protects the steel of food cans, makes bronze with copper and is the main ingredient of electronic solder.
+f: Au-dessous de 13 °C, l’étain blanc peut se changer lentement en poudre grise : c’est la « peste de l’étain ». | Below 13 °C, white tin can slowly turn into a grey powder: this is “tin pest”.
+y: Antiquité | Antiquity ; connu en Asie Mineure vers 3500 av. J.-C. | known in Asia Minor around 3500 BC
+Sb
+a: solide gris argenté, cassant | brittle silvery-grey solid
+e: Métalloïde utilisé dans les retardateurs de flamme et pour durcir le plomb des batteries. Son symbole vient du latin stibium. | A metalloid used in flame retardants and to harden the lead in batteries. Its symbol comes from the Latin stibium.
+f: Son sulfure noir, la stibine, servait déjà de fard à paupières dans l’Antiquité. | Its black sulfide, stibnite, was already used as eye make-up in antiquity.
+y: Antiquité | Antiquity ; connu des Sumériens vers 3000 av. J.-C. | known to the Sumerians around 3000 BC
+Te
+a: solide gris argenté, cassant | brittle silvery-grey solid
+e: Métalloïde rare, sous le sélénium. Le tellurure de cadmium capte la lumière dans des panneaux solaires à couche mince. | A rare metalloid below selenium. Cadmium telluride captures light in thin-film solar panels.
+f: Une exposition infime suffit à donner une forte haleine d’ail pendant des jours. | A minute exposure is enough to cause strong garlic breath for days.
+y: 1782 ; Franz-Joseph Müller von Reichenstein
+I
+a: paillettes gris-noir brillantes, vapeur violette | shiny grey-black flakes, violet vapour
+e: Halogène solide, indispensable à la thyroïde : on l’ajoute au sel de table. L’amidon prend avec lui une couleur bleu-noir. | A solid halogen, essential to the thyroid: it is added to table salt. Starch turns blue-black with it.
+f: Bernard Courtois l’a découvert en 1811 dans des cendres d’algues, en fabriquant du salpêtre pour la poudre à canon. | Bernard Courtois discovered it in 1811 in seaweed ash while making saltpetre for gunpowder.
+y: 1811 ; Bernard Courtois
+Xe
+a: gaz incolore, lueur bleue sous décharge | colourless gas, blue glow in a discharge
+e: Gaz noble lourd et polarisable, assez pour former de vrais composés comme XeF₂, XeF₄ et XeO₃. Il remplit des lampes puissantes et sert d’anesthésique. | A heavy, polarisable noble gas, enough so to form real compounds such as XeF₂, XeF₄ and XeO₃. It fills powerful lamps and is used as an anaesthetic.
+f: En 1962, Neil Bartlett l’a fait réagir : on croyait jusque-là les gaz nobles incapables de former des composés. | In 1962 Neil Bartlett made it react: until then noble gases were thought unable to form compounds.
+y: 1898 ; William Ramsay, Morris Travers

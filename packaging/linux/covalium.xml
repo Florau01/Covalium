@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-covalium">
+    <comment>Document Covalium</comment>
+    <comment xml:lang="en">Covalium document</comment>
+    <sub-class-of type="application/json"/>
+    <icon name="application-x-covalium"/>
+    <magic priority="60">
+      <match type="string" offset="0" value='{"format":"covalium"'/>
+      <match type="string" offset="0" value='{"format":"paillasse"'/>
+    </magic>
+    <glob pattern="*.covalium" weight="60"/>
+    <glob pattern="*.paillasse" weight="60"/>
+  </mime-type>
+</mime-info>

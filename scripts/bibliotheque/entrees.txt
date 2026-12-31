@@ -1,0 +1,525 @@
+# nom usuel | autres noms français (séparés par ;) | nom anglais ou numéro CAS cherché dans la base
+[Hydrocarbures]
+méthane||methane
+éthane||ethane
+propane||propane
+butane||butane
+2-méthylpropane|isobutane|isobutane
+pentane||pentane
+2-méthylbutane|isopentane|isopentane
+2,2-diméthylpropane|néopentane|neopentane
+hexane||hexane
+heptane||heptane
+octane||octane
+2,2,4-triméthylpentane|isooctane|2,2,4-trimethylpentane
+nonane||nonane
+décane||decane
+dodécane||dodecane
+éthène|éthylène|ethylene
+propène|propylène|propene
+but-1-ène||1-butene
+(E)-but-2-ène||trans-2-butene
+(Z)-but-2-ène||cis-2-butene
+2-méthylpropène|isobutène|isobutene
+pent-1-ène||1-pentene
+hex-1-ène||1-hexene
+oct-1-ène||1-octene
+2-méthylbut-2-ène||2-methyl-2-butene
+buta-1,3-diène|butadiène|1,3-butadiene
+2-méthylbuta-1,3-diène|isoprène|isoprene
+éthyne|acétylène|acetylene
+propyne||propyne
+but-2-yne||2-butyne
+hex-1-yne||1-hexyne
+phényléthyne|phénylacétylène|phenylacetylene
+cyclopropane||cyclopropane
+cyclobutane||cyclobutane
+cyclopentane||cyclopentane
+cyclohexane||cyclohexane
+cycloheptane||cycloheptane
+cyclooctane||cyclooctane
+méthylcyclohexane||methylcyclohexane
+cyclopentène||cyclopentene
+cyclohexène||cyclohexene
+cyclopenta-1,3-diène|cyclopentadiène|cyclopentadiene
+cyclohexa-1,3-diène||1,3-cyclohexadiene
+norbornène|bicyclo[2.2.1]hept-2-ène|498-66-8
+norbornane|bicyclo[2.2.1]heptane|279-23-2
+adamantane||adamantane
+[Composés aromatiques]
+benzène||benzene
+toluène|méthylbenzène|toluene
+o-xylène|1,2-diméthylbenzène|o-xylene
+m-xylène|1,3-diméthylbenzène|m-xylene
+p-xylène|1,4-diméthylbenzène|p-xylene
+mésitylène|1,3,5-triméthylbenzène|mesitylene
+éthylbenzène||ethylbenzene
+cumène|isopropylbenzène;propan-2-ylbenzène|cumene
+tert-butylbenzène||tert-butylbenzene
+styrène|éthénylbenzène;vinylbenzène|styrene
+biphényle|1,1'-biphényle|biphenyl
+naphtalène||naphthalene
+anthracène||anthracene
+phénanthrène||phenanthrene
+pyrène||pyrene
+(E)-stilbène|(E)-1,2-diphényléthène|trans-stilbene
+(Z)-stilbène|(Z)-1,2-diphényléthène|cis-stilbene
+diphénylméthane||diphenylmethane
+triphénylméthane||triphenylmethane
+nitrobenzène||nitrobenzene
+1,3-dinitrobenzène|m-dinitrobenzène|99-65-0
+4-nitrotoluène|p-nitrotoluène;1-méthyl-4-nitrobenzène|4-nitrotoluene
+2-nitrotoluène|o-nitrotoluène;1-méthyl-2-nitrobenzène|2-nitrotoluene
+[Dérivés halogénés]
+dichlorométhane|chlorure de méthylène|dichloromethane
+chloroforme|trichlorométhane|chloroform
+tétrachlorométhane|tétrachlorure de carbone|carbon tetrachloride
+1,2-dichloroéthane||1,2-dichloroethane
+iodométhane|iodure de méthyle|methyl iodide
+bromoéthane|bromure d'éthyle|bromoethane
+iodoéthane|iodure d'éthyle|iodoethane
+1-chlorobutane|chlorure de butyle|1-chlorobutane
+1-bromobutane|bromure de butyle|1-bromobutane
+2-bromobutane||2-bromobutane
+1-iodobutane|iodure de butyle|1-iodobutane
+2-chloro-2-méthylpropane|chlorure de tert-butyle|tert-butyl chloride
+2-bromo-2-méthylpropane|bromure de tert-butyle|tert-butyl bromide
+2-bromopropane|bromure d'isopropyle|2-bromopropane
+1-bromopropane|bromure de propyle|1-bromopropane
+3-bromoprop-1-ène|bromure d'allyle|allyl bromide
+3-chloroprop-1-ène|chlorure d'allyle|allyl chloride
+chlorométhylbenzène|chlorure de benzyle|benzyl chloride
+bromométhylbenzène|bromure de benzyle|benzyl bromide
+bromocyclohexane||bromocyclohexane
+chlorocyclohexane||chlorocyclohexane
+1,2-dibromoéthane||1,2-dibromoethane
+fluorobenzène||fluorobenzene
+chlorobenzène||chlorobenzene
+bromobenzène||bromobenzene
+iodobenzène||iodobenzene
+4-bromotoluène|1-bromo-4-méthylbenzène|4-bromotoluene
+1-chloro-2,4-dinitrobenzène||1-chloro-2,4-dinitrobenzene
+iodoforme|triiodométhane|iodoform
+[Alcools]
+méthanol||methanol
+éthanol||ethanol
+propan-1-ol||1-propanol
+propan-2-ol|isopropanol;alcool isopropylique|2-propanol
+butan-1-ol||1-butanol
+butan-2-ol||2-butanol
+(R)-butan-2-ol||14898-79-4
+(S)-butan-2-ol||4221-99-2
+2-méthylpropan-1-ol|isobutanol|isobutanol
+2-méthylpropan-2-ol|tert-butanol;alcool tert-butylique|tert-butanol
+pentan-1-ol||1-pentanol
+3-méthylbutan-1-ol|alcool isoamylique|3-methyl-1-butanol
+2-méthylbutan-2-ol|alcool tert-amylique|2-methyl-2-butanol
+hexan-1-ol||1-hexanol
+octan-1-ol||1-octanol
+octan-2-ol||2-octanol
+prop-2-én-1-ol|alcool allylique|allyl alcohol
+prop-2-yn-1-ol|alcool propargylique|propargyl alcohol
+cyclopentanol||cyclopentanol
+cyclohexanol||cyclohexanol
+1-méthylcyclohexan-1-ol|1-méthylcyclohexanol|1-methylcyclohexanol
+phénylméthanol|alcool benzylique|benzyl alcohol
+2-phényléthanol|2-phényléthan-1-ol|2-phenylethanol
+1-phényléthanol|1-phényléthan-1-ol|1-phenylethanol
+diphénylméthanol|benzhydrol|diphenylmethanol
+triphénylméthanol|trityl alcool|triphenylmethanol
+éthane-1,2-diol|éthylène glycol|ethylene glycol
+propane-1,2-diol|propylène glycol|propylene glycol
+propane-1,3-diol||1,3-propanediol
+propane-1,2,3-triol|glycérol|glycerol
+butane-1,4-diol||1,4-butanediol
+2,3-diméthylbutane-2,3-diol|pinacol|pinacol
+[Phénols]
+phénol||phenol
+2-méthylphénol|o-crésol|o-cresol
+4-méthylphénol|p-crésol|p-cresol
+4-nitrophénol|p-nitrophénol|4-nitrophenol
+2-nitrophénol|o-nitrophénol|2-nitrophenol
+2,4,6-trinitrophénol|acide picrique|picric acid
+catéchol|benzène-1,2-diol;pyrocatéchol|catechol
+résorcinol|benzène-1,3-diol|resorcinol
+hydroquinone|benzène-1,4-diol|hydroquinone
+naphtalén-1-ol|1-naphtol|1-naphthol
+naphtalén-2-ol|2-naphtol;β-naphtol|2-naphthol
+gaïacol|2-méthoxyphénol|guaiacol
+BHT|2,6-di-tert-butyl-4-méthylphénol|butylated hydroxytoluene
+thymol|5-méthyl-2-(propan-2-yl)phénol|thymol
+carvacrol|2-méthyl-5-(propan-2-yl)phénol|carvacrol
+bisphénol A|4,4'-(propane-2,2-diyl)diphénol|bisphenol A
+[Éthers et époxydes]
+éther diéthylique|éthoxyéthane;éther éthylique|diethyl ether
+MTBE|2-méthoxy-2-méthylpropane|methyl tert-butyl ether
+tétrahydrofurane|THF;oxolane|tetrahydrofuran
+1,4-dioxane|dioxane|1,4-dioxane
+1,2-diméthoxyéthane|DME;glyme|1,2-dimethoxyethane
+anisole|méthoxybenzène|anisole
+phénétole|éthoxybenzène|phenetole
+oxyde de diphényle|éther diphénylique|diphenyl ether
+oxirane|oxyde d'éthylène|ethylene oxide
+2-méthyloxirane|oxyde de propylène|propylene oxide
+2-phényloxirane|oxyde de styrène|styrene oxide
+7-oxabicyclo[4.1.0]heptane|oxyde de cyclohexène|cyclohexene oxide
+3,4-dihydro-2H-pyrane|DHP|110-87-2
+18-couronne-6|1,4,7,10,13,16-hexaoxacyclooctadécane|18-crown-6
+[Aldéhydes et cétones]
+méthanal|formaldéhyde|formaldehyde
+éthanal|acétaldéhyde|acetaldehyde
+propanal||propanal
+butanal||butanal
+2-méthylpropanal|isobutyraldéhyde|isobutyraldehyde
+prop-2-énal|acroléine|acrolein
+(E)-but-2-énal|crotonaldéhyde|123-73-9
+benzaldéhyde||benzaldehyde
+4-méthoxybenzaldéhyde|p-anisaldéhyde|p-anisaldehyde
+4-nitrobenzaldéhyde|p-nitrobenzaldéhyde|4-nitrobenzaldehyde
+4-chlorobenzaldéhyde|p-chlorobenzaldéhyde|4-chlorobenzaldehyde
+2-hydroxybenzaldéhyde|salicylaldéhyde|salicylaldehyde
+4-(diméthylamino)benzaldéhyde||4-dimethylaminobenzaldehyde
+(E)-cinnamaldéhyde|(E)-3-phénylprop-2-énal|trans-cinnamaldehyde
+vanilline|4-hydroxy-3-méthoxybenzaldéhyde|vanillin
+pipéronal|1,3-benzodioxole-5-carbaldéhyde|piperonal
+furfural|furane-2-carbaldéhyde|furfural
+glyoxal|éthanedial|glyoxal
+propanone|acétone;propan-2-one|acetone
+butanone|butan-2-one;méthyléthylcétone|2-butanone
+pentan-2-one||2-pentanone
+pentan-3-one||3-pentanone
+4-méthylpentan-2-one|MIBK|methyl isobutyl ketone
+4-hydroxy-4-méthylpentan-2-one|diacétone alcool|diacetone alcohol
+4-méthylpent-3-én-2-one|oxyde de mésityle|mesityl oxide
+but-3-én-2-one|MVK;méthylvinylcétone|methyl vinyl ketone
+cyclopentanone||cyclopentanone
+cyclohexanone||cyclohexanone
+2-méthylcyclohexanone|2-méthylcyclohexan-1-one|2-methylcyclohexanone
+4-tert-butylcyclohexanone|4-tert-butylcyclohexan-1-one|4-tert-butylcyclohexanone
+cyclohex-2-én-1-one|cyclohexénone|2-cyclohexen-1-one
+acétophénone|1-phényléthan-1-one;1-phényléthanone|acetophenone
+benzophénone|diphénylméthanone|benzophenone
+chalcone|(E)-1,3-diphénylprop-2-én-1-one|trans-chalcone
+dibenzylidèneacétone|(1E,4E)-1,5-diphénylpenta-1,4-dién-3-one|35225-79-7
+pentane-2,4-dione|acétylacétone|acetylacetone
+butane-2,3-dione|diacétyle|diacetyl
+benzile|1,2-diphényléthane-1,2-dione|benzil
+benzoïne|2-hydroxy-1,2-diphényléthan-1-one|benzoin
+1,4-benzoquinone|cyclohexa-2,5-diène-1,4-dione;p-benzoquinone|p-benzoquinone
+naphtalène-1,4-dione|1,4-naphtoquinone|1,4-naphthoquinone
+anthraquinone|anthracène-9,10-dione|anthraquinone
+ninhydrine|2,2-dihydroxyindane-1,3-dione|ninhydrin
+[Acides carboxyliques]
+acide formique|acide méthanoïque|formic acid
+acide acétique|acide éthanoïque|acetic acid
+acide propanoïque|acide propionique|propionic acid
+acide butanoïque|acide butyrique|butyric acid
+acide 2-méthylpropanoïque|acide isobutyrique|isobutyric acid
+acide 2,2-diméthylpropanoïque|acide pivalique|pivalic acid
+acide pentanoïque|acide valérique|valeric acid
+acide hexanoïque|acide caproïque|hexanoic acid
+acide dodécanoïque|acide laurique|lauric acid
+acide hexadécanoïque|acide palmitique|palmitic acid
+acide octadécanoïque|acide stéarique|stearic acid
+acide oléique|acide (Z)-octadéc-9-énoïque|oleic acid
+acide linoléique|acide (9Z,12Z)-octadéca-9,12-diénoïque|linoleic acid
+acide acrylique|acide prop-2-énoïque|acrylic acid
+acide chloroacétique|acide 2-chloroéthanoïque|chloroacetic acid
+acide trichloroacétique|acide trichloroéthanoïque|trichloroacetic acid
+acide trifluoroacétique|TFA;acide trifluoroéthanoïque|trifluoroacetic acid
+acide benzoïque||benzoic acid
+acide 4-méthylbenzoïque|acide p-toluique|4-methylbenzoic acid
+acide 4-nitrobenzoïque|acide p-nitrobenzoïque|4-nitrobenzoic acid
+acide 4-aminobenzoïque|PABA|4-aminobenzoic acid
+acide anthranilique|acide 2-aminobenzoïque|anthranilic acid
+acide salicylique|acide 2-hydroxybenzoïque|salicylic acid
+acide 4-hydroxybenzoïque||4-hydroxybenzoic acid
+acide phénylacétique|acide 2-phényléthanoïque|phenylacetic acid
+acide (E)-cinnamique|acide (E)-3-phénylprop-2-énoïque|trans-cinnamic acid
+acide oxalique|acide éthanedioïque|oxalic acid
+acide malonique|acide propanedioïque|malonic acid
+acide succinique|acide butanedioïque|succinic acid
+acide adipique|acide hexanedioïque|adipic acid
+acide maléique|acide (Z)-but-2-ènedioïque|maleic acid
+acide fumarique|acide (E)-but-2-ènedioïque|fumaric acid
+acide phtalique|acide benzène-1,2-dicarboxylique|phthalic acid
+acide téréphtalique|acide benzène-1,4-dicarboxylique|terephthalic acid
+acide citrique|acide 2-hydroxypropane-1,2,3-tricarboxylique|citric acid
+acide (S)-lactique|acide L-lactique;acide (S)-2-hydroxypropanoïque|79-33-4
+acide (R)-lactique|acide D-lactique;acide (R)-2-hydroxypropanoïque|10326-41-7
+acide lactique|acide 2-hydroxypropanoïque|lactic acid
+acide L-tartrique|acide (2R,3R)-2,3-dihydroxybutanedioïque;acide (+)-tartrique|87-69-4
+acide D-tartrique|acide (2S,3S)-2,3-dihydroxybutanedioïque;acide (−)-tartrique|147-71-7
+acide mésotartrique|acide (2R,3S)-2,3-dihydroxybutanedioïque;acide tartrique méso|147-73-9
+acide L-malique|acide (S)-2-hydroxybutanedioïque|97-67-6
+acide (R)-mandélique|acide (R)-2-hydroxy-2-phényléthanoïque|611-71-2
+acide mandélique|acide 2-hydroxy-2-phényléthanoïque|90-64-2
+acide pyruvique|acide 2-oxopropanoïque|pyruvic acid
+acide p-toluènesulfonique|APTS;acide 4-méthylbenzènesulfonique|p-toluenesulfonic acid
+acide méthanesulfonique||methanesulfonic acid
+[Esters, anhydrides et chlorures d'acyle]
+formiate d'éthyle|méthanoate d'éthyle|ethyl formate
+acétate de méthyle|éthanoate de méthyle|methyl acetate
+acétate d'éthyle|éthanoate d'éthyle|ethyl acetate
+acétate de butyle|éthanoate de butyle|butyl acetate
+acétate d'isoamyle|éthanoate de 3-méthylbutyle|isoamyl acetate
+acétate de benzyle|éthanoate de benzyle|benzyl acetate
+acétate de phényle|éthanoate de phényle|phenyl acetate
+acétate de vinyle|éthanoate d'éthényle|vinyl acetate
+butanoate d'éthyle|butyrate d'éthyle|ethyl butyrate
+butanoate de méthyle|butyrate de méthyle|methyl butyrate
+benzoate de méthyle||methyl benzoate
+benzoate d'éthyle||ethyl benzoate
+salicylate de méthyle|2-hydroxybenzoate de méthyle|methyl salicylate
+acrylate de méthyle|prop-2-énoate de méthyle|methyl acrylate
+méthacrylate de méthyle|2-méthylprop-2-énoate de méthyle|methyl methacrylate
+malonate de diéthyle|propanedioate de diéthyle|diethyl malonate
+acétylacétate d'éthyle|3-oxobutanoate d'éthyle|ethyl acetoacetate
+phtalate de diéthyle|benzène-1,2-dicarboxylate de diéthyle|diethyl phthalate
+γ-butyrolactone|oxolan-2-one|gamma-butyrolactone
+carbonate de diméthyle||dimethyl carbonate
+anhydride acétique|anhydride éthanoïque|acetic anhydride
+anhydride maléique|furane-2,5-dione|maleic anhydride
+anhydride succinique|oxolane-2,5-dione|succinic anhydride
+anhydride phtalique|2-benzofurane-1,3-dione|phthalic anhydride
+chlorure d'acétyle|chlorure d'éthanoyle|acetyl chloride
+chlorure de benzoyle||benzoyl chloride
+chlorure d'oxalyle|dichlorure d'éthanedioyle|oxalyl chloride
+chlorure de tosyle|chlorure de 4-méthylbenzènesulfonyle|p-toluenesulfonyl chloride
+chlorure de mésyle|chlorure de méthanesulfonyle|methanesulfonyl chloride
+[Amines]
+méthanamine|méthylamine|methylamine
+diméthylamine|N-méthylméthanamine|dimethylamine
+triméthylamine|N,N-diméthylméthanamine|trimethylamine
+éthanamine|éthylamine|ethylamine
+diéthylamine|N-éthyléthanamine|diethylamine
+triéthylamine|N,N-diéthyléthanamine|triethylamine
+DIPEA|N,N-diisopropyléthylamine;base de Hünig|N,N-diisopropylethylamine
+diisopropylamine||diisopropylamine
+butan-1-amine|butylamine|butylamine
+2-méthylpropan-2-amine|tert-butylamine|tert-butylamine
+cyclohexanamine|cyclohexylamine|cyclohexylamine
+phénylméthanamine|benzylamine|benzylamine
+(R)-1-phényléthan-1-amine|(R)-1-phényléthylamine|3886-69-9
+(S)-1-phényléthan-1-amine|(S)-1-phényléthylamine|2627-86-3
+aniline|benzénamine;phénylamine|aniline
+N-méthylaniline||N-methylaniline
+N,N-diméthylaniline||N,N-dimethylaniline
+4-méthylaniline|p-toluidine|p-toluidine
+4-méthoxyaniline|p-anisidine|p-anisidine
+4-nitroaniline|p-nitroaniline|4-nitroaniline
+2-nitroaniline|o-nitroaniline|2-nitroaniline
+4-aminophénol|p-aminophénol|4-aminophenol
+diphénylamine|N-phénylaniline|diphenylamine
+éthane-1,2-diamine|éthylènediamine|ethylenediamine
+hexane-1,6-diamine|hexaméthylènediamine|hexamethylenediamine
+2-aminoéthan-1-ol|éthanolamine|ethanolamine
+triéthanolamine|2,2',2''-nitrilotriéthanol|triethanolamine
+TMEDA|N,N,N',N'-tétraméthyléthane-1,2-diamine|N,N,N',N'-tetramethylethylenediamine
+EDTA|acide éthylènediaminetétraacétique|ethylenediaminetetraacetic acid
+phénylhydrazine||phenylhydrazine
+2,4-dinitrophénylhydrazine|2,4-DNPH|2,4-dinitrophenylhydrazine
+[Amides, nitriles et dérivés]
+formamide|méthanamide|formamide
+DMF|N,N-diméthylformamide;N,N-diméthylméthanamide|N,N-dimethylformamide
+acétamide|éthanamide|acetamide
+N,N-diméthylacétamide|DMAc;N,N-diméthyléthanamide|N,N-dimethylacetamide
+benzamide||benzamide
+acétanilide|N-phényléthanamide;N-phénylacétamide|acetanilide
+urée||urea
+ε-caprolactame|azépan-2-one|caprolactam
+NMP|1-méthylpyrrolidin-2-one|872-50-4
+succinimide|pyrrolidine-2,5-dione|succinimide
+NBS|N-bromosuccinimide;1-bromopyrrolidine-2,5-dione|N-bromosuccinimide
+phtalimide|isoindole-1,3-dione|phthalimide
+acétonitrile|éthanenitrile|acetonitrile
+propanenitrile|propionitrile|propionitrile
+prop-2-ènenitrile|acrylonitrile|acrylonitrile
+benzonitrile||benzonitrile
+nitrométhane||nitromethane
+DMSO|diméthylsulfoxyde;méthylsulfinylméthane|dimethyl sulfoxide
+HMPA|hexaméthylphosphoramide|hexamethylphosphoramide
+DCC|N,N'-dicyclohexylcarbodiimide|dicyclohexylcarbodiimide
+AIBN|azobisisobutyronitrile;2,2'-azobis(2-méthylpropanenitrile)|78-67-1
+[Hétérocycles]
+pyridine||pyridine
+2,6-diméthylpyridine|2,6-lutidine|2,6-lutidine
+DMAP|4-diméthylaminopyridine;N,N-diméthylpyridin-4-amine|4-dimethylaminopyridine
+pyrrole|1H-pyrrole|pyrrole
+pyrrolidine||pyrrolidine
+pipéridine||piperidine
+pipérazine||piperazine
+morpholine||morpholine
+furane||furan
+thiophène||thiophene
+imidazole|1H-imidazole|imidazole
+pyrazole|1H-pyrazole|pyrazole
+pyrimidine||pyrimidine
+indole|1H-indole|indole
+quinoléine||quinoline
+isoquinoléine||isoquinoline
+2,2'-bipyridine||2,2'-bipyridine
+1,10-phénanthroline||1,10-phenanthroline
+DBU|1,8-diazabicyclo[5.4.0]undéc-7-ène|DBU
+DABCO|1,4-diazabicyclo[2.2.2]octane|1,4-diazabicyclo[2.2.2]octane
+[Acides aminés]
+glycine|acide aminoacétique|glycine
+L-alanine|acide (S)-2-aminopropanoïque|L-alanine
+D-alanine|acide (R)-2-aminopropanoïque|D-alanine
+L-valine||L-valine
+L-leucine||L-leucine
+L-isoleucine||L-isoleucine
+L-méthionine||L-methionine
+L-proline||L-proline
+L-phénylalanine||L-phenylalanine
+L-tyrosine||L-tyrosine
+L-tryptophane||L-tryptophan
+L-sérine||L-serine
+L-thréonine||L-threonine
+L-cystéine||L-cysteine
+L-asparagine||L-asparagine
+L-glutamine||L-glutamine
+acide L-aspartique||L-aspartic acid
+acide L-glutamique||L-glutamic acid
+L-lysine||L-lysine
+L-arginine||L-arginine
+L-histidine||L-histidine
+[Sucres et vitamines]
+D-glucose||50-99-7
+β-D-glucopyranose||492-61-5
+α-D-glucopyranose||492-62-6
+saccharose|α-D-glucopyranoside de β-D-fructofuranosyle|sucrose
+acide L-ascorbique|vitamine C|ascorbic acid
+xylitol||xylitol
+D-mannitol||D-mannitol
+D-sorbitol|D-glucitol|D-sorbitol
+[Produits naturels]
+(R)-limonène|(+)-limonène|5989-27-5
+(S)-limonène|(−)-limonène|5989-54-8
+(−)-menthol|L-menthol;(1R,2S,5R)-5-méthyl-2-(propan-2-yl)cyclohexan-1-ol|2216-51-5
+(−)-menthone|(2S,5R)-5-méthyl-2-(propan-2-yl)cyclohexan-1-one|14073-97-3
+(R)-carvone|(−)-carvone;(5R)-2-méthyl-5-(prop-1-én-2-yl)cyclohex-2-én-1-one|6485-40-1
+(S)-carvone|(+)-carvone;(5S)-2-méthyl-5-(prop-1-én-2-yl)cyclohex-2-én-1-one|2244-16-8
+(+)-camphre|(1R,4R)-1,7,7-triméthylbicyclo[2.2.1]heptan-2-one|464-49-3
+camphre|1,7,7-triméthylbicyclo[2.2.1]heptan-2-one|76-22-2
+(+)-α-pinène||7785-70-8
+(−)-β-pinène||18172-67-3
+géraniol|(E)-3,7-diméthylocta-2,6-dién-1-ol|106-24-1
+nérol|(Z)-3,7-diméthylocta-2,6-dién-1-ol|106-25-2
+géranial|(E)-3,7-diméthylocta-2,6-diénal|141-27-5
+linalol|3,7-diméthylocta-1,6-dién-3-ol|linalool
+citronellal|3,7-diméthyloct-6-énal|citronellal
+eugénol|2-méthoxy-4-(prop-2-én-1-yl)phénol|eugenol
+(E)-isoeugénol|2-méthoxy-4-[(E)-prop-1-én-1-yl]phénol|5932-68-3
+(E)-anéthole|1-méthoxy-4-[(E)-prop-1-én-1-yl]benzène|trans-anethole
+estragole|1-méthoxy-4-(prop-2-én-1-yl)benzène|estragole
+coumarine|2H-chromén-2-one|coumarin
+indigo|(2E)-2-(3-oxo-1,3-dihydro-2H-indol-2-ylidène)-1,2-dihydro-3H-indol-3-one|482-89-3
+caféine|1,3,7-triméthylpurine-2,6-dione|caffeine
+théobromine|3,7-diméthylpurine-2,6-dione|theobromine
+nicotine|(S)-3-(1-méthylpyrrolidin-2-yl)pyridine|54-11-5
+quinine|(R)-[(2S,4S,5R)-5-éthényl-1-azabicyclo[2.2.2]octan-2-yl](6-méthoxyquinoléin-4-yl)méthanol|quinine
+cholestérol||cholesterol
+testostérone|17β-hydroxyandrost-4-én-3-one|testosterone
+progestérone|prégn-4-ène-3,20-dione|progesterone
+estradiol|17β-estradiol;estra-1,3,5(10)-triène-3,17β-diol|estradiol
+squalène||squalene
+β-carotène||beta-carotene
+[Médicaments]
+aspirine|acide acétylsalicylique;acide 2-acétyloxybenzoïque|aspirin
+paracétamol|N-(4-hydroxyphényl)éthanamide|acetaminophen
+ibuprofène|acide 2-[4-(2-méthylpropyl)phényl]propanoïque|ibuprofen
+(S)-ibuprofène|acide (S)-2-[4-(2-méthylpropyl)phényl]propanoïque|51146-56-6
+naproxène|acide (S)-2-(6-méthoxynaphtalén-2-yl)propanoïque|naproxen
+benzocaïne|4-aminobenzoate d'éthyle|benzocaine
+lidocaïne|2-(diéthylamino)-N-(2,6-diméthylphényl)éthanamide|lidocaine
+phénacétine|N-(4-éthoxyphényl)éthanamide|phenacetin
+sulfanilamide|4-aminobenzènesulfonamide|sulfanilamide
+phénytoïne|5,5-diphénylimidazolidine-2,4-dione|phenytoin
+[Colorants et indicateurs]
+phénolphtaléine|3,3-bis(4-hydroxyphényl)-2-benzofuran-1(3H)-one|phenolphthalein
+fluorescéine|3',6'-dihydroxy-3H-spiro[2-benzofurane-1,9'-xanthén]-3-one|2321-07-5
+bleu de méthylène|chlorure de 3,7-bis(diméthylamino)phénothiazin-5-ium|methylene blue
+hélianthine|méthylorange (forme acide);acide 4-{[4-(diméthylamino)phényl]diazényl}benzènesulfonique|502-02-3
+azobenzène|(E)-diphényldiazène|17082-12-1
+[Organométalliques et réactifs de synthèse]
+bromure de phénylmagnésium||phenylmagnesium bromide
+bromure d'éthylmagnésium||ethylmagnesium bromide
+n-butyllithium|butyllithium|butyllithium
+triphénylphosphine|triphénylphosphane|triphenylphosphine
+oxyde de triphénylphosphine||triphenylphosphine oxide
+chlorure de triméthylsilyle|chlorotriméthylsilane|trimethylsilyl chloride
+tétraméthylsilane|TMS|tetramethylsilane
+borohydrure de sodium|tétrahydruroborate de sodium|sodium borohydride
+hydrure d'aluminium et de lithium|tétrahydruroaluminate de lithium|16853-85-3
+hydrure de sodium||sodium hydride
+éthanolate de sodium|éthylate de sodium|sodium ethoxide
+méthanolate de sodium|méthylate de sodium|sodium methoxide
+tert-butanolate de potassium|tert-butylate de potassium|potassium tert-butoxide
+acétate de sodium|éthanoate de sodium|sodium acetate
+benzoate de sodium||sodium benzoate
+mCPBA|acide 3-chloroperbenzoïque;acide 3-chlorobenzène-1-carboperoxoïque|3-chloroperbenzoic acid
+[Acides, bases et sels minéraux]
+eau||water
+acide chlorhydrique|chlorure d'hydrogène|hydrogen chloride
+bromure d'hydrogène|acide bromhydrique|hydrogen bromide
+iodure d'hydrogène|acide iodhydrique|hydrogen iodide
+acide sulfurique||sulfuric acid
+acide nitrique||nitric acid
+acide phosphorique||phosphoric acid
+acide borique||boric acid
+ammoniac||ammonia
+hydroxyde de sodium|soude|sodium hydroxide
+hydroxyde de potassium|potasse|potassium hydroxide
+hydroxyde de lithium||lithium hydroxide
+hydroxyde de calcium||calcium hydroxide
+carbonate de sodium||sodium carbonate
+carbonate de potassium||potassium carbonate
+carbonate de calcium||calcium carbonate
+hydrogénocarbonate de sodium|bicarbonate de sodium|sodium bicarbonate
+chlorure de sodium||sodium chloride
+chlorure de potassium||potassium chloride
+chlorure de calcium||calcium chloride
+chlorure d'ammonium||ammonium chloride
+bromure de sodium||sodium bromide
+bromure de potassium||potassium bromide
+iodure de sodium||sodium iodide
+iodure de potassium||potassium iodide
+sulfate de sodium||sodium sulfate
+sulfate de magnésium||magnesium sulfate
+sulfate de cuivre(II)||copper sulfate
+nitrate d'argent||silver nitrate
+nitrite de sodium||sodium nitrite
+thiosulfate de sodium||sodium thiosulfate
+hydrogénosulfite de sodium|bisulfite de sodium|sodium bisulfite
+hydrogénophtalate de potassium||potassium hydrogen phthalate
+cyanure de sodium||sodium cyanide
+azoture de sodium|azide de sodium|sodium azide
+chlorure d'aluminium||aluminum chloride
+chlorure de fer(III)||ferric chloride
+chlorure de zinc||zinc chloride
+chlorure de thionyle||thionyl chloride
+pentachlorure de phosphore||phosphorus pentachloride
+trichlorure de phosphore||phosphorus trichloride
+tribromure de phosphore||phosphorus tribromide
+trifluorure de bore||boron trifluoride
+[Oxydants et corps simples]
+permanganate de potassium||potassium permanganate
+dichromate de potassium||potassium dichromate
+trioxyde de chrome||chromium trioxide
+hypochlorite de sodium||sodium hypochlorite
+peroxyde d'hydrogène|eau oxygénée|hydrogen peroxide
+tétroxyde d'osmium||osmium tetroxide
+periodate de sodium|métaperiodate de sodium|7790-28-5
+dioxyde de carbone||carbon dioxide
+monoxyde de carbone||carbon monoxide
+dichlore||chlorine
+dibrome||bromine
+diiode||iodine
+dihydrogène||hydrogen
+dioxygène||oxygen
+diazote||nitrogen
+ozone||ozone
+magnésium||magnesium
+zinc||zinc
+sodium||sodium

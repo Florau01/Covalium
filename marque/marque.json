@@ -1,0 +1,8 @@
+{
+  "name": "Covalium",
+  "id": "fr.covalium.app",
+  "extension": "covalium",
+  "background": "#0B4450",
+  "repo": "Florau01/Covalium",
+  "former": { "name": "Paillasse", "id": "fr.paillasse.app", "extension": "paillasse" }
+}

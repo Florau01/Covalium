@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "La page ne peut qu'enregistrer ou lire un fichier choisi par la personne, et ouvrir une source citée dans le navigateur.",
+  "windows": ["main"],
+  "permissions": ["allow-save-file", "allow-set-unsaved", "allow-open-source", "allow-open-file", "allow-take-opened"]
+}

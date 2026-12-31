@@ -1,0 +1,320 @@
+Cs
+a: métal jaune doré pâle, très mou | pale golden, very soft metal
+e: Métal alcalin parmi les plus réactifs : il explose au contact de l’eau. Il sert surtout aux horloges atomiques et aux fluides de forage. | One of the most reactive alkali metals: it explodes on contact with water. It is mostly used in atomic clocks and drilling fluids.
+f: Depuis 1967, la seconde est définie par 9 192 631 770 périodes d’une onde émise par le césium 133. | Since 1967 the second has been defined as 9,192,631,770 periods of a wave emitted by caesium-133.
+y: 1860 ; Robert Bunsen, Gustav Kirchhoff
+Ba
+a: métal gris argenté | silvery-grey metal
+e: Métal alcalino-terreux lourd. Ses sels solubles sont toxiques, mais son sulfate, très insoluble, est avalé sans danger pour les radiographies du tube digestif. | A heavy alkaline earth metal. Its soluble salts are toxic, but its very insoluble sulfate is swallowed safely for X-rays of the digestive tract.
+f: Le vert des feux d’artifice vient du baryum. | The green of fireworks comes from barium.
+y: 1772 ; Carl Wilhelm Scheele (isolé par Humphry Davy en 1808) | Carl Wilhelm Scheele (isolated by Humphry Davy in 1808)
+La
+a: métal blanc argenté, ternit vite | silvery-white metal, tarnishes quickly
+e: Premier des lanthanides, presque toujours à l’état +3. Il entre dans les verres optiques, les batteries nickel-hydrure et les catalyseurs de raffinage. | The first lanthanide, almost always in the +3 state. It goes into optical glass, nickel–metal hydride batteries and refinery catalysts.
+f: Son nom vient du grec lanthanein, « être caché » : il se dissimulait dans l’oxyde de cérium. | Its name comes from the Greek lanthanein, “to lie hidden”: it was concealed in cerium oxide.
+y: 1839 ; Carl Gustaf Mosander
+Ce
+a: métal gris argenté | silvery-grey metal
+e: Seul lanthanide courant qui passe facilement à l’état +4 : Ce(IV) est un oxydant classique au laboratoire. CeO₂ polit le verre et équipe les pots catalytiques. | The only common lanthanide that easily reaches the +4 state: Ce(IV) is a classic laboratory oxidant. CeO₂ polishes glass and is used in catalytic converters.
+f: « Terre rare » peu rare : la croûte terrestre en contient à peu près autant que de cuivre. | Not so rare for a “rare earth”: the Earth’s crust contains about as much of it as copper.
+y: 1803 ; Jöns Jacob Berzelius, Wilhelm Hisinger, Martin Heinrich Klaproth
+Pr
+a: métal gris argenté, se couvre d’oxyde vert | silvery-grey metal that grows a green oxide
+e: Lanthanide utilisé avec le néodyme dans les aimants puissants. Il colore des verres et des céramiques en jaune-vert. | A lanthanide used with neodymium in powerful magnets. It colours glass and ceramics yellow-green.
+f: Son nom veut dire « jumeau vert » : il a été séparé d’un faux élément, le didyme, en même temps que le néodyme. | Its name means “green twin”: it was separated from a false element, didymium, together with neodymium.
+y: 1885 ; Carl Auer von Welsbach
+Nd
+a: métal blanc argenté, ternit vite | silvery-white metal, tarnishes quickly
+e: Lanthanide des lasers Nd:YAG et des aimants Nd₂Fe₁₄B, présents dans les casques audio, les disques durs et les éoliennes. | The lanthanide of Nd:YAG lasers and Nd₂Fe₁₄B magnets, found in headphones, hard drives and wind turbines.
+f: Les aimants au néodyme sont les aimants permanents les plus puissants du commerce. | Neodymium magnets are the strongest permanent magnets on the market.
+y: 1885 ; Carl Auer von Welsbach
+Pm
+a: métal argenté, ses sels luisent dans le noir | silvery metal whose salts glow in the dark
+e: Seul lanthanide sans isotope stable. Le prométhium 147 a servi dans des peintures lumineuses et des piles nucléaires miniatures. | The only lanthanide with no stable isotope. Promethium-147 has been used in luminous paint and miniature nuclear batteries.
+f: Il porte le nom de Prométhée, qui vola le feu aux dieux : il a été trouvé dans les produits d’un réacteur nucléaire. | It is named after Prometheus, who stole fire from the gods: it was found among the products of a nuclear reactor.
+y: 1945 ; Jacob Marinsky, Lawrence Glendenin, Charles Coryell
+Sm
+a: métal blanc argenté | silvery-white metal
+e: Lanthanide des aimants samarium-cobalt, qui tiennent à haute température. SmI₂ est un réducteur à un électron très apprécié en synthèse. | The lanthanide of samarium–cobalt magnets, which withstand high temperatures. SmI₂ is a one-electron reductant prized in synthesis.
+f: C’est le premier élément nommé, indirectement, d’après une personne : l’ingénieur russe Samarski, via le minerai samarskite. | It was the first element named, indirectly, after a person: the Russian engineer Samarsky, through the mineral samarskite.
+y: 1879 ; Paul-Émile Lecoq de Boisbaudran
+Eu
+a: métal blanc argenté, s’oxyde très vite | silvery-white metal that oxidises very fast
+e: Le plus réactif des lanthanides ; il existe aussi à l’état +2 (4f⁷ demi-rempli). Ses ions donnent le rouge et le bleu d’écrans et de lampes. | The most reactive lanthanide; it also exists in the +2 state (half-filled 4f⁷). Its ions give the red and blue of screens and lamps.
+f: Les billets en euros brillent en rouge sous UV : cette lueur est attribuée à des complexes d’europium. | Euro banknotes glow red under UV light: the glow is attributed to europium complexes.
+y: 1896 ; Eugène-Anatole Demarçay
+Gd
+a: métal blanc argenté | silvery-white metal
+e: Sept électrons 4f célibataires le rendent très magnétique. Ses complexes chélatés servent d’agents de contraste en IRM. | Seven unpaired 4f electrons make it strongly magnetic. Its chelate complexes are used as MRI contrast agents.
+f: Il est ferromagnétique au-dessous de 20 °C environ : un aimant l’attire l’hiver et le lâche quand il se réchauffe. | It is ferromagnetic below about 20 °C: a magnet attracts it in winter and lets go when it warms up.
+y: 1880 ; Jean Charles Galissard de Marignac
+Tb
+a: métal blanc argenté | silvery-white metal
+e: Lanthanide qui donne la lumière verte des lampes fluorescentes et améliore la tenue en température des aimants. | A lanthanide that gives the green light of fluorescent lamps and helps magnets withstand heat.
+f: L’alliage Terfenol-D, à base de terbium, change de longueur dans un champ magnétique : il transforme une vitre en haut-parleur. | The terbium alloy Terfenol-D changes length in a magnetic field: it can turn a window into a loudspeaker.
+y: 1843 ; Carl Gustaf Mosander
+Dy
+a: métal blanc argenté | silvery-white metal
+e: Lanthanide ajouté aux aimants au néodyme des moteurs électriques pour qu’ils gardent leur force à chaud. | A lanthanide added to the neodymium magnets of electric motors so that they keep their strength when hot.
+f: Son nom vient du grec dysprositos, « difficile d’accès » : il a fallu plus de trente essais pour l’isoler de son oxyde. | Its name comes from the Greek dysprositos, “hard to get at”: more than thirty attempts were needed to separate its oxide.
+y: 1886 ; Paul-Émile Lecoq de Boisbaudran
+Ho
+a: métal blanc argenté | silvery-white metal
+e: Lanthanide utilisé dans des lasers chirurgicaux et pour concentrer les champs magnétiques. Son oxyde sert à étalonner les spectrophotomètres. | A lanthanide used in surgical lasers and to concentrate magnetic fields. Its oxide is used to calibrate spectrophotometers.
+f: Avec le dysprosium, c’est l’élément naturel dont l’atome a le plus fort moment magnétique. Il est nommé d’après Stockholm (Holmia). | With dysprosium, it is the natural element whose atoms have the largest magnetic moment. It is named after Stockholm (Holmia).
+y: 1878 ; Jacques-Louis Soret, Marc Delafontaine
+Er
+a: métal blanc argenté | silvery-white metal
+e: Lanthanide dont l’ion Er³⁺ émet vers 1,55 µm, là où les fibres optiques absorbent le moins. | A lanthanide whose Er³⁺ ion emits near 1.55 µm, where optical fibres absorb least.
+f: Internet lui doit beaucoup : des amplificateurs à l’erbium relancent la lumière dans les câbles sous-marins. | The internet owes it a lot: erbium amplifiers boost the light in undersea cables.
+y: 1843 ; Carl Gustaf Mosander
+Tm
+a: métal gris argenté | silvery-grey metal
+e: Le plus rare des lanthanides stables. Le thulium 170 a servi de source de rayons X portable. | The rarest of the stable lanthanides. Thulium-170 has been used as a portable X-ray source.
+f: Il porte le nom de Thulé, pays légendaire de l’extrême Nord. | It is named after Thule, a legendary land in the far north.
+y: 1879 ; Per Teodor Cleve
+Yb
+a: métal blanc argenté, mou | soft silvery-white metal
+e: Lanthanide à couche 4f complète, qui existe aussi à l’état +2. Il dope des lasers à fibre très puissants. | A lanthanide with a full 4f shell that also exists in the +2 state. It is used in very powerful fibre lasers.
+f: Les horloges optiques à ytterbium sont si stables qu’elles dériveraient de moins d’une seconde sur l’âge de l’Univers. | Ytterbium optical clocks are so stable that they would drift by less than a second over the age of the Universe.
+y: 1878 ; Jean Charles Galissard de Marignac
+Lu
+a: métal blanc argenté | silvery-white metal
+e: Dernier des lanthanides, le plus dur et le plus dense. Le lutécium 177 traite des tumeurs neuroendocrines et de la prostate. | The last lanthanide, the hardest and densest. Lutetium-177 is used to treat neuroendocrine and prostate tumours.
+f: Son nom vient de Lutèce, l’ancien nom de Paris, où Georges Urbain l’a identifié. | It is named after Lutetia, the ancient name of Paris, where Georges Urbain identified it.
+y: 1907 ; Georges Urbain, Carl Auer von Welsbach
+Hf
+a: métal gris acier brillant | shiny steel-grey metal
+e: Presque un jumeau du zirconium, dont il est difficile à séparer. Il absorbe bien les neutrons (barres de contrôle) et isole les transistors modernes (HfO₂). | Almost a twin of zirconium, from which it is hard to separate. It absorbs neutrons well (control rods) and insulates modern transistors (HfO₂).
+f: Il a été découvert à Copenhague, dont le nom latin est Hafnia. | It was discovered in Copenhagen, whose Latin name is Hafnia.
+y: 1922 ; Dirk Coster, George de Hevesy
+Ta
+a: métal gris-bleu très dense | very dense blue-grey metal
+e: Presque inattaquable par les acides et bien toléré par le corps. Il forme de minuscules condensateurs, présents dans les téléphones. | Almost immune to acids and well tolerated by the body. It makes tiny capacitors, found in phones.
+f: Son nom vient de Tantale, condamné à ne jamais boire l’eau qui l’entoure : le métal reste dans l’acide sans l’absorber. | It is named after Tantalus, doomed never to drink the water around him: the metal sits in acid without absorbing it.
+y: 1802 ; Anders Gustaf Ekeberg
+W
+a: métal gris-blanc brillant | shiny grey-white metal
+e: Très dense et très dur sous forme de carbure (forets, plaquettes de coupe). Il a longtemps formé le filament des ampoules. | Very dense, and very hard as its carbide (drill bits, cutting tools). It long served as the filament of light bulbs.
+f: C’est le métal au point de fusion le plus élevé : environ 3 420 °C. | It has the highest melting point of all metals: about 3,420 °C.
+y: 1783 ; Juan José et Fausto de Elhuyar | Juan José and Fausto de Elhuyar
+Re
+a: métal gris argenté | silvery-grey metal
+e: L’un des éléments les plus rares de la croûte terrestre. Il renforce les aubes des moteurs d’avion et catalyse le raffinage de l’essence. | One of the rarest elements in the Earth’s crust. It strengthens jet engine blades and catalyses petrol refining.
+f: Découvert en 1925 et nommé d’après le Rhin, c’est l’un des derniers éléments stables à avoir été trouvés. | Discovered in 1925 and named after the Rhine, it was one of the last stable elements to be found.
+y: 1925 ; Walter Noddack, Ida Tacke, Otto Berg
+Os
+a: métal argenté à reflet bleu | silvery metal with a blue tinge
+e: Métal du groupe du platine, dur et cassant. Son tétroxyde OsO₄, volatil et très toxique, transforme les alcènes en diols syn. | A hard, brittle platinum-group metal. Its tetroxide OsO₄, volatile and very toxic, turns alkenes into syn diols.
+f: C’est l’élément naturel le plus dense, de justesse devant l’iridium : un litre pèse 22,6 kg. | It is the densest natural element, just ahead of iridium: one litre weighs 22.6 kg.
+y: 1803 ; Smithson Tennant
+Ir
+a: métal blanc argenté très dur | very hard silvery-white metal
+e: Le métal le plus résistant à la corrosion. On le trouve dans des bougies d’allumage, des catalyseurs et des complexes luminescents d’écrans OLED. | The most corrosion-resistant metal. It is found in spark plugs, catalysts and the luminescent complexes of OLED screens.
+f: Une couche mondiale d’argile riche en iridium, vieille de 66 millions d’années, a trahi l’astéroïde de la fin des dinosaures. | A worldwide layer of iridium-rich clay, 66 million years old, gave away the asteroid that ended the dinosaurs.
+y: 1803 ; Smithson Tennant
+Pt
+a: métal blanc argenté brillant | shiny silvery-white metal
+e: Métal précieux peu réactif et excellent catalyseur (pots catalytiques, piles à combustible). Le cisplatine, un complexe plan carré, soigne des cancers. | An unreactive precious metal and an excellent catalyst (catalytic converters, fuel cells). Cisplatin, a square planar complex, treats cancers.
+f: Jusqu’en 2019, le kilogramme était défini par un cylindre de platine iridié conservé à Sèvres. | Until 2019 the kilogram was defined by a platinum–iridium cylinder kept in Sèvres, France.
+y: Antiquité | Antiquity ; travaillé par des peuples précolombiens ; décrit par Antonio de Ulloa en 1748 | worked by pre-Columbian peoples; described by Antonio de Ulloa in 1748
+Au
+a: métal jaune brillant | shiny yellow metal
+e: Métal noble qui ne ternit pas. Sa couleur jaune vient d’effets relativistes, qui rapprochent ses niveaux 5d et 6s. | A noble metal that does not tarnish. Its yellow colour comes from relativistic effects, which bring its 5d and 6s levels closer.
+f: Un seul gramme d’or peut être battu en une feuille d’environ un mètre carré. | A single gram of gold can be beaten into a sheet of about one square metre.
+y: Préhistoire | Prehistory ; connu des premiers humains | known to early humans
+Hg
+a: liquide argenté très mobile | very fluid silvery liquid
+e: Métal liquide dense, qui dissout l’or et d’autres métaux en amalgames. Ses vapeurs et ses composés organiques sont très toxiques. | A dense liquid metal that dissolves gold and other metals into amalgams. Its vapour and its organic compounds are very toxic.
+f: C’est le seul métal liquide à 20 °C : il ne gèle qu’à −39 °C. | It is the only metal that is liquid at 20 °C: it freezes only at −39 °C.
+y: Antiquité | Antiquity ; connu en Égypte vers 1500 av. J.-C. | known in Egypt around 1500 BC
+Tl
+a: métal blanc argenté, bleuit à l’air | silvery-white metal, turns blue-grey in air
+e: Métal mou et très toxique. Il préfère l’état +1 à l’état +3 : c’est l’effet de la paire inerte 6s². | A soft, very toxic metal. It prefers the +1 state to +3: this is the inert pair effect of 6s².
+f: Son nom vient du grec thallos, « jeune pousse », à cause de sa raie d’émission vert vif. | Its name comes from the Greek thallos, “green shoot”, after its bright green emission line.
+y: 1861 ; William Crookes
+Pb
+a: métal gris bleuté, terne et mou | dull, soft bluish-grey metal
+e: Dense et facile à travailler, il arrête les rayons X et sert aux batteries au plomb. Sa toxicité pour le système nerveux l’a chassé des tuyaux, des peintures et de l’essence. | Dense and easy to work, it stops X-rays and is used in lead–acid batteries. Its toxicity to the nervous system has driven it out of pipes, paint and petrol.
+f: Le mot « plombier » vient de lui : les Romains faisaient leurs canalisations en plomb. | The word “plumber” comes from its Latin name, plumbum: the Romans made their pipes of lead.
+y: Préhistoire | Prehistory ; connu en Asie Mineure vers 7000 av. J.-C. | known in Asia Minor around 7000 BC
+Bi
+a: métal argenté à reflet rosé, cristaux irisés | silvery metal with a pink tinge, iridescent crystals
+e: Métal lourd étonnamment peu toxique, présent dans des médicaments pour l’estomac. Il remplace le plomb dans des soudures. | A surprisingly low-toxicity heavy metal, found in stomach medicines. It replaces lead in some solders.
+f: On le croyait stable : en 2003, une équipe française a mesuré sa désintégration, un milliard de fois plus lente que l’âge de l’Univers. | It was thought to be stable: in 2003 a French team measured its decay, with a half-life a billion times the age of the Universe.
+y: vers 1500 | c. 1500 ; alchimistes européens et métallurgistes incas | European alchemists and Inca metalworkers
+Po
+a: métal argenté | silvery metal
+e: Très radioactif et très toxique. C’est le seul élément à cristalliser en réseau cubique simple dans les conditions ordinaires. | Highly radioactive and very toxic. It is the only element that crystallises in a simple cubic lattice under ordinary conditions.
+f: Marie Curie l’a nommé d’après la Pologne, qui n’existait plus comme État à cette époque. | Marie Curie named it after Poland, which did not exist as a state at the time.
+y: 1898 ; Marie et Pierre Curie | Marie and Pierre Curie
+At
+a: jamais vu en quantité visible ; sans doute métallique | never seen in visible amounts; probably metallic
+e: Halogène radioactif dont l’isotope le plus stable vit environ 8 heures. L’astate 211 est étudié contre des cancers. | A radioactive halogen whose most stable isotope lasts about 8 hours. Astatine-211 is being studied against cancers.
+f: C’est l’élément naturel le plus rare : toute la croûte terrestre en contient au plus quelques dizaines de grammes. | It is the rarest natural element: the whole of the Earth’s crust holds a few tens of grams at most.
+y: 1940 ; Dale Corson, Kenneth MacKenzie, Emilio Segrè
+Rn
+a: gaz incolore et inodore | colourless, odourless gas
+e: Gaz noble radioactif issu de l’uranium des roches. Il peut s’accumuler dans les caves et les maisons mal aérées. | A radioactive noble gas produced from uranium in rocks. It can build up in cellars and poorly ventilated houses.
+f: C’est la deuxième cause de cancer du poumon après le tabac. | It is the second leading cause of lung cancer after smoking.
+y: 1899 ; Ernest Rutherford, Robert B. Owens
+Fr
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Le plus lourd des alcalins connus. Son isotope le plus stable, le francium 223, vit 22 minutes. | The heaviest alkali metal known in any quantity. Its most stable isotope, francium-223, lasts 22 minutes.
+f: Marguerite Perey, élève de Marie Curie, l’a découvert à Paris en 1939 et l’a nommé d’après la France. | Marguerite Perey, a student of Marie Curie, discovered it in Paris in 1939 and named it after France.
+y: 1939 ; Marguerite Perey
+Ra
+a: métal blanc argenté, noircit à l’air | silvery-white metal, blackens in air
+e: Alcalino-terreux très radioactif, issu de l’uranium. Le radium 223 sert contre des métastases osseuses. | A highly radioactive alkaline earth metal, produced from uranium. Radium-223 is used against bone metastases.
+f: Dans les années 1920, il faisait briller les cadrans de montres ; les ouvrières qui les peignaient en sont tombées gravement malades. | In the 1920s it made watch dials glow; the women who painted them fell seriously ill.
+y: 1898 ; Marie et Pierre Curie | Marie and Pierre Curie
+Ac
+a: métal blanc argenté, luit en bleu dans le noir | silvery-white metal, glows blue in the dark
+e: Premier des actinides, chimiquement proche du lanthane. L’actinium 225 est étudié pour détruire des tumeurs par ses rayons α. | The first actinide, chemically close to lanthanum. Actinium-225 is being studied to destroy tumours with its α rays.
+f: À masse égale, l’actinium 227 est environ 70 fois plus radioactif que le radium 226 : il fait luire l’air autour de lui. | Weight for weight, actinium-227 is about 70 times more radioactive than radium-226: it makes the air around it glow.
+y: 1899 ; André-Louis Debierne
+Th
+a: métal argenté, noircit à l’air | silvery metal, blackens in air
+e: Faiblement radioactif et environ trois fois plus abondant que l’uranium. C’est un combustible nucléaire possible. | Weakly radioactive and about three times as abundant as uranium. It is a possible nuclear fuel.
+f: Il porte le nom de Thor, dieu nordique du tonnerre. Son oxyde faisait briller les manchons des lampes à gaz. | It is named after Thor, the Norse god of thunder. Its oxide made gas lamp mantles glow.
+y: 1829 ; Jöns Jacob Berzelius
+Pa
+a: métal argenté brillant | shiny silvery metal
+e: Actinide rare, toxique et très radioactif, sans usage en dehors de la recherche. Son état le plus stable est +5. | A rare, toxic and highly radioactive actinide with no use outside research. Its most stable state is +5.
+f: Son nom veut dire « avant l’actinium » : il se transforme en actinium en se désintégrant. | Its name means “before actinium”: it turns into actinium as it decays.
+y: 1913 ; Kasimir Fajans, Oswald Göhring
+U
+a: métal gris argenté, noircit à l’air | silvery-grey metal, blackens in air
+e: Actinide naturel, faiblement radioactif. Son isotope 235 est fissile : il alimente les centrales nucléaires. | A natural, weakly radioactive actinide. Its isotope 235 is fissile and fuels nuclear power plants.
+f: À Oklo, au Gabon, des réactions nucléaires en chaîne ont eu lieu naturellement il y a près de deux milliards d’années. | At Oklo, in Gabon, nuclear chain reactions took place naturally nearly two billion years ago.
+y: 1789 ; Martin Heinrich Klaproth
+Np
+a: métal argenté | silvery metal
+e: Premier élément au-delà de l’uranium. Il se forme en petites quantités dans les réacteurs nucléaires. | The first element beyond uranium. It forms in small amounts in nuclear reactors.
+f: Il suit l’uranium comme Neptune suit Uranus dans le Système solaire. | It follows uranium just as Neptune follows Uranus in the Solar System.
+y: 1940 ; Edwin McMillan, Philip Abelson
+Pu
+a: métal argenté, ternit en gris puis en jaune | silvery metal, tarnishes to grey then yellow
+e: Actinide fissile produit dans les réacteurs. En solution, il peut présenter quatre états d’oxydation en même temps, chacun de sa couleur. | A fissile actinide made in reactors. In solution it can show four oxidation states at the same time, each with its own colour.
+f: La chaleur du plutonium 238 alimente encore les sondes Voyager, lancées en 1977. | The heat of plutonium-238 still powers the Voyager probes, launched in 1977.
+y: 1941 ; Glenn Seaborg, Arthur Wahl, Joseph Kennedy, Edwin McMillan
+Am
+a: métal blanc argenté | silvery-white metal
+e: Actinide produit dans les réacteurs, surtout à l’état +3. L’américium 241 ionise l’air de certains détecteurs de fumée. | An actinide made in reactors, mostly in the +3 state. Americium-241 ionises the air inside some smoke detectors.
+f: Seaborg a révélé sa découverte en 1945 dans une émission de radio pour enfants, quelques jours avant l’annonce officielle. | Seaborg revealed its discovery in 1945 on a children’s radio show, days before the official announcement.
+y: 1944 ; Glenn Seaborg, Ralph James, Leon Morgan, Albert Ghiorso
+Cm
+a: métal argenté, luit en violet dans le noir | silvery metal, glows purple in the dark
+e: Actinide très radioactif. Le curium 244 sert de source de rayons α pour analyser des roches. | A highly radioactive actinide. Curium-244 is used as an α-ray source to analyse rocks.
+f: Nommé d’après Marie et Pierre Curie, il équipe les robots martiens, qui l’utilisent pour connaître la composition des roches. | Named after Marie and Pierre Curie, it travels on Mars rovers, which use it to find out what rocks are made of.
+y: 1944 ; Glenn Seaborg, Ralph James, Albert Ghiorso
+Bk
+a: métal argenté | silvery metal
+e: Actinide artificiel, surtout à l’état +3 et parfois +4. Il ne sert qu’à la recherche. | An artificial actinide, mostly in the +3 state and sometimes +4. It is used only for research.
+f: Il a fallu 22 mg de berkélium 249 pour créer les premiers atomes de tennesse, l’élément 117. | It took 22 mg of berkelium-249 to create the first atoms of tennessine, element 117.
+y: 1949 ; Stanley Thompson, Albert Ghiorso, Glenn Seaborg
+Cf
+a: métal blanc argenté | silvery-white metal
+e: Actinide artificiel. Le californium 252 est une source de neutrons compacte, utilisée pour démarrer des réacteurs et analyser des matériaux. | An artificial actinide. Californium-252 is a compact neutron source, used to start reactors and analyse materials.
+f: Un seul microgramme de californium 252 émet plus de 2 millions de neutrons par seconde. | A single microgram of californium-252 emits more than 2 million neutrons per second.
+y: 1950 ; Stanley Thompson, Kenneth Street Jr., Albert Ghiorso, Glenn Seaborg
+Es
+a: métal argenté, luit en bleu dans le noir | silvery metal, glows blue in the dark
+e: Le plus lourd des éléments déjà observés en quantité visible. Sa radioactivité détruit peu à peu ses propres cristaux. | The heaviest element ever seen in visible amounts. Its radioactivity gradually destroys its own crystals.
+f: Il a été trouvé en 1952 dans les débris de la première bombe à hydrogène, et son nom gardé secret jusqu’en 1955. | It was found in 1952 in the debris of the first hydrogen bomb, and kept secret until 1955.
+y: 1952 ; Albert Ghiorso et al.
+Fm
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Actinide artificiel, surtout à l’état +3. On n’en a jamais préparé assez pour étudier le métal pur. | An artificial actinide, mostly in the +3 state. Not enough has ever been made to study the pure metal.
+f: C’est l’élément le plus lourd que l’on puisse former en bombardant des noyaux plus légers de neutrons. | It is the heaviest element that can be made by bombarding lighter nuclei with neutrons.
+y: 1953 ; Albert Ghiorso et al.
+Md
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Actinide artificiel produit atome par atome dans un accélérateur, surtout à l’état +3. | An artificial actinide made atom by atom in an accelerator, mostly in the +3 state.
+f: Les premiers résultats, en 1955, reposaient sur 17 atomes seulement. Il est nommé d’après Mendeleïev. | The first results, in 1955, relied on only 17 atoms. It is named after Mendeleev.
+y: 1955 ; Albert Ghiorso, Bernard Harvey, Gregory Choppin, Stanley Thompson, Glenn Seaborg
+No
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Seul actinide qui préfère l’état +2 en solution, car sa couche 5f est alors complète. | The only actinide that prefers the +2 state in solution, since its 5f shell is then full.
+f: Trois laboratoires, en Suède, aux États-Unis et en URSS, se sont disputé sa découverte pendant des décennies. | Three laboratories, in Sweden, the United States and the USSR, argued over its discovery for decades.
+y: 1966 ; Evguéni Donets et al. (Doubna) | Yevgeny Donets et al. (Dubna)
+Lr
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Dernier des actinides, à l’état +3. Il porte le nom d’Ernest Lawrence, inventeur du cyclotron. | The last actinide, in the +3 state. It is named after Ernest Lawrence, inventor of the cyclotron.
+f: En 2015, son énergie d’ionisation a été mesurée un atome à la fois, avec un isotope qui vit 27 secondes. | In 2015 its ionisation energy was measured one atom at a time, with an isotope that lasts 27 seconds.
+y: 1961 ; Albert Ghiorso, Torbjørn Sikkeland, Almon Larsh, Robert Latimer
+Rf
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Premier des éléments superlourds (transactinides). Sa chimie, à l’état +4, ressemble à celle du hafnium. | The first superheavy (transactinide) element. Its chemistry, in the +4 state, resembles that of hafnium.
+f: Son nom a fait l’objet d’une longue querelle entre Américains et Soviétiques, qui l’appelaient « kourtchatovium ». | Its name was long disputed between the Americans and the Soviets, who called it “kurchatovium”.
+y: 1969 ; Albert Ghiorso et al. ; Ivo Zvára et al. | Albert Ghiorso et al.; Ivo Zvára et al.
+Db
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 5, proche du niobium et du tantale par sa chimie à l’état +5. | A superheavy group 5 element, close to niobium and tantalum in its +5 chemistry.
+f: Il est nommé d’après Doubna, ville russe dont le laboratoire a participé à la découverte d’une dizaine d’éléments. | It is named after Dubna, a Russian town whose laboratory helped discover about ten elements.
+y: 1970 ; Albert Ghiorso et al. ; Viktor Drouïne et al. | Albert Ghiorso et al.; Viktor Druin et al.
+Sg
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 6, sous le tungstène. On a réussi à former son hexacarbonyle, Sg(CO)₆, avec quelques atomes. | A superheavy group 6 element, below tungsten. Its hexacarbonyl, Sg(CO)₆, has been made from a handful of atoms.
+f: Avec l’oganesson, c’est l’un des deux éléments officiellement nommés du vivant de la personne honorée. | With oganesson, it is one of the two elements officially named during the lifetime of the person honoured.
+y: 1974 ; Albert Ghiorso et al.
+Bh
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 7, sous le rhénium. On a pu montrer qu’il forme un oxychlorure volatil. | A superheavy group 7 element, below rhenium. It has been shown to form a volatile oxychloride.
+f: En 2000, sa chimie a été étudiée avec six atomes en tout. Il est nommé d’après Niels Bohr. | In 2000 its chemistry was studied with six atoms in all. It is named after Niels Bohr.
+y: 1981 ; Gottfried Münzenberg et al.
+Hs
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 8, sous l’osmium. Comme lui, il forme un tétroxyde volatil, HsO₄. | A superheavy group 8 element, below osmium. Like it, it forms a volatile tetroxide, HsO₄.
+f: Il a fallu moins de dix atomes pour prouver l’existence de HsO₄. Il est nommé d’après la Hesse, une région d’Allemagne. | Fewer than ten atoms were enough to prove that HsO₄ exists. It is named after Hesse, a state in Germany.
+y: 1984 ; Gottfried Münzenberg, Peter Armbruster et al.
+Mt
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 9, sous l’iridium. Sa chimie n’a encore jamais été étudiée par l’expérience. | A superheavy group 9 element, below iridium. Its chemistry has never been studied experimentally.
+f: Il rend hommage à Lise Meitner, qui a expliqué la fission nucléaire et n’a jamais reçu le Nobel. | It honours Lise Meitner, who explained nuclear fission and never received the Nobel Prize.
+y: 1982 ; Gottfried Münzenberg, Peter Armbruster et al.
+Ds
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 10, sous le platine. Ses propriétés chimiques sont seulement calculées. | A superheavy group 10 element, below platinum. Its chemical properties are only calculated.
+f: Il a été identifié à Darmstadt le 9 novembre 1994, à partir d’un seul atome. | It was identified in Darmstadt on 9 November 1994, from a single atom.
+y: 1994 ; Sigurd Hofmann et al.
+Rg
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 11, sous l’or. On prévoit que son état le plus stable est +3. | A superheavy group 11 element, below gold. Its most stable state is expected to be +3.
+f: Découvert en 1994, il porte le nom de Wilhelm Röntgen, qui avait découvert les rayons X en 1895. | Discovered in 1994, it is named after Wilhelm Röntgen, who had discovered X-rays in 1895.
+y: 1994 ; Sigurd Hofmann et al.
+Cn
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 12, sous le mercure. Très volatil, il se dépose sur l’or comme un métal, plus faiblement que le mercure. | A superheavy group 12 element, below mercury. Very volatile, it sticks to gold like a metal, but more weakly than mercury.
+f: Son nom a été officialisé le 19 février 2010, jour anniversaire de la naissance de Copernic. | Its name was made official on 19 February 2010, the anniversary of Copernicus’s birth.
+y: 1996 ; Sigurd Hofmann et al.
+Nh
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 13, sous le thallium. Ses propriétés sont presque toutes prédites. | A superheavy group 13 element, below thallium. Almost all its properties are predicted.
+f: C’est le premier élément découvert en Asie : l’équipe japonaise en a produit trois atomes en neuf ans. | It is the first element discovered in Asia: the Japanese team made three atoms of it in nine years.
+y: 2004 ; Kōsuke Morita et al.
+Fl
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 14, sous le plomb. Les effets relativistes le rendent volatil et peu réactif. | A superheavy group 14 element, below lead. Relativistic effects make it volatile and rather unreactive.
+f: Il se trouve près de l’« îlot de stabilité », où des noyaux superlourds devraient vivre plus longtemps. | It lies close to the “island of stability”, where superheavy nuclei should live longer.
+y: 1999 ; Iouri Oganessian et al. | Yuri Oganessian et al.
+Mc
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 15, sous le bismuth. On prévoit un état +1 stable, inhabituel dans ce groupe. | A superheavy group 15 element, below bismuth. A stable +1 state is expected, unusual in this group.
+f: Il est nommé d’après la région de Moscou ; ses atomes se changent en nihonium en moins d’une seconde. | It is named after the Moscow region; its atoms turn into nihonium in less than a second.
+y: 2003 ; Iouri Oganessian et al. | Yuri Oganessian et al.
+Lv
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 16, sous le polonium. On prévoit qu’il préfère l’état +2. | A superheavy group 16 element, below polonium. It is expected to prefer the +2 state.
+f: Il rend hommage au laboratoire Lawrence Livermore, en Californie, partenaire de Doubna. | It honours the Lawrence Livermore laboratory in California, a partner of Dubna.
+y: 2000 ; Iouri Oganessian et al. | Yuri Oganessian et al.
+Ts
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Élément superlourd du groupe 17, sous l’astate. Il devrait se comporter davantage comme un métal que comme un halogène. | A superheavy group 17 element, below astatine. It should behave more like a metal than a halogen.
+f: C’est le dernier élément découvert à ce jour (2010). Il est nommé d’après le Tennessee. | It is the most recently discovered element so far (2010). It is named after Tennessee.
+y: 2010 ; Iouri Oganessian et al. | Yuri Oganessian et al.
+Og
+a: jamais vu en quantité visible | never seen in visible amounts
+e: Le plus lourd des éléments connus, au bas du groupe des gaz nobles. On prévoit pourtant qu’il est solide et assez réactif. | The heaviest known element, at the bottom of the noble gas group. Yet it is expected to be solid and fairly reactive.
+f: On n’en a produit que quelques atomes, qui vivent moins d’une milliseconde. | Only a few atoms have ever been made, each lasting less than a millisecond.
+y: 2002 ; Iouri Oganessian et al. | Yuri Oganessian et al.

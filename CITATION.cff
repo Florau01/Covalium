@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: Si Covalium t’aide dans un travail, merci de le citer. / If Covalium helps your work, please cite it.
+title: Covalium
+abstract: >-
+  Atelier de chimie : dessin de molécules, vue 3D, stéréochimie, symétrie, complexes, mécanismes, réactivité et montages.
+  Tout est calculé sur l’appareil, sans connexion.
+type: software
+authors:
+  - family-names: RAUTU
+    given-names: Florentin
+version: 1.0.0
+date-released: 2027-01-01
+license: GPL-3.0-only
+repository-code: https://github.com/Florau01/Covalium
