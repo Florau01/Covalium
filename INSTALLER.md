@@ -13,7 +13,7 @@ Les fichiers sont dans la page [**Releases**](https://github.com/Florau01/Covali
 | Windows 10 et 11 | `Covalium_…_x64-setup.exe` |
 | Mac, Apple Silicon ou Intel (macOS 12 ou plus récent) | `Covalium_…_universal.dmg` |
 | Android 7 ou plus récent, téléphone et tablette | `Covalium_…_android.apk` |
-| iPhone, iPad | la version web, une fois en ligne |
+| iPhone, iPad | la version web : [covalium.pages.dev](https://covalium.pages.dev) |
 
 ## Linux
 
@@ -46,7 +46,7 @@ L’application ne demande aucune permission. Un document `.covalium` s’ouvre 
 
 ## iPhone et iPad
 
-Ouvrir le site dans Safari, bouton **Partager**, **Sur l’écran d’accueil**. Ouvrir ensuite Covalium depuis cette icône, pas depuis Safari : les dessins y sont gardés à part.
+Ouvrir [covalium.pages.dev](https://covalium.pages.dev) dans Safari, bouton **Partager**, **Sur l’écran d’accueil**. Ouvrir ensuite Covalium depuis cette icône, pas depuis Safari : les dessins y sont gardés à part.
 
 ---
 
@@ -58,4 +58,4 @@ The files are on the [**Releases**](https://github.com/Florau01/Covalium/release
 - **Mac**: open `Covalium_…_universal.dmg` and drag Covalium into Applications. macOS refuses the first time: **System Settings**, **Privacy & Security**, at the very bottom, **Open Anyway**.
 - **Android 7 or later**: open `Covalium_…_android.apk` on the device, and allow the browser or the Files app to install apps.
 - **Linux**: use the commands above, with the file for your system.
-- **iPhone and iPad**: open the web version in Safari, **Share**, **Add to Home Screen**, then open Covalium from that icon.
+- **iPhone and iPad**: open [covalium.pages.dev](https://covalium.pages.dev) in Safari, **Share**, **Add to Home Screen**, then open Covalium from that icon.

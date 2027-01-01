@@ -49,7 +49,7 @@ The files are on the [**Releases**](https://github.com/Florau01/Covalium/release
 | Fedora, openSUSE | `Covalium-1.0.1-1.x86_64.rpm` |
 | Arch, Omarchy, EndeavourOS | `covalium-1.0.1-1-x86_64.pkg.tar.zst` |
 | Other Linux | `Covalium_1.0.1_x86_64.flatpak` or `Covalium_1.0.1_amd64.AppImage` |
-| iPhone, iPad, or nothing to install | the web version, once it is online |
+| iPhone, iPad, or nothing to install | the web version: [covalium.pages.dev](https://covalium.pages.dev) |
 
 On an ARM Linux computer, take the `arm64` or `aarch64` file. More details in [INSTALLER.md](INSTALLER.md#english).
 

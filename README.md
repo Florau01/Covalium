@@ -49,7 +49,7 @@ Les fichiers sont dans la page [**Releases**](https://github.com/Florau01/Covali
 | Fedora, openSUSE | `Covalium-1.0.1-1.x86_64.rpm` |
 | Arch, Omarchy, EndeavourOS | `covalium-1.0.1-1-x86_64.pkg.tar.zst` |
 | Autre Linux | `Covalium_1.0.1_x86_64.flatpak` ou `Covalium_1.0.1_amd64.AppImage` |
-| iPhone, iPad, ou sans rien installer | la version web, dès sa mise en ligne |
+| iPhone, iPad, ou sans rien installer | la version web : [covalium.pages.dev](https://covalium.pages.dev) |
 
 Pour un PC Linux ARM, prendre le fichier `arm64` ou `aarch64`. Le guide complet est dans [INSTALLER.md](INSTALLER.md).
 
