@@ -2,7 +2,7 @@
 // © 2026 Florentin RAUTU — https://github.com/Florau01/Covalium — termes additionnels : MENTIONS.md
 import { kindOf, KINDS, type PieceKind, type Pt } from './pieces';
 import { extent } from './render';
-import { addNote, attach, EMPTY_SCHEME, newPiece, type Piece, place, type Scheme } from './scheme';
+import { addNote, attach, EMPTY_SCHEME, newPiece, nozzlesOf, type Piece, place, type Scheme } from './scheme';
 
 type Tr = (fr: string) => string;
 const DOWN = -70; // incline un réfrigérant de 20° sous l'horizontale
@@ -93,7 +93,7 @@ function dry(k: Kit): void {
 
 /** Ligne de vide : piège froid, manomètre et pompe, posés sur la table à droite de l'allonge. */
 function vacuumLine(k: Kit, bend: number, floor: number): void {
-  const from = place(k.get(bend), { x: 22, y: 16 });
+  const { x, y } = nozzlesOf(k.get(bend))[0]; const from = { x, y };
   const X = from.x + 196;
   const trap = k.root('trap', { x: X, y: floor - 124 }, { level: 0 });
   const cold = k.on(trap, 'fond', 'dewar', 'intérieur', { level: 0.75 });
@@ -107,14 +107,15 @@ function vacuumLine(k: Kit, bend: number, floor: number): void {
   k.note(pump, { x: 40, y: 30 }, -40, 62, 'Pompe à vide');
 }
 
-function distil(k: Kit, column: boolean, special: 'vacuum' | 'bleed' | 'steam' | null = null): void {
+function distil(k: Kit, column: boolean, special: 'vacuum' | 'bleed' | 'steam' | null = null, cuts = false): void {
   const pumped = special === 'vacuum' || special === 'bleed';
   const flask = k.root('flask1', { x: 0, y: 0 }, { level: 0.45, tint: special === 'steam' ? 'green' : 'yellow', inside: special === 'vacuum' ? 'bar' : special === 'bleed' ? 'none' : 'stones' });
-  const vigreux = column ? k.on(flask, 'centre', 'vigreux', 'bas') : special === 'bleed' ? k.on(flask, 'centre', 'claisen', 'bas') : flask;
+  const vigreux = column ? k.on(flask, 'centre', 'vigreux', 'bas') : special === 'bleed' || cuts ? k.on(flask, 'centre', 'claisen', 'bas') : flask;
   const bleed = special === 'bleed' ? k.on(vigreux, 'droit', 'bleed', 'rodage', { size: 172 }) : null;
-  const head = k.on(vigreux, column ? 'haut' : bleed ? 'côté' : 'centre', 'head', 'bas');
+  const head = k.on(vigreux, column ? 'haut' : bleed || cuts ? 'côté' : 'centre', 'head', 'bas');
   const thermo = k.on(head, 'haut', 'thermometer', 'rodage');
-  const cooler = k.on(head, 'bras', 'liebig', 'haut', { flow: true, flip: true, angle: DOWN });
+  const cooler = k.on(head, 'bras', 'liebig', 'haut', { flow: true, flip: !cuts, angle: DOWN });
+  if (cuts) { k.on(vigreux, 'droit', 'stopper', 'rodage'); return fractions(k, flask, thermo, cooler, vigreux); }
   const bend = k.on(cooler, 'bas', 'bend', 'entrée', { flow: !pumped });
   const receiver = k.on(bend, 'sortie', 'flask1', 'centre', { level: special === 'steam' ? 0.4 : 0.2 });
   const cork = k.on(receiver, 'fond', 'valet', 'fond');
@@ -138,6 +139,25 @@ function distil(k: Kit, column: boolean, special: 'vacuum' | 'bleed' | 'steam' |
   k.note(mantle, { x: -58, y: 0 }, -60, 40, 'Chauffe-ballon');
 }
 
+/** Fin d'une distillation sous vide à plusieurs fractions : les ballons pendent, tenus par des clips, pour que l'allonge puisse tourner. */
+function fractions(k: Kit, flask: number, thermo: number, cooler: number, claisen: number): void {
+  const cow = k.on(cooler, 'bas', 'cow', 'entrée');
+  const tilt = [40, 0, -40];
+  const [first, now, last] = tilt.map((_, i) => k.on(cow, `sortie ${i + 1}`, 'flask1', 'centre', { level: [0.22, 0.12, 0][i] }));
+  tilt.forEach((angle, i) => k.on(cow, `clip ${i + 1}`, 'keck', 'joint', { angle }));
+  const { mantle, floor } = heat(k, flask, Math.max(44, k.bottom(now) + 34 - k.bottom(flask) - 18));
+  k.stand([k.on(flask, 'col', 'clamp', 'mors', { size: 90 })], floor);
+  k.stand([k.on(cow, 'pince', 'clamp', 'mors', { size: 104 })], floor);
+  vacuumLine(k, cow, floor);
+  k.note(thermo, { x: 3, y: -50 }, 30, -20, 'Thermomètre\nθ = … °C en tête');
+  k.note(cooler, { x: 14, y: 90 }, 60, -84, 'Réfrigérant droit');
+  k.note(flask, { x: -8, y: 34 }, -96, -70, 'Agitation magnétique,\ncontre les à-coups');
+  k.note(claisen, { x: -6, y: -30 }, -70, -40, 'Tête de Claisen : elle arrête\nles projections');
+  k.note(mantle, { x: -58, y: 0 }, -60, 40, 'Chauffe-ballon');
+  k.note(cow, { x: 0, y: -16 }, 40, -96, 'Tourner l’allonge change de ballon\nsans casser le vide');
+  k.note(first, { x: 0, y: 26 }, 4, 42, 'Fraction 1'); k.note(now, { x: 0, y: 28 }, 12, 44, 'Fraction 2'); k.note(last, { x: 0, y: 26 }, 22, 34, 'Fraction 3');
+}
+
 function deanStark(k: Kit): void {
   const flask = k.root('flask1', { x: 0, y: 0 }, { level: 0.5, tint: 'yellow', inside: 'stones' });
   const trap = k.on(flask, 'centre', 'deanstark', 'bas', { level: 0.86, tint: 'yellow', level2: 0.4, tint2: 'water' });
@@ -152,13 +172,17 @@ function deanStark(k: Kit): void {
 
 function extraction(k: Kit): void {
   const funnel = k.root('decanter', { x: 0, y: 0 }, { level: 0.74, tint: 'yellow', level2: 0.44, tint2: 'water' });
-  k.on(funnel, 'haut', 'stopper', 'rodage');
   const ring = k.on(funnel, 'anneau', 'ring', 'centre', { size: 110 });
   const beaker = k.root('beaker', { x: 0, y: 204 }, { level: 0.25 });
-  k.stand([ring], k.bottom(beaker));
+  const floor = k.bottom(beaker);
+  k.stand([ring], floor);
+  // Bouchon ôté : sinon l'air n'entre pas et la phase du bas ne coule plus.
+  const cap = k.root('stopper', { x: 96, y: floor });
+  k.s = { ...k.s, pieces: k.s.pieces.map((p) => (p.id === cap ? { ...p, y: p.y + floor - k.bottom(cap) } : p)) };
+  k.note(cap, { x: 9, y: -6 }, 22, -8, 'Bouchon ôté avant\nd’ouvrir le robinet');
   k.note(funnel, { x: 24, y: 56 }, 60, -22, 'Phase la moins dense :\n…');
   k.note(funnel, { x: 12, y: 96 }, 72, 0, 'Phase la plus dense :\n…');
-  k.note(beaker, { x: 26, y: 66 }, 60, -8, 'Bécher');
+  k.note(beaker, { x: 26, y: 40 }, 60, -30, 'Bécher');
 }
 
 function vacuum(k: Kit): void {
@@ -211,17 +235,20 @@ function titration(k: Kit): void {
 }
 
 function voltammetry(k: Kit): void {
-  const cell = k.root('cell3', { x: 0, y: 0 }, { level: 0.6, tint: 'yellow' });
+  const cell = k.root('cell5', { x: 0, y: 0 }, { level: 0.6, tint: 'yellow' });
   const disc = k.on(cell, 'centre', 'rotating', 'tige');
   const ref = k.on(cell, 'gauche', 'reference', 'tige');
   const pt = k.on(cell, 'droite', 'counter', 'tige');
+  const gas = k.on(cell, 'gaz', 'sparger', 'tige', { flow: true, flip: true });
   const floor = k.bottom(cell);
   k.stand([k.on(cell, 'pince', 'clamp', 'mors', { size: 120 })], floor);
-  const box = k.root('potentiostat', { x: 380, y: floor - 63 });
+  const box = k.root('potentiostat', { x: 440, y: floor - 63 });
   k.note(disc, { x: 20, y: -50 }, 60, -34, 'Électrode de travail\n(carbone vitreux)');
   k.note(ref, { x: -5, y: 6 }, -40, -70, 'Référence');
-  k.note(pt, { x: 3, y: 30 }, 56, -24, 'Contre-électrode\n(fil de platine)');
-  k.note(cell, { x: 30, y: 62 }, 46, -22, 'Analyte, C = … mol/L\net sel de fond 0,1 mol/L');
+  k.note(pt, { x: 3, y: 30 }, 56, -72, 'Contre-électrode\n(fil de platine)');
+  k.note(cell, { x: 40, y: 62 }, 66, -6, 'Analyte, C = … mol/L\net sel de fond 0,1 mol/L');
+  k.note(gas, { x: 0, y: 40 }, 66, -52, 'Diazote : barbotage avant la mesure,\npuis balayage au-dessus de la solution');
+  k.note(cell, { x: -40, y: -20 }, -100, -14, 'Évent : sortie du gaz');
   k.note(box, { x: 0, y: 0 }, 10, -30, 'Potentiostat');
 }
 
@@ -293,15 +320,17 @@ function cold(k: Kit): void {
 }
 
 function mechanical(k: Kit): void {
-  const flask = k.root('flask3', { x: 0, y: 0 }, { level: 0.5, tint: 'yellow' });
-  const motor = k.on(flask, 'centre', 'overhead', 'rodage');
-  const drop = k.on(flask, 'droite', 'dropping', 'bas', { level: 0.7 });
-  const thermo = k.on(flask, 'gauche', 'thermometer', 'rodage', { size: 74 });
+  const flask = k.root('flask3p', { x: 0, y: 0 }, { level: 0.42, tint: 'yellow' });
+  // Le moteur passe au-dessus du réfrigérant.
+  const motor = k.on(flask, 'centre', 'overhead', 'rodage', { size: 196 });
+  const cooler = k.on(flask, 'droite', 'allihnSide', 'bas', { flow: true });
+  const drop = k.on(flask, 'gauche', 'dropping', 'bas', { level: 0.7, flip: true });
   const { mantle, floor } = heat(k, flask);
-  k.stand([k.on(motor, 'noix', 'clamp', 'mors', { size: 216 })], floor);
-  k.note(motor, { x: 18, y: -130 }, 60, -20, 'Agitateur mécanique');
-  k.note(drop, { x: 18, y: 80 }, 60, -10, 'Ampoule de coulée');
-  k.note(thermo, { x: -3, y: -50 }, -12, -34, 'Thermomètre');
+  k.stand([k.on(motor, 'noix', 'clamp', 'mors', { size: 130 }), k.on(flask, 'col', 'clamp', 'mors', { size: 130 })], floor);
+  k.stand([k.on(cooler, 'milieu', 'clamp', 'mors', { size: 220, flip: true })], floor);
+  k.note(motor, { x: 18, y: -240 }, 60, -20, 'Agitateur mécanique');
+  k.note(cooler, { x: 20, y: 96 }, 40, 14, 'Réfrigérant à boules');
+  k.note(drop, { x: 18, y: 80 }, -100, -10, 'Ampoule de coulée');
   k.note(mantle, { x: 58, y: -10 }, 46, -8, 'Chauffe-ballon\nθ = … °C');
 }
 
@@ -331,6 +360,9 @@ function soxhlet(k: Kit): void {
 function rotary(k: Kit): void {
   const vap = k.root('rotavap', { x: 0, y: 0 }, {});
   const pump = k.root('vacuumPump', { x: 290, y: 110 });
+  // La pompe aspire par le haut du réfrigérant.
+  const [a, b] = [nozzlesOf(k.get(vap))[0], nozzlesOf(k.get(pump))[0]];
+  k.hose({ x: a.x, y: a.y - 9 }, { x: b.x, y: b.y - 2 });
   k.note(vap, { x: -60, y: 100 }, -60, 30, 'Bain thermostaté\nθ = … °C');
   k.note(vap, { x: 60, y: 110 }, 20, 84, 'Solvant récupéré');
   k.note(pump, { x: 0, y: -30 }, 10, -50, 'Pompe à vide\nP = … mbar');
@@ -409,9 +441,9 @@ function dilution(k: Kit): void {
 
 function standards(k: Kit): void {
   const levels = [0, 1, 2, 3, 4];
-  const flasks = levels.map((i) => k.root('volumetric', { x: i * 78, y: 0 }, { level: 0.62, tint: i ? 'blue' : 'water' }));
+  const flasks = levels.map((i) => k.root('volumetric', { x: i * 78, y: 0 }, { level: 0.62, tint: 'blue', strength: i / 4 }));
   const floor = k.bottom(flasks[0]);
-  const cell = k.root('cuvette', { x: 470, y: floor - 46 }, { tint: 'blue' });
+  const cell = k.root('cuvette', { x: 470, y: floor - 46 }, { tint: 'blue', strength: 0.6 });
   const device = k.root('spectro', { x: 700, y: floor - 72 });
   k.note(flasks[0], { x: 0, y: 40 }, 20, -80, 'Gamme d’étalonnage : du blanc à la solution la plus concentrée');
   k.note(cell, { x: 0, y: 6 }, 6, -44, 'Cuve, ℓ = 1 cm');
@@ -430,12 +462,14 @@ function bunsenPreset(k: Kit): void {
 
 function calorimeter(k: Kit): void {
   const jar = k.root('dewar', { x: 0, y: 0 }, { level: 0.6 });
-  const probe = k.root('probe', { x: 10, y: -20 });
+  const lid = k.on(jar, 'col', 'lid', 'bord');
+  const probe = k.on(lid, 'droite', 'probe', 'tige haute');
   const bar = k.root('stirbar', { x: 0, y: 84 });
   const plate = k.on(jar, 'pied', 'stirrer', 'plateau');
-  k.note(probe, { x: 2, y: 16 }, 66, 2, 'Sonde : θ = f(t)');
-  k.note(jar, { x: 34, y: 46 }, 60, -8, 'Vase Dewar :\nC = … J/K');
-  k.note(bar, { x: 8, y: -3 }, 90, 10, 'Barreau aimanté');
+  k.note(probe, { x: 2, y: 12 }, 60, -14, 'Sonde : θ = f(t)');
+  k.note(lid, { x: 38, y: -4 }, 56, 4, 'Couvercle : il limite\nles pertes de chaleur');
+  k.note(jar, { x: 34, y: 56 }, 60, -2, 'Vase Dewar :\nC = … J/K');
+  k.note(bar, { x: 8, y: -3 }, 90, 16, 'Barreau aimanté');
   k.note(plate, { x: 56, y: 30 }, 40, 10, 'Agitateur');
 }
 
@@ -469,7 +503,7 @@ export const PRESETS: readonly Preset[] = [
   preset('Synthèse', 'Reflux en milieu anhydre', dry, 'grignard organomagnésien CaCl2 sec dry'),
   preset('Synthèse', 'Reflux sous atmosphère inerte', inertReflux, 'azote argon N2 schlenk suzuki couplage nitrogen'),
   preset('Synthèse', 'Addition à −78 °C', cold, 'basse température BuLi LDA carboglace acétone low temperature dry ice'),
-  preset('Synthèse', 'Agitation mécanique', mechanical, 'visqueux grande échelle overhead'),
+  preset('Synthèse', 'Agitation mécanique', mechanical, 'visqueux grande échelle overhead reflux'),
   preset('Synthèse', 'Hydrogénation sous ballon', hydrogenation, 'H2 Pd/C dihydrogène réduction'),
   preset('Synthèse', 'Dean-Stark', deanStark, 'estérification acétal eau azéotrope water'),
   preset('Synthèse', 'Hydrolyse sur bain de glace', quench, 'quench arrêt traitement NH4Cl workup'),
@@ -478,6 +512,7 @@ export const PRESETS: readonly Preset[] = [
   preset('Distillation et extraction', 'Distillation fractionnée', (k) => distil(k, true), 'vigreux colonne'),
   preset('Distillation et extraction', 'Distillation sous pression réduite', (k) => distil(k, false, 'bleed'), 'vide vacuum capillaire claisen'),
   preset('Distillation et extraction', 'Distillation sous pression réduite, avec agitation', (k) => distil(k, false, 'vacuum'), 'vide vacuum magnétique barreau stirring'),
+  preset('Distillation et extraction', 'Distillation sous pression réduite, plusieurs fractions', (k) => distil(k, false, 'vacuum', true), 'vide vacuum allonge trois ballons cow recettes fractions'),
   preset('Distillation et extraction', 'Hydrodistillation', (k) => distil(k, false, 'steam'), 'huile essentielle vapeur lavande limonène eugénol essential oil steam'),
   preset('Distillation et extraction', 'Évaporateur rotatif', rotary, 'rotavap évaporation solvant concentrer'),
   preset('Distillation et extraction', 'Extraction liquide-liquide', extraction, 'ampoule à décanter lavage phase'),

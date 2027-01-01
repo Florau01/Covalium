@@ -162,8 +162,48 @@ export function jahnTeller(f: Filling): 'strong' | 'weak' | null {
   const uneven = (b: readonly number[]) => new Set(b).size > 1;
   return uneven(f.boxes[1]) ? 'strong' : uneven(f.boxes[0]) ? 'weak' : null;
 }
-/** Série spectrochimique, du champ le plus faible au plus fort. */
-export const SPECTRO = ['I⁻', 'Br⁻', 'S²⁻', 'SCN⁻', 'Cl⁻', 'F⁻', 'OH⁻', 'C2O4²⁻', 'H2O', 'NCS⁻', 'NH3', 'py, en, bpy, phen', 'NO2⁻', 'CH3⁻', 'CN⁻', 'CO'] as const;
+/** Ce que le ligand fait, en plus de sa liaison σ, avec les orbitales t2g du métal. */
+export type PiRole = 'donor' | 'sigma' | 'acceptor';
+export interface FieldLigand {
+  /** Même clé que dans la liste des ligands, quand il y est. */
+  readonly key: string; readonly symbol: string; readonly name: string; readonly role: PiRole;
+  /** Effet π faible. */
+  readonly weak?: boolean;
+  /** Atome qui se lie, quand le ligand peut le faire de deux façons. */
+  readonly by?: 'S' | 'N';
+}
+const f = (key: string, symbol: string, name: string, role: PiRole, o: Partial<FieldLigand> = {}): FieldLigand => ({ key, symbol, name, role, ...o });
+/**
+ * Série spectrochimique, du champ le plus faible au plus fort, dans l'ordre exact de C. Schaller (College of Saint Benedict, « CC10 »).
+ * L'oxalate y est avant l'eau, comme dans LibreTexts 11.5 ; Wikipédia les met aujourd'hui dans l'autre sens. La pyridine y est avant l'ammoniac, comme partout.
+ * Rôle π : l'atome lié garde un autre doublet, donneur ; il est déjà pris dans une liaison π, accepteur (même page). LibreTexts 10.4.4 le confirme
+ * pour les halogénures, OH⁻, NH3, en, la pyridine (accepteur faible), bipy, phen, NO2⁻, CN⁻ et CO ; J. Korean Chem. Soc. pour NCS⁻, donneur π sur le chrome(III).
+ */
+export const SPECTRO: readonly FieldLigand[] = [
+  f('I', 'I⁻', 'iodure', 'donor'), f('Br', 'Br⁻', 'bromure', 'donor'), f('S', 'S²⁻', 'sulfure', 'donor'), f('SCN', 'SCN⁻', 'thiocyanate lié par S', 'donor', { by: 'S' }), f('Cl', 'Cl⁻', 'chlorure', 'donor'), f('NO3', 'NO3⁻', 'nitrate', 'donor'),
+  f('N3', 'N3⁻', 'azoture', 'donor'), f('F', 'F⁻', 'fluorure', 'donor'), f('OH', 'OH⁻', 'hydroxyde', 'donor'), f('ox', 'C2O4²⁻', 'oxalate', 'donor'), f('H2O', 'H2O', 'eau', 'donor', { weak: true }), f('NCS', 'NCS⁻', 'thiocyanate lié par N', 'donor', { by: 'N' }),
+  f('NCMe', 'CH3CN', 'acétonitrile', 'acceptor', { weak: true }), f('py', 'py', 'pyridine', 'acceptor', { weak: true }), f('NH3', 'NH3', 'ammoniac', 'sigma'), f('en', 'en', 'éthane-1,2-diamine', 'sigma'),
+  f('bpy', 'bipy', '2,2′-bipyridine', 'acceptor'), f('phen', 'phen', '1,10-phénanthroline', 'acceptor'), f('NO2', 'NO2⁻', 'nitrite lié par N (nitro)', 'acceptor', { by: 'N' }), f('PPh3', 'PPh3', 'triphénylphosphane', 'acceptor'), f('CN', 'CN⁻', 'cyanure', 'acceptor'), f('CO', 'CO', 'monoxyde de carbone', 'acceptor'),
+];
+const FIRST_ROW = ['Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn'];
+export type Spin = { readonly spin: 'high' | 'low'; readonly why: 'weak' | 'strong' | 'row' | 'tetra' } | { readonly spin: 'only' | 'unsure'; readonly why: 'single' | 'middle' | 'shape' };
+/**
+ * Spin probable, jamais certain. On ne se prononce qu'aux deux bouts de la série, pour les géométries où une règle existe ;
+ * au milieu, le ligand seul ne suffit pas.
+ */
+export function likelySpin(el: string, charge: number, shape: Field, d: number, ligand: FieldLigand): Spin {
+  const ls = levels(shape);
+  if (fill(ls, d, false).unpaired === fill(ls, d, true).unpaired) return { spin: 'only', why: 'single' };
+  const first = FIRST_ROW.includes(el);
+  if (shape === 'T-4') return first ? { spin: 'high', why: 'tetra' } : { spin: 'unsure', why: 'shape' };
+  if (shape !== 'OC-6') return { spin: 'unsure', why: 'shape' };
+  if (!first) return { spin: 'low', why: 'row' };
+  const at = SPECTRO.indexOf(ligand);
+  if (at >= SPECTRO.length - 2) return { spin: 'low', why: 'strong' };
+  // Un ion très chargé écarte fort les niveaux, même avec un fluorure.
+  if (at <= SPECTRO.findIndex((x) => x.key === 'F') && charge <= 3) return { spin: 'high', why: 'weak' };
+  return { spin: 'unsure', why: 'middle' };
+}
 
 // ---------------------------------------------------------------- phosphines
 

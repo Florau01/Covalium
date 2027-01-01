@@ -19,6 +19,7 @@ import { say as both } from '../atoms';
 import { colon, tr } from '../i18n';
 import { chemWorker, dark, editStep, finishStep, mechanism, mol, notify, setSetting, settings, space, stepEdit } from '../state';
 import { Contacts } from '../contacts';
+import { grabs } from '../gestures';
 import { extras } from '../spaces';
 import { shapeNodes } from './Canvas';
 import { useAway } from './GroupMenu';
@@ -355,7 +356,8 @@ type Act =
   | { readonly kind: 'bend'; readonly id: number }
   | { readonly kind: 'slide'; readonly start: Point; readonly ids: ReadonlySet<number>; moved: boolean }
   | { readonly kind: 'turn'; readonly center: Point; readonly from: number; readonly ids: ReadonlySet<number> }
-  | { readonly kind: 'orbital'; readonly start: Point; readonly atom: number | null; readonly id: number; readonly mol: Molecule };
+  | { readonly kind: 'orbital'; readonly start: Point; readonly atom: number | null; readonly id: number; readonly mol: Molecule }
+  | { readonly kind: 'pan'; readonly x: number; readonly y: number };
 function Sheet({ s: saved, k }: { s: Step; k: number }) {
   /** Dessin provisoire pendant un geste ; il n'entre dans l'historique qu'à la fin. */
   const trial = useSignal<Molecule | null>(null);
@@ -365,6 +367,8 @@ function Sheet({ s: saved, k }: { s: Step; k: number }) {
   const near = useSignal<Hit>(null);
   const ghost = useSignal<Point | null>(null);
   const act = useRef<Act | null>(null);
+  /** Déplacement du dessin dans sa carte, en unités du dessin ; il ne fait pas partie du mécanisme. */
+  const shift = useSignal<Point>({ x: 0, y: 0 });
   const contacts = useRef(new Contacts<null>()).current;
   const palette = settings.value.color ? (dark.value ? DARK : LIGHT) : null;
   const pairs = settings.value.pairs;
@@ -378,7 +382,8 @@ function Sheet({ s: saved, k }: { s: Step; k: number }) {
   const pad = moving ? 62 : 26;
   const [fw, fh] = [Math.max(260, v.box.w + 2 * pad), Math.max(150, v.box.h + 2 * pad)];
   if (!trial.value || !frame.current) frame.current = [v.box.x + v.box.w / 2 - fw / 2, v.box.y + v.box.h / 2 - fh / 2, fw, fh];
-  const [x, y, w, h] = frame.current;
+  const [x0, y0, w, h] = frame.current;
+  const [x, y] = [x0 - shift.value.x, y0 - shift.value.y];
   const grab = moving ? grabIn(k, m) : null;
   const from = fromOf(k, s);
   const sel = chosen.value?.step === k ? chosen.value.id : null;
@@ -422,6 +427,12 @@ function Sheet({ s: saved, k }: { s: Step; k: number }) {
   const reach = (e: PointerEvent) => (e.pointerType === 'mouse' ? 1 : 1.25);
   const arrowAt = (p: Point) => v.curves.find((c) => c.points.slice(3, 14).some((q) => Math.hypot(p.x - q.x, p.y - q.y) < 8));
   const down = (e: PointerEvent) => {
+    if (grabs(e)) {
+      if (contacts.down(e, null) === 'ignore' || contacts.size > 1) return;
+      act.current = { kind: 'pan', x: e.clientX, y: e.clientY };
+      svg.current!.setPointerCapture(e.pointerId);
+      return;
+    }
     if (e.button) return;
     // Un seul contact agit : un deuxième doigt ou la main posée ne dérange pas le geste, un stylet le reprend.
     const mine = contacts.down(e, null);
@@ -462,8 +473,16 @@ function Sheet({ s: saved, k }: { s: Step; k: number }) {
   };
   const move = (e: PointerEvent) => {
     if (contacts.size && !contacts.first(e)) return;
-    const p = spot(e);
     const a = act.current;
+    if (a?.kind === 'pan') {
+      // Un pixel d'écran en unités du dessin ; un morceau du dessin reste toujours dans le cadre.
+      const u = svg.current!.getScreenCTM()?.a || 1;
+      const hold = (v: number, frame: number, own: number) => { const most = Math.max(0, (frame + own) / 2 - 30); return Math.max(-most, Math.min(most, v)); };
+      shift.value = { x: hold(shift.value.x + (e.clientX - a.x) / u, w, v.box.w), y: hold(shift.value.y + (e.clientY - a.y) / u, h, v.box.h) };
+      act.current = { kind: 'pan', x: e.clientX, y: e.clientY };
+      return;
+    }
+    const p = spot(e);
     if (a?.kind === 'bend') {
       const arrow = s.arrows.find((z) => z.id === a.id);
       const c = v.curves.find((z) => z.id === a.id);
@@ -530,8 +549,10 @@ function Sheet({ s: saved, k }: { s: Step; k: number }) {
   const state = (ids: readonly number[], t: NonNullable<Hit>) => `target${from && same(from, ids) ? ' from' : ''}${near.value?.kind === t.kind && near.value.id === t.id ? ' near' : ''}`;
   const start = from && (from.length === 2 ? { x: (at(from[0]).x + at(from[1]).x) / 2, y: (at(from[0]).y + at(from[1]).y) / 2 } : at(from[0]));
   const count = (i: number) => { const f = free[i]; return !f ? '' : `, ${f === 1 ? tr('un électron libre') : f % 2 ? tr('{n} électrons non liants', { n: f }) : f === 2 ? tr('1 doublet') : tr('{n} doublets', { n: f / 2 })}`; };
+  const away = shift.value.x !== 0 || shift.value.y !== 0;
   return (
-    <div class={`step-draw${from || !drawing() ? ' drawing' : ''} mode-${mode.value}`}>
+    <div class={`step-draw${from || !drawing() ? ' drawing' : ''} mode-${mode.value}`} onContextMenu={(e) => e.preventDefault()}>
+      {away && <button class="tool back-home" title={tr('Remettre le dessin à sa place')} aria-label={tr('Remettre le dessin à sa place')} onClick={() => (shift.value = { x: 0, y: 0 })}><Icon name="focus" size={18} /></button>}
       <svg ref={svg} viewBox={`${x} ${y} ${w} ${h}`} style={{ maxWidth: `${Math.round(w * 1.35)}px` }} font-family={LABEL_FONT} role="group" aria-label={tr('Dessin de l’étape {n}', { n: k + 1 })} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={(e) => { const first = contacts.first(e); contacts.up(e); if (first) abort(); }} onPointerLeave={leave}>
         {m.bonds.map((b, i) => { const [p, q] = g.ends[i].map((z) => toScreen(m.atoms[z])); const t: Hit = { kind: 'bond', id: b.id }; const c = (r: number) => ({ x: p.x + (q.x - p.x) * r, y: p.y + (q.y - p.y) * r }); return <line key={b.id} class={state([b.a, b.b], t)} x1={c(0.3).x} y1={c(0.3).y} x2={c(0.7).x} y2={c(0.7).y} role="button" tabindex={0} aria-label={tr('Liaison {a}–{b}', { a: written(m.atoms[g.ends[i][0]].el), b: written(m.atoms[g.ends[i][1]].el) })} onKeyDown={press(t)} />; })}
         {m.atoms.map((a, i) => { const p = toScreen(a); const t: Hit = { kind: 'atom', id: a.id }; return <circle key={a.id} class={state([a.id], t)} cx={p.x} cy={p.y} r="15" role="button" tabindex={0} aria-label={`${tr('Atome {el}', { el: written(a.el) })}${count(i)}`} onKeyDown={press(t)} />; })}

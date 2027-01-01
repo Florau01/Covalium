@@ -18,7 +18,7 @@ import {
   site, siteOf, tool, trail, view, zoomAt,
 } from '../state';
 import { Contacts, eraserEnd, penUsed } from '../contacts';
-import { boxSelection, readScroll } from '../gestures';
+import { boxSelection, grabs, readScroll } from '../gestures';
 import { tr } from '../i18n';
 import { held, orbitalAt, OrbitalHalo, pointAngle } from './Orbitals';
 
@@ -116,7 +116,7 @@ export function Canvas() {
     if (contacts.size > 2) return;
     const t = tool.value;
     // Dès qu'un stylet a servi, le doigt déplace la feuille, sauf si l'on a choisi qu'il dessine aussi.
-    if (e.button === 1 || space.current || t.kind === 'hand' || (e.pointerType === 'touch' && penUsed.value && !settings.value.finger)) {
+    if (grabs(e) || space.current || t.kind === 'hand' || (e.pointerType === 'touch' && penUsed.value && !settings.value.finger)) {
       gesture.current = { kind: 'pan', at: s };
       return;
     }

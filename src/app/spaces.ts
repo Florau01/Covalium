@@ -8,8 +8,10 @@ export interface ExportOptions { readonly color: boolean; readonly transparent: 
 export interface Extras {
   /** Raccourci clavier ; vrai si la touche est prise en charge. */
   key?(e: KeyboardEvent): boolean;
-  /** Dessin à exporter. */
-  draw?(o: ExportOptions): { readonly svg: string; readonly width: number; readonly height: number };
+  /** Dessin à exporter, ou rien si la vue ouverte n'en a pas. */
+  draw?(o: ExportOptions): { readonly svg: string; readonly width: number; readonly height: number } | null;
+  /** Y a-t-il un dessin à exporter dans la vue ouverte ? */
+  ready?(): boolean;
 }
 export const extras: { [K in Space]?: Extras } = {};
 

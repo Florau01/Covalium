@@ -9,10 +9,12 @@ import type { FaceSite, PairSite, Prochiral, Topicity } from '../../core/prochir
 import { type Zigzag, zigzags } from '../../core/relative';
 import { untangle } from '../../draw/mechanism';
 import { tr, trMessage } from '../i18n';
-import { cipWorker, loadSmiles, mol } from '../state';
+import { cipWorker } from '../state';
+import { Study } from '../study';
 import { RANKS } from './Duel';
 import { Icon } from './Icon';
 import { MiniMol } from './MiniMol';
+import { StudyBar } from './StudyBar';
 import { Fx, Suggest } from './SubNav';
 
 const EXAMPLES = [['Éthanal', 'CC=O'], ['Éthanol', 'CCO'], ['Acide citrique', 'OC(=O)CC(O)(CC(=O)O)C(=O)O'], ['L-Phénylalanine', 'N[C@@H](Cc1ccccc1)C(=O)O'], ['L-Thréonine', 'C[C@@H](O)[C@H](N)C(=O)O'], ['Acide méso-tartrique', 'O[C@@H](C(=O)O)[C@H](O)C(=O)O']] as const;
@@ -30,20 +32,22 @@ const TOPICITY: Readonly<Record<'face' | 'pair', Readonly<Record<Topicity, reado
 };
 const chosen = signal<number | null>(null);
 
+export const facesStudy = new Study();
+
 export function Faces() {
-  const m = mol.value;
+  const m = facesStudy.molecule.value;
   const found = useSignal<{ readonly mol: Molecule; readonly sites: readonly Prochiral[] } | string | null>(null);
   useSignalEffect(() => {
-    const x = mol.value;
+    const x = facesStudy.molecule.value;
     found.value = null;
     if (!x.atoms.length) { found.value = { mol: x, sites: [] }; return; }
-    cipWorker.call('prochiral', x).then((sites) => { if (mol.peek() === x) found.value = { mol: x, sites }; }, (e: Error) => { if (mol.peek() === x) found.value = e.message; });
+    cipWorker.call('prochiral', x).then((sites) => { if (facesStudy.molecule.peek() === x) found.value = { mol: x, sites }; }, (e: Error) => { if (facesStudy.molecule.peek() === x) found.value = e.message; });
   });
   const chains = useMemo(() => zigzags(m), [m]);
   const ready = typeof found.value === 'object' && found.value?.mol === m ? found.value : null;
   const sites = ready?.sites ?? [];
   if (ready && !sites.length && !chains.length) return (
-    <Suggest title="Faces, groupes et syn/anti" examples={EXAMPLES} onPick={(s) => void loadSmiles(s, m.atoms.length ? 'tab' : 'here')}
+    <Suggest title="Faces, groupes et syn/anti" examples={EXAMPLES} study={facesStudy}
       text="L’outil cherche les faces Re et Si d’un atome plan, les groupes pro-R et pro-S d’un CH₂, et la relation syn ou anti entre deux centres. La molécule dessinée n’en a pas." />
   );
   const g = graphOf(m);
@@ -54,6 +58,7 @@ export function Faces() {
       <div class="pane">
         <h2>{tr(sites.length ? 'Touche un atome' : 'Molécule')}</h2>
         <MiniMol molecule={m} label={tr('Choisis un atome plan ou un CH₂')} labels={assignCip(m).labels} tints={new Map(sites.map((s) => [index(s), s === now ? 'spot-major spot-on' : 'spot-soft']))} picks={sites.map(index)} onPick={(i) => (chosen.value = m.atoms[i].id)} atomName={(i) => tr(sites.find((s) => index(s) === i)?.kind === 'face' ? 'Atome plan, numéro {n}' : 'Carbone à deux groupes identiques, numéro {n}', { n: i + 1 })} />
+        <StudyBar study={facesStudy} />
         {typeof found.value === 'string' && <p class="warn">{trMessage(found.value)}</p>}
         {!ready && typeof found.value !== 'string' && <p class="muted" role="status">{tr('Recherche des faces et des groupes…')}</p>}
         {ready && !sites.length && <p class="muted">{tr('Aucune face ni aucun groupe à distinguer ici.')}</p>}

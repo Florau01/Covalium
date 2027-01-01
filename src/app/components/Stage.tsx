@@ -5,6 +5,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Model3D } from '../../worker/protocol';
 import type { Decor, Tag3D, Viewer } from '../../view3d/viewer';
 import { dark, settings, wideStage } from '../state';
+import { grabs } from '../gestures';
+import { makeRoom } from '../room';
 import { tr } from '../i18n';
 import { Controls3D } from './Controls3D';
 import { Icon } from './Icon';
@@ -36,11 +38,12 @@ export function Stage({ scene, ready, label, idle }: { scene: Signal<Scene3D | n
     const pane = host.current!.closest<HTMLElement>('.solid3d');
     const lab = pane?.closest<HTMLElement>('.symlab, .treelab, .tablelab, .complexlab, .ringlab, .projections, .axes');
     if (!pane || !full) return;
-    const story = lab?.querySelector('.story, .rotation');
+    const story = lab?.querySelector<HTMLElement>('.story, .rotation');
     setPanel(!!story);
     pane.dataset.full = '';
     if (lab) lab.dataset.full = 'panel';
-    return () => { delete pane.dataset.full; if (lab) delete lab.dataset.full; };
+    const stop = story && makeRoom(pane, story);
+    return () => { stop?.(); delete pane.dataset.full; if (lab) delete lab.dataset.full; };
   }, [full]);
   useEffect(() => () => { if (wideStage.peek()?.id === me.current) wideStage.value = null; }, []);
   const lab = () => host.current?.closest<HTMLElement>('[data-full]')?.parentElement?.closest<HTMLElement>('[data-full]');
@@ -48,11 +51,13 @@ export function Stage({ scene, ready, label, idle }: { scene: Signal<Scene3D | n
     let alive = true;
     import('../../view3d/viewer').then(({ Viewer }) => {
       if (!alive || !host.current) return;
-      viewer.current = new Viewer(host.current, { onHover: () => {}, onPick: () => {} });
+      viewer.current = new Viewer(host.current, { onHover: () => {}, onPick: () => {}, grabs });
       status.value = 'ready';
     }).catch(() => { if (alive) status.value = 'failed'; });
     return () => { alive = false; viewer.current?.dispose(); viewer.current = null; };
   }, []);
+  // En plein écran, la molécule se cadre entre les boutons du haut et ceux du bas.
+  useEffect(() => { viewer.current?.reserve(full ? 50 : 0, full && host.current!.closest('.solid3d')?.querySelector('.bar3d') ? 54 : 0); }, [full]);
   useSignalEffect(() => {
     if (status.value !== 'ready') return;
     const v = viewer.current!;
@@ -70,7 +75,7 @@ export function Stage({ scene, ready, label, idle }: { scene: Signal<Scene3D | n
   });
   return (
     <section class="view3d" aria-label={label}>
-      <div class="stage" ref={host} data-behind={tr('derrière')} />
+      <div class="stage" ref={host} onContextMenu={(e) => e.preventDefault()} data-behind={tr('derrière')} />
       {status.value === 'failed' && <p class="cover">{tr('La 3D ne démarre pas sur cet appareil. Vérifie que l’accélération graphique (WebGL) est activée.')}</p>}
       {status.value !== 'failed' && !scene.value && idle && <p class="cover">{idle}</p>}
       {status.value !== 'failed' && scene.value && (

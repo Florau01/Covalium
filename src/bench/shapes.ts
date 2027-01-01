@@ -20,7 +20,7 @@ export interface Port extends Pt {
   readonly loose?: boolean;
 }
 /** Embout de tuyau : sens d'écoulement décidé à l'affichage, l'eau entrant toujours par le bas. */
-export interface Nozzle extends Pt { /** Sa place sur l'axe de la pièce. */ readonly along: number; readonly dir: number; readonly flow: 'water' | 'vacuum' | 'gas' | 'thermostat' }
+export interface Nozzle extends Pt { /** Sa place sur l'axe de la pièce. */ readonly along: number; readonly dir: number; readonly flow: 'water' | 'vacuum' | 'gas' | 'thermostat' | /** Gaz qui arrive : son nom est le texte de la pièce. */ 'supply' }
 
 export type Category = 'vessels' | 'weighing' | 'liquids' | 'columns' | 'adapters' | 'separation' | 'heating' | 'supports' | 'measure' | 'safety';
 export type Inside = 'none' | 'bar' | 'stones';

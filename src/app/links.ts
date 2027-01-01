@@ -32,6 +32,7 @@ export const SOURCES = {
   project: [`github.com/${brand.repo}`, `https://github.com/${brand.repo}`], gpl: ['GNU GPL v3', 'https://www.gnu.org/licenses/gpl-3.0.html'],
   field: ['Krishnamurthy et Schaap, J. Chem. Educ. 1969, 46, 799', 'https://doi.org/10.1021/ed046p799'], levich: ['IUPAC, équation de Levich', 'https://doi.org/10.1351/goldbook.09140'],
   electrodes: ['Wikipedia : électrodes de référence', `${EN_WIKI}Reference_electrode`], ions: ['Wikipedia : conductivités ioniques', `${EN_WIKI}Conductivity_(electrolytic)`],
+  spectro: ['C. Schaller, CSB/SJU', 'https://employees.csbsju.edu/cschaller/reactivity/coordchem/coordchem%20spectrochem.htm'], piLigands: ['LibreTexts', 'https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_(LibreTexts)/10:_Coordination_Chemistry_II_-_Bonding/10.04:_Angular_Overlap/10.4.04:_The_Spectrochemical_Series'],
   tolman: ['Tolman, Chem. Rev. 1977, 77, 313', 'https://doi.org/10.1021/cr60307a002'],
   ecb: ['BCE', 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html'],
 } as const satisfies Record<string, readonly [string, string]>;

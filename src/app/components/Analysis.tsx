@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // © 2026 Florentin RAUTU — https://github.com/Florau01/Covalium — termes additionnels : MENTIONS.md
 import { useSignal } from '@preact/signals';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { Label, Ref } from '../../core/cip';
 import { condensedFormula } from '../../core/condensed';
 import { REASONS } from '../../core/generic';
@@ -11,6 +12,7 @@ import {
 import { Duel, RANKS } from './Duel';
 import { Icon } from './Icon';
 import { cardName, FormulaText } from './Library';
+import { makeRoom } from '../room';
 import { lang, num, tr, trMessage } from '../i18n';
 import type { Card } from '../../core/library';
 
@@ -168,10 +170,14 @@ function Sites() {
 /** En plein écran, l'analyse est cachée : ce volet garde les centres, leur classement et le bouton d'orientation. */
 export function CentersPanel() {
   const l = activeLabel.value;
-  if (cip.value.state !== 'ok' || !cip.value.value.labels.length) return null;
+  const box = useRef<HTMLDetailsElement>(null);
+  const some = cip.value.state === 'ok' && cip.value.value.labels.length > 0;
+  // Le volet ouvert prend sa place à côté de la molécule au lieu de la cacher.
+  useLayoutEffect(() => (some ? makeRoom(box.current!.closest<HTMLElement>('.view3d')!, box.current!) : undefined), [some]);
+  if (!some) return null;
   const ends = l && l.unit.kind !== 'TH';
   return (
-    <details class="centers" open>
+    <details class="centers" open ref={box}>
       <summary>{tr('Stéréochimie')}</summary>
       <Sites />
       {l && (

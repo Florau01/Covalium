@@ -21,10 +21,11 @@ import { dropOrbital } from '../draw/orbitals';
 import { Guard } from './components/Guard';
 import { later, Waiting } from './components/Later';
 import { penUsed } from './contacts';
+import { writing } from './gestures';
 import { Repair } from './components/Repair';
 import { WideSheet } from './components/WideSheet';
 import { back } from './places';
-import { extras } from './spaces';
+import { extras, views } from './spaces';
 import type { IconName } from './icons';
 import { Tabs } from './components/Tabs';
 import { Toolbar } from './components/Toolbar';
@@ -34,7 +35,7 @@ import { openFile, openPicked, receive, save } from './files';
 import { mobile, nativePicker, setUnsaved } from './platform';
 import {
   bench, blankDoc, canRedo, canUndo, chemWorker, cleanDrawing, commit, dark, finishStep, fitView, formulaMode, full3d, mechanism, mol, notice, notify, panel, picked,
-  preview, redo, searchFocus, selection, setMode, setSetting, settings, shown, type Space, space, SPACES, stepEdit, tab, type Tool, tool, undo, unsaved, view, wideSheet, wideStage, zoomAt,
+  preview, redo, reopenTabs, searchFocus, selection, setMode, setSetting, settings, shown, type Space, space, SPACES, stepEdit, tab, type Tool, tool, undo, unsaved, view, wideSheet, wideStage, zoomAt,
 } from './state';
 import { lang, LANGS, tr, trMessage } from './i18n';
 
@@ -78,9 +79,10 @@ function useKeyboard(open: () => void) {
       const { x, y, k } = view.value;
       pointer = toModel({ x: (e.clientX - r.left - x) / k, y: (e.clientY - r.top - y) / k });
     };
-    const editing = (t: EventTarget | null) => t instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(t.tagName);
+    // Un curseur ou un interrupteur garde la main après un réglage : enregistrer et annuler doivent quand même marcher.
+    const setting = (t: EventTarget | null) => t instanceof HTMLInputElement && /^(range|checkbox)$/.test(t.type);
     const key = (e: KeyboardEvent) => {
-      if (dialog.value || closing.value || editing(e.target)) return;
+      if (dialog.value || closing.value || (writing(e.target) && !((e.ctrlKey || e.metaKey) && setting(e.target)))) return;
       const k = e.key.toLowerCase();
       if (full3d.value || wideStage.value) {
         if (k === 'escape') { full3d.value = false; wideStage.value = null; }
@@ -92,6 +94,7 @@ function useKeyboard(open: () => void) {
         else if (k === 'y') redo();
         else if (k === 's') void save();
         else if (k === 'o') open();
+        else if (k === 't' && e.shiftKey) reopenTabs();
         else if (extras[space.value]?.key?.(e)) { /* traité */ }
         else if (space.value !== 'molecule') return;
         else if (k === 'a') { selection.value = new Set(mol.value.atoms.map((a) => a.id)); tool.value = { kind: 'select' }; }
@@ -120,7 +123,7 @@ function useKeyboard(open: () => void) {
       } else if (TOOL_KEYS[k]) tool.value = TOOL_KEYS[k];
     };
     const copy = (e: ClipboardEvent) => {
-      if (space.value !== 'molecule' || editing(e.target) || dialog.value || !mol.value.atoms.length || getSelection()?.toString()) return;
+      if (space.value !== 'molecule' || writing(e.target) || dialog.value || !mol.value.atoms.length || getSelection()?.toString()) return;
       const m = selection.value.size ? subset(mol.value, selection.value) : mol.value;
       clip = { text: writeMolfile(m), mol: m };
       e.clipboardData?.setData('text/plain', clip.text);
@@ -128,7 +131,7 @@ function useKeyboard(open: () => void) {
       if (e.type === 'cut') removeSelection();
     };
     const paste = async (e: ClipboardEvent) => {
-      if (space.value !== 'molecule' || editing(e.target) || dialog.value) return;
+      if (space.value !== 'molecule' || writing(e.target) || dialog.value) return;
       const text = e.clipboardData?.getData('text/plain') ?? '';
       if (!text.trim()) return;
       e.preventDefault();
@@ -284,7 +287,7 @@ function goBack(e: Event): void {
   const window = document.querySelector<HTMLDialogElement>('dialog[open]');
   if (window) window.close();
   else if (document.querySelector('.top-more.open')) document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
-  else if (document.querySelector('.pop, .more-list, .options-list')) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  else if (document.querySelector('.pop, .more-list, .options-list, .docs-list')) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   else if (full3d.value) full3d.value = false;
   else if (wideStage.value) wideStage.value = null;
   else if (wideSheet.value) wideSheet.value = false;
@@ -310,7 +313,7 @@ export function App() {
   useSignalEffect(() => setUnsaved(unsaved.value, lang.value === 'en'));
   const empty = blankDoc.value;
   const View = VIEWS[space.value];
-  const drawable = space.value === 'molecule' ? mol.value.atoms.length > 0 : space.value === 'bench' && bench.value.value.pieces.length + bench.value.value.notes.length > 0 || space.value === 'elements' || (space.value === 'mechanism' && mechanism.value.value.steps.length > 0);
+  const drawable = space.value === 'molecule' ? mol.value.atoms.length > 0 : space.value === 'bench' && bench.value.value.pieces.length + bench.value.value.notes.length > 0 || (views.value[space.value] && extras[space.value]?.ready?.()) || space.value === 'elements' || (space.value === 'mechanism' && mechanism.value.value.steps.length > 0);
   return (
     <div class="app" data-tab={tab.value} data-space={space.value} data-wide={wideSheet.value && (space.value === 'molecule' || space.value === 'bench') ? '' : undefined}>
       <header class="top">
@@ -343,7 +346,7 @@ export function App() {
       <Nav />
       <Tabs />
       <Guard key={space.value}><View /></Guard>
-      <div class="notices" role="status">{notice.value && <p class={notice.value.kind}>{trMessage(notice.value.text)}</p>}</div>
+      <div class="notices" role="status">{notice.value && <p class={notice.value.kind}>{trMessage(notice.value.text)}{notice.value.undo && <button onClick={notice.value.undo}>{tr('Annuler')}</button>}</p>}</div>
       <Dialogs />
     </div>
   );

@@ -5,6 +5,7 @@
  * MOTEUR=firefox ou webkit change de navigateur ; BARRES=1 montre les barres de défilement, comme sous Windows ; PART=1/3 n'en lance qu'un tiers ; ONLY="partie du nom" n'en lance qu'un.
  */
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { mkdir, readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -57,6 +58,8 @@ async function test(name, options, fn) {
   page.on('pageerror', (e) => problems.push(`exception : ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error' && !harmless.test(m.text()) && !(page.shooting && /style-src/.test(m.text()))) problems.push(`console : ${m.text()}`); });
   page.on('request', (r) => { if (!/^(data|blob):/.test(r.url()) && !r.url().startsWith(base)) problems.push(`requête externe : ${r.url()}`); });
+  // Une mesure de taille qui en relance une autre : WebKit seul la signale à Playwright, les autres navigateurs la taisent.
+  await page.addInitScript(() => addEventListener('error', (e) => { if (/ResizeObserver/.test(e.message)) console.error(e.message); }));
   try {
     await page.goto(base);
     await page.waitForSelector('.canvas svg');
@@ -766,7 +769,7 @@ await test('exercice : montre la sphère où le classement s’écarte, puis acc
   await p.locator('.segments.big >> text=R').click();
   await p.click('text=Vérifier');
   assert.match(await p.locator('.feedback').innerText(), /Juste/);
-  assert.match(await p.locator('.quiz-head').innerText(), /1 justes sur 2/);
+  assert.match(await p.locator('.quiz-head').innerText(), /Ton score : 1 bonne réponse sur 2/);
   await p.click('text=Au hasard');
   await p.waitForFunction(() => !document.querySelector('.feedback'));
 });
@@ -1057,6 +1060,7 @@ await test('l’anglais ne laisse aucun texte français, et le choix est gardé'
   await p.click('text=Penta-2,3-diene');
   await p.waitForSelector('.verdict');
   bad.push(...(await leftovers('axe')));
+  await p.click('.study-bar >> text=Open in a tab'); await go(p, 'Stereochemistry');
   await p.click('.subnav >> text=Compare');
   await p.click('text=Mirror of A');
   await p.waitForSelector('.relation');
@@ -1813,7 +1817,7 @@ await test('orientation : pastilles, formes de Wheland, produit dessiné', {}, a
   await p.locator('.choice.atom[aria-label*="Favorisée"]').first().focus(); await p.keyboard.press('Enter');
   await p.waitForSelector('.form-bad', { state: 'detached' });
   await p.click('.chip[title="Nitration"]');
-  await go(p, 'Molécule');
+  await p.click('.study-bar >> text=Ouvrir dans un onglet');
   await p.waitForFunction(() => /C6H4N2O4/.test(document.querySelector('.facts')?.innerText.replace(/\s/g, '') ?? ''));
 });
 await test('addition sur C=O : les trois cas du cours, et le mécanisme associé', {}, async (p) => {
@@ -1895,7 +1899,7 @@ await test('cycle catalytique : clavier, réponses cachées, partenaires', {}, a
   await p.click('.pathlab >> text=Couplages croisés'); await p.click('.path-pane >> text=Negishi'); assert.match(await p.textContent('.ring-svg'), /ZnX/);
 });
 await test('champ cristallin : du complexe à ses orbitales d', {}, async (p) => {
-  await complex(p, '[Fe(CN)6]'); await p.click('text=Voir ses orbitales d');
+  await complex(p, '[Fe(CN)6]'); await p.click('text=Voir le champ de ces ligands');
   const t = await p.innerText('.field-lab'); assert.match(t, /Fe\(II\)\s*:\s*d6/); assert.match(t, /4, paramagnétique/); assert.match(t, /0, diamagnétique/); assert.match(t, /−2,4 Δo\s*\+ 2 P/);
 });
 await test('réduire, combiner, vibrations et orbitales adaptées', {}, async (p) => {
@@ -2461,6 +2465,432 @@ await test('K, L, M : voies de Heck, insertion numérotée, orientation, cas gé
   await p.locator('.arc').nth(1).press('Enter'); assert.match(await p.locator('.story h2').innerText(), /1,1/);
   await pick('Couplages croisés'); assert.match(await p.locator('.path-pane header').innerText(), /R′–M/);
   assert.equal(await p.locator('.path-pane .chip').first().getAttribute('aria-pressed'), 'true');
+});
+
+
+console.log('Montages de la 1.0.1');
+await test('intensité de la couleur : réglable, gardée par l’enregistrement et la relecture', {}, async (p) => {
+  await setup(p, 'Dosage par étalonnage UV-visible');
+  const seen = () => p.evaluate(() => [...document.querySelectorAll('.bench [data-piece]')].map((g) => [...g.querySelectorAll('path')].map((e) => e.getAttribute('fill-opacity')).filter((v) => v !== null && v !== '0.8').map(Number)[0]).filter((v) => v !== undefined));
+  const first = await seen(); assert.deepEqual(first.slice(0, 5).map((v) => Math.round(v * 1000)), [0, 225, 450, 675, 900]);
+  const b = await p.locator('.bench [data-piece]').nth(1).boundingBox(); await p.mouse.click(5 + b.x + b.width / 2, b.y + b.height * 0.8);
+  const slider = p.locator('label, .slider', { hasText: 'Intensité de la couleur' }).locator('input[type=range]').first(); await slider.waitFor();
+  await slider.fill('1'); await p.waitForTimeout(100);
+  const after = await seen(); assert.equal(after.filter((v) => Math.abs(v - 0.9) < 1e-6).length, first.filter((v) => Math.abs(v - 0.9) < 1e-6).length + 1);
+  const [file] = await Promise.all([p.waitForEvent('download'), p.keyboard.press('Control+s')]);
+  const text = await readFile(await file.path(), 'utf8'); assert.match(text, /"strength":0\.5/);
+  await p.setInputFiles('input[type=file]', { name: 'gamme.covalium', mimeType: 'application/json', buffer: Buffer.from(text) }); await p.waitForTimeout(600);
+  assert.deepEqual(await seen(), after);
+});
+for (const [name, w, h] of [['Agitation mécanique', 1366, 768], ['Distillation sous pression réduite, plusieurs fractions', 390, 844], ['Voltampérométrie à trois électrodes', 844, 390]]) await test(`${name} : le schéma entier tient dans la feuille en ${w} × ${h}`, { viewport: { width: w, height: h }, hasTouch: w < 900 }, async (p) => {
+  await setup(p, name); if (await p.locator('.tabs').isVisible()) await p.locator('.tabs button').first().click(); await p.waitForTimeout(400);
+  const out = await p.evaluate(() => { const c = document.querySelector('.canvas.bench').getBoundingClientRect(); return [...document.querySelectorAll('.canvas.bench [data-piece], .canvas.bench text')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && (r.left < c.left - 1 || r.right > c.right + 1 || r.top < c.top - 1 || r.bottom > c.bottom + 1)).length; });
+  assert.equal(out, 0);
+});
+
+console.log('Retours de la 1.0.0');
+/** Une molette ou un pavé tactile, avec les valeurs que donnent les navigateurs. */
+const turnWheel = (p, sel, o) => p.evaluate(([css, q]) => { const el = document.querySelector(css); const b = el.getBoundingClientRect(); const e = new WheelEvent('wheel', { bubbles: true, cancelable: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2, ...q }); Object.defineProperty(e, 'wheelDeltaY', { value: q.notch ?? -3 * q.deltaY }); Object.defineProperty(e, 'wheelDeltaX', { value: -3 * (q.deltaX ?? 0) }); el.dispatchEvent(e); }, [sel, o]);
+/** Lu après deux images : une machine lente peut dessiner en retard. */
+const place = (p) => p.evaluate(async () => { for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame); return document.querySelector('.canvas > svg > g').getAttribute('transform').match(/-?[\d.]+(?:e-?\d+)?/g).map(Number); });
+/**
+ * Un cran de molette. Firefox compte une souris en lignes et un pavé tactile en pixels ; Playwright n'y envoie que des pixels,
+ * donc un pavé tactile : on y rejoue l'évènement d'une souris. L'essai suivant y fait tourner une vraie molette.
+ */
+const notch = async (p, dy, ctrl = false) => {
+  if (engine === 'firefox') return turnWheel(p, '.canvas', { deltaMode: 1, deltaY: dy / 40, notch: -dy, ctrlKey: ctrl });
+  if (ctrl) await p.keyboard.down('Control'); await p.mouse.wheel(0, dy); if (ctrl) await p.keyboard.up('Control');
+};
+for (const space of ['Molécule', 'Montage']) await test(`n° 1, ${space} : la molette seule zoome, le pavé tactile déplace, un réglage pour chacun`, {}, async (p) => {
+  if (space === 'Montage') await setup(p, 'Distillation simple'); else await smiles(p, 'CCO');
+  await p.waitForTimeout(300);
+  const c = await canvas(p); await p.mouse.move(c.x, c.y);
+  let old = await place(p); await notch(p, -120); await p.waitForTimeout(300);
+  let now = await place(p); assert.ok(now[2] > old[2] * 1.05, `molette : ${old} puis ${now}`);
+  // Le cran de Wayland, qui passait pour un pavé.
+  old = now; await turnWheel(p, '.canvas', { deltaY: 106.5, notch: -180 }); await p.waitForTimeout(300); now = await place(p); assert.ok(now[2] < old[2], 'cran de 180');
+  old = now; await turnWheel(p, '.canvas', { deltaX: 3, deltaY: 9 }); await p.waitForTimeout(300); now = await place(p); assert.equal(now[2], old[2]); assert.ok(Math.abs(old[1] - now[1] - 9) < 0.01, 'le pavé déplace');
+  old = now; await notch(p, -120, true); await p.waitForTimeout(300); now = await place(p); assert.ok(now[2] > old[2], 'Ctrl et molette');
+  const choose = async (group, name) => { await p.click('[aria-label="Raccourcis et gestes"], [title="Raccourcis et gestes"]'); await p.locator(`[role="group"][aria-label="${group}"] button`, { hasText: name }).click(); await p.keyboard.press('Escape'); };
+  await choose('Molette de la souris', 'Faire défiler'); await choose('Deux doigts sur le pavé tactile', 'Zoomer'); await p.mouse.move(c.x, c.y);
+  old = await place(p); await notch(p, 120); await p.waitForTimeout(300); now = await place(p); assert.equal(now[2], old[2]); assert.ok(now[1] < old[1], 'molette réglée sur défiler');
+  old = now; await notch(p, -120, true); await p.waitForTimeout(300); now = await place(p); assert.ok(now[2] > old[2], 'Ctrl zoome toujours');
+  old = now; await turnWheel(p, '.canvas', { deltaX: 3, deltaY: 9 }); await p.waitForTimeout(100); now = await place(p); assert.ok(now[2] < old[2], 'pavé réglé sur zoomer');
+});
+/** Souris du système, au lieu de celle de Playwright : pour Firefox, sur un écran où xdotool est installé. */
+const REAL = engine === 'firefox' && process.env.DISPLAY && spawnSync('xdotool', ['version']).status === 0;
+const onScreen = (p, sel, dx = 0, dy = 0) => p.evaluate(([css, x, y]) => { const r = document.querySelector(css).getBoundingClientRect(); return [window.mozInnerScreenX + r.x + r.width / 2 + x, window.mozInnerScreenY + r.y + r.height / 2 + y].map((v) => String(Math.round(v))); }, [sel, dx, dy]);
+const mouse = async (p, ...args) => { spawnSync('xdotool', args); await p.waitForTimeout(120); };
+if (REAL) await test('n° 1 : une vraie molette, tournée par le système, zoome dans Firefox', {}, async (p) => {
+  await smiles(p, 'CCO'); await p.waitForTimeout(300); await p.bringToFront();
+  await p.evaluate(() => { window.turns = []; addEventListener('wheel', (e) => window.turns.push([e.deltaMode, e.deltaY, e.wheelDeltaY]), true); });
+  const old = await place(p); await mouse(p, 'mousemove', ...await onScreen(p, '.canvas')); await mouse(p, 'click', '4'); await p.waitForTimeout(500);
+  const now = await place(p); const turns = JSON.stringify(await p.evaluate(() => window.turns)); console.log(`    valeurs reçues [deltaMode, deltaY, wheelDeltaY] : ${turns}`);
+  assert.ok(now[2] > old[2] * 1.05, `${old} puis ${now}, ${turns}`);
+});
+await test('n° 1 : l’ancien réglage du pavé tactile est repris, la molette zoome quand même', {}, async (p) => {
+  for (const [scroll, wheel, pad] of [['auto', 'zoom', 'pan'], ['pan', 'zoom', 'pan'], ['zoom', 'zoom', 'zoom']]) {
+    await p.evaluate((v) => localStorage.setItem('covalium.reglages', JSON.stringify({ scroll: v })), scroll); await p.reload(); await p.waitForSelector('.canvas svg');
+    await p.click('[aria-label="Raccourcis et gestes"], [title="Raccourcis et gestes"]');
+    const on = (g) => p.locator(`[role="group"][aria-label="${g}"] button[aria-pressed="true"]`).innerText();
+    assert.equal(await on('Molette de la souris'), { zoom: 'Zoomer', pan: 'Faire défiler' }[wheel]); assert.equal(await on('Deux doigts sur le pavé tactile'), { zoom: 'Zoomer', pan: 'Déplacer' }[pad], scroll);
+  }
+});
+await test('n° 2 : le clic de molette ne colle jamais, Ctrl + V colle toujours', { permissions: ['clipboard-read', 'clipboard-write'] }, async (p) => {
+  await smiles(p, 'CCO'); await waitFormula(p, 'C2H6O');
+  await model(p);
+  // Sous Linux, le collage du texte choisi arrive juste après le clic de molette : on le rejoue ici.
+  const primary = (sel) => p.evaluate((css) => { const e = document.querySelector(css); const d = new DataTransfer(); d.setData('text/plain', 'c1ccccc1'); return e.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: d })); }, sel);
+  for (const sel of ['.canvas', '.stage canvas']) {
+    const b = await p.locator(sel).first().boundingBox();
+    await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down({ button: 'middle' }); await p.mouse.move(b.x + b.width / 2 + 60, b.y + b.height / 2 + 30, { steps: 4 }); await p.mouse.up({ button: 'middle' });
+    await primary('body'); await p.waitForTimeout(300);
+    assert.equal(await formula(p), 'C2H6O', sel); assert.equal(await p.locator('.toast, [role="alert"]').count(), 0, sel);
+  }
+  // Dans un champ de texte, le clic de molette garde son sens.
+  await p.locator('#smiles').click({ button: 'middle' }); assert.equal(await primary('#smiles'), true);
+  const c = await canvas(p); await p.mouse.click(c.x + 250, c.y + 150, { button: 'middle' });
+  await p.evaluate(() => navigator.clipboard.writeText('CCC')); await p.keyboard.press('Control+v'); await waitFormula(p, 'C5H14O');
+});
+for (const space of ['Molécule', 'Montage']) await test(`n° 3, ${space} : clic droit maintenu, clic de molette ou stylet déplacent la feuille`, {}, async (p) => {
+  if (space === 'Montage') await setup(p, 'Distillation simple'); else { await smiles(p, 'CCO'); await waitFormula(p, 'C2H6O'); }
+  await p.waitForTimeout(300);
+  await p.evaluate(() => { window.menus = 0; addEventListener('contextmenu', (e) => { if (!e.defaultPrevented) window.menus++; }); });
+  const c = await canvas(p); const doc = JSON.stringify(space === 'Montage' ? await p.evaluate(() => document.querySelectorAll('.bench [data-piece]').length) : (await saved(p)).molecule);
+  for (const button of ['right', 'middle']) {
+    const old = await place(p);
+    await p.mouse.move(c.x, c.y); await p.mouse.down({ button }); await p.mouse.move(c.x + 70, c.y - 40, { steps: 5 }); await p.mouse.up({ button });
+    const now = await place(p); assert.deepEqual([Math.round(now[0] - old[0]), Math.round(now[1] - old[1]), now[2]], [70, -40, old[2]], button);
+  }
+  const still = await place(p); await p.mouse.click(c.x + 5, c.y + 5, { button: 'right' }); assert.deepEqual(await place(p), still, 'un clic droit sans glisser ne fait rien');
+  // Bouton latéral d'un stylet, puis Ctrl et clic d'un Mac, qui n'agit que là-bas.
+  await p.evaluate(({ x, y }) => { const el = document.querySelector('.canvas'); el.setPointerCapture = () => {}; const f = (t, dx, o = {}) => el.dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'pen', button: t === 'pointermove' ? -1 : 2, buttons: 2, clientX: x + dx, clientY: y, bubbles: true, cancelable: true, ...o })); f('pointerdown', 0); f('pointermove', 30); f('pointerup', 30); }, c);
+  assert.equal(Math.round((await place(p))[0] - still[0]), 30, 'stylet');
+  assert.equal(await p.evaluate(() => window.menus), 0, 'aucun menu sur la feuille');
+  assert.equal(JSON.stringify(space === 'Montage' ? await p.evaluate(() => document.querySelectorAll('.bench [data-piece]').length) : (await saved(p)).molecule), doc, 'rien n’est dessiné');
+  if (space === 'Molécule') { await p.locator('#smiles').click({ button: 'right' }); assert.equal(await p.evaluate(() => window.menus), 1, 'le menu reste dans les champs de texte'); }
+});
+await test('n° 3, Mécanismes : le clic droit déplace le dessin dans sa carte, sans toucher au mécanisme', {}, async (p) => {
+  await go(p, 'Mécanismes'); await p.locator('.cata summary').first().click(); await p.locator('.mech-list button').first().click(); await p.waitForSelector('.step-draw svg');
+  const svg = p.locator('.step-draw > svg').first(); const at = () => p.evaluate(() => { const b = document.querySelector('.step-draw .ink').getBoundingClientRect(); return [b.x, b.y]; });
+  const arrows = await p.locator('.step-text li').count(); const b = await svg.boundingBox(); const old = await at();
+  for (const button of ['right', 'middle']) { await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down({ button }); await p.mouse.move(b.x + b.width / 2 + 25, b.y + b.height / 2 + 15, { steps: 3 }); await p.mouse.up({ button }); }
+  const now = await at(); assert.ok(Math.abs(now[0] - old[0] - 50) < 2 && Math.abs(now[1] - old[1] - 30) < 2, `${old} puis ${now}`);
+  // Même tiré très loin, il en reste un morceau dans la carte.
+  await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down({ button: 'right' }); await p.mouse.move(b.x + b.width / 2 + 900, b.y, { steps: 6 }); await p.mouse.up({ button: 'right' });
+  const seen = await p.evaluate(() => { const c = document.querySelector('.step-draw').getBoundingClientRect(); const d = document.querySelector('.step-draw .ink').getBoundingClientRect(); return Math.min(c.right, d.right) - Math.max(c.left, d.left); }); assert.ok(seen > 15, `reste ${seen}`);
+  await p.click('.step-draw .back-home'); const home = await at(); assert.ok(Math.abs(home[0] - old[0]) < 1 && Math.abs(home[1] - old[1]) < 1); assert.equal(await p.locator('.step-draw .back-home').count(), 0);
+  assert.equal(await p.locator('.step-text li').count(), arrows); assert.equal(await p.locator('.step-draw .from').count(), 0);
+});
+await test('n° 3 et 6 : les gestes sont dans l’aide, en français et en anglais', {}, async (p) => {
+  const help = async (name) => { await p.click(`[aria-label="${name}"], [title="${name}"]`); const t = await p.locator('dialog, [role="dialog"]').innerText(); await p.keyboard.press('Escape'); return t; };
+  assert.match(await help('Raccourcis et gestes'), /Clic droit ou molette enfoncée\s+Déplacer la feuille, ou la molécule en 3D/);
+  await prefer(p, { lang: 'en' }); await p.waitForFunction(() => document.documentElement.lang === 'en');
+  const t = await p.evaluate(() => [...document.querySelectorAll('.top button')].map((b) => b.ariaLabel || b.title).find((x) => /shortcut/i.test(x))); assert.match(await help(t), /Right-click or pressed wheel/);
+});
+
+/** Boîte de ce qui est dessiné dans une vue 3D, en pixels depuis son coin : lue sur une photo, étiquettes comprises. */
+const drawn = async (p, sel = '.stage') => {
+  // Boutons et volets posés sur la 3D s'effacent le temps de la photo.
+  const veil = (v) => p.evaluate((x) => { for (const e of document.querySelectorAll('.corner3d, .bar3d, .centers, .mirror-note, .view3d .busy, .view3d .caution')) e.style.visibility = x; }, v);
+  await veil('hidden'); p.shooting = true; const png = (await p.locator(sel).first().screenshot()).toString('base64'); await veil(''); await p.waitForTimeout(60); p.shooting = false;
+  return p.evaluate(async (data) => {
+    const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0)); const img = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const c = new OffscreenCanvas(img.width, img.height); const g = c.getContext('2d'); g.drawImage(img, 0, 0); const { data: d } = g.getImageData(0, 0, img.width, img.height);
+    // Le fond est la couleur la plus fréquente : on la prend au bord gauche, au milieu.
+    const count = new Map(); for (let i = 0; i < d.length; i += 4 * 97) { const k = `${d[i]},${d[i + 1]},${d[i + 2]}`; count.set(k, (count.get(k) ?? 0) + 1); }
+    const back = [...count].sort((a, b) => b[1] - a[1])[0][0].split(',').map(Number); const b = { x0: 1e9, y0: 1e9, x1: -1, y1: -1, w: img.width, h: img.height };
+    // Quatre pixels de bord ne comptent pas : coins arrondis et traits du cadre.
+    for (let y = 4; y < img.height - 4; y++) for (let x = 4; x < img.width - 4; x++) { const i = 4 * (y * img.width + x); if (Math.abs(d[i] - back[0]) + Math.abs(d[i + 1] - back[1]) + Math.abs(d[i + 2] - back[2]) > 24) { b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y); } }
+    return b;
+  }, png);
+};
+/** Retour à la feuille de départ, sans plein écran. */
+const fresh = async (p) => { await p.reload(); await p.waitForSelector('.app > main:not(.waiting)'); await p.click('.spaces >> text=Molécule'); await p.waitForSelector('.canvas svg', { state: 'attached' }); };
+const VIEWS3D = { // Chaque vue 3D de l'application, et comment l'ouvrir.
+  'Newman': async (p) => { await smiles(p, 'O[C@H](C(=O)O)[C@@H](O)C(=O)O'); await waitFormula(p, 'C4H6O6'); await go(p, 'Stéréochimie'); },
+  'axe chiral': async (p) => { await smiles(p, 'CC=[C@]=CC'); await go(p, 'Stéréochimie'); await p.locator('.subnav button, .more button', { hasText: /[Aa]xe/ }).first().click(); },
+  'cyclohexane': async (p) => { await smiles(p, 'CC1CCCCC1'); await go(p, 'Cyclohexane'); },
+  'symétrie': (p) => go(p, 'Symétrie'),
+  'complexes': (p) => go(p, 'Complexes'),
+};
+for (const [w, h] of [[1366, 768], [390, 844], [844, 390]]) await test(`n° 5 : 3D en plein écran, le volet ne cache ni la molécule ni ses boutons, en ${w} × ${h}`, { viewport: { width: w, height: h }, hasTouch: w < 900 }, async (p) => {
+  const check = async (what) => {
+    await p.waitForTimeout(900);
+    const r = await p.evaluate(() => {
+      const pane = document.querySelector('.solid3d[data-full]'); const a = pane.getBoundingClientRect(); const panel = pane.closest('[data-full="panel"]')?.querySelector('.story, .rotation')?.getBoundingClientRect();
+      const over = panel ? Math.max(0, Math.min(a.right, panel.right) - Math.max(a.left, panel.left)) * Math.max(0, Math.min(a.bottom, panel.bottom) - Math.max(a.top, panel.top)) : 0;
+      const hidden = [...pane.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect(); return [[q.left + 3, q.top + 3], [q.right - 3, q.bottom - 3], [q.left + q.width / 2, q.top + q.height / 2]].some(([x, y]) => { const e = document.elementFromPoint(x, y); return !e || (e !== b && !b.contains(e)); }); }).map((b) => b.ariaLabel || b.textContent);
+      return { over, hidden, pane: [a.left, a.top, a.right, a.bottom].map(Math.round), panel: panel && [panel.left, panel.top, panel.right, panel.bottom].map(Math.round), out: a.left < 0 || a.top < 0 || a.right > innerWidth + 1 || a.bottom > innerHeight + 1, size: Math.min(a.width, a.height) };
+    });
+    assert.ok(r.over <= 2 * Math.max(w, h), `${what} : volet ${r.panel} sur la 3D ${r.pane}`); assert.deepEqual(r.hidden, [], `${what} : boutons cachés`); assert.ok(!r.out && r.size > 180, `${what} : ${r.pane}`);
+    const b = await drawn(p, '.solid3d[data-full] .stage canvas');
+    assert.ok(b.x0 > 4 && b.y0 > 4 && b.x1 < b.w - 5 && b.y1 < b.h - 5 && b.x1 > b.x0, `${what} : la molécule sort du cadre ${JSON.stringify(b)}`);
+    const free = await p.evaluate(() => { const f = (s) => document.querySelector(`.solid3d[data-full] ${s}`)?.getBoundingClientRect(); const o = f('.stage'); return [f('.corner3d')?.bottom - o.top, (f('.bar3d')?.top ?? o.bottom) - o.top]; });
+    assert.ok(b.y0 >= free[0] - 1 && b.y1 <= free[1] + 1, `${what} : la molécule ${b.y0}–${b.y1} touche les boutons ${free}`);
+    return r;
+  };
+  for (const [name, open] of Object.entries(VIEWS3D)) {
+    await fresh(p); await open(p); await p.waitForSelector('.solid3d canvas'); await p.waitForSelector('.solid3d .corner3d', { timeout: 20000 }); await p.waitForTimeout(700);
+    await p.locator('.solid3d [aria-label="3D en plein écran"]').first().click();
+    const first = await check(`${name}, volet ouvert`);
+    if (name === 'Newman') {
+      assert.ok(first.panel);
+      await p.waitForSelector('.rotation .energy', { timeout: 30000 }); const tall = await check('avec énergie');
+      await p.locator('.rotation input[role="switch"]').click({ force: true }); const low = await check('sans énergie');
+      if (first.panel[0] === 0) assert.ok(low.panel[1] > tall.panel[1] + 60, `le volet descend sans la courbe : ${tall.panel} puis ${low.panel}`);
+    }
+    const toggle = p.locator('.solid3d[data-full] [aria-label="Montrer ou cacher les commandes"]');
+    if (await toggle.count()) { await toggle.click(); const r = await check(`${name}, volet fermé`); assert.deepEqual(r.pane, [0, 0, w, h], `${name} : toute la place`); await toggle.click(); await check(`${name}, volet rouvert`); }
+  }
+});
+for (const [w, h] of [[1366, 768], [390, 844], [844, 390]]) await test(`n° 5 : Molécule en plein écran, le volet Stéréochimie prend sa place, en ${w} × ${h}`, { viewport: { width: w, height: h }, hasTouch: w < 900 }, async (p) => {
+  await smiles(p, 'C[C@H](O)[C@@H](N)C(=O)O'); await waitVerdict(p, 'S').catch(() => {}); if (w < 900) await p.locator('.tabs button', { hasText: '3D' }).click(); await model(p);
+  await p.click('.view3d [aria-label="3D en plein écran"]'); await p.waitForSelector('.view3d.full .centers'); await p.waitForTimeout(900);
+  const sum = p.locator('.centers summary');
+  for (const open of [true, false]) {
+    if (!open) { await sum.click(); await p.waitForTimeout(700); }
+    const { stage, panel, hidden } = await p.evaluate(() => { const f = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); }; return { stage: f('.view3d .stage'), panel: f('.centers'), hidden: [...document.querySelectorAll('.view3d.full .corner3d button, .view3d.full .bar3d button')].filter((b) => { const q = b.getBoundingClientRect(); const e = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !b.contains(e); }).map((b) => b.textContent || b.ariaLabel) }; });
+    assert.deepEqual(hidden, []);
+    if (open) assert.ok(stage[0] >= panel[2] || stage[1] >= panel[3], `${stage} et ${panel}`); else assert.deepEqual(stage, [0, 0, w, h]);
+    const b = await drawn(p, '.view3d .stage canvas'); assert.ok(b.x0 > 4 && b.y0 > 4 && b.x1 < b.w - 5 && b.y1 < b.h - 5, JSON.stringify(b));
+  }
+});
+await test('n° 6 : clic droit ou molette enfoncée déplacent toutes les 3D, clic gauche tourne, Recentrer remet tout', {}, async (p) => {
+  const near = (a, b, t) => Math.abs(a - b) <= t;
+  const mid = (b) => [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
+  const sel = '.stage canvas';
+  const all = { ...VIEWS3D, 'Molécule': async (q) => { await smiles(q, 'CC(O)N'); await model(q); }, 'orbitales': async (q) => { await go(q, 'Symétrie'); await q.locator('.subnav button, .more button', { hasText: /rbitale/ }).first().click(); }, 'maille': async (q) => { await go(q, 'Éléments'); await q.locator('.big-table [data-z="26"]').click(); await q.waitForSelector('.crystal canvas', { timeout: 15000 });
+    // À l'écran, le cristal est bien là ; la photo interne de WebKit oublie la 3D placée dans des colonnes.
+    if (engine === 'webkit') await q.evaluate(() => { document.querySelector('.crystal').closest('.part').parentElement.style.columns = 'auto'; }); } };
+  for (const [name, open] of Object.entries(all)) {
+    await fresh(p); await open(p);
+    await p.evaluate(() => { window.seen = []; for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'lostpointercapture', 'contextmenu', 'click']) addEventListener(t, (e) => window.seen.push(`${t} ${e.button}/${e.buttons} ${Math.round(e.clientX)},${Math.round(e.clientY)} ${e.target.ariaLabel ?? e.target.tagName}`), true); });
+    await p.waitForSelector(sel); await p.locator('.corner3d').first().waitFor({ timeout: 20000 }); await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.waitForTimeout(900);
+    const box = await p.locator(sel).first().boundingBox(); const c = [box.x + box.width / 2, box.y + box.height / 2];
+    const pull = async (button, dx, dy) => { await p.mouse.move(...c); await p.mouse.down({ button }); await p.mouse.move(c[0] + dx, c[1] + dy, { steps: 6 }); await p.mouse.up({ button }); await p.waitForTimeout(250); };
+    const tags = () => p.evaluate(() => [...document.querySelectorAll('.stage .tags3d span')].slice(0, 3).map((s) => { const r = s.getBoundingClientRect(); return [r.x, r.y]; }));
+    const zero = await drawn(p, sel); const names = await tags();
+    for (const button of ['right', 'middle']) {
+      await pull(button, 24, 14); const now = await drawn(p, sel); const [a, b] = [mid(zero), mid(now)];
+      assert.ok(near(b[0] - a[0], 24, 2.5) && near(b[1] - a[1], 14, 2.5), `${name}, ${button} : ${a} puis ${b}`); assert.ok(near(now.x1 - now.x0, zero.x1 - zero.x0, 3), `${name} : même taille`);
+      (await tags()).forEach((t, i) => assert.ok(near(t[0] - names[i][0], 24, 1.5) && near(t[1] - names[i][1], 14, 1.5), `${name} : les étiquettes suivent`));
+      await pull(button, -24, -14);
+    }
+    // Tirée très loin, il en reste toujours un morceau.
+    await pull('right', 2000, 1500); const far = await drawn(p, sel); assert.ok(far.x1 >= 0 && far.x1 - far.x0 > 3, `${name} : ${JSON.stringify(far)}`);
+    await p.locator('.corner3d [aria-label="Recentrer la 3D"]').first().click(); await p.waitForTimeout(1000); await p.mouse.move(2, 2);
+    const home = await drawn(p, sel); assert.ok(near(mid(home)[0], mid(zero)[0], 2) && near(mid(home)[1], mid(zero)[1], 2), `${name} : recentré, ${mid(zero)} puis ${mid(home)}\n${(await p.evaluate(() => window.seen.slice(-9))).join('\n')}`);
+    const photo = async () => { p.shooting = true; const x = (await p.locator(sel).first().screenshot()).toString('base64'); await p.waitForTimeout(60); p.shooting = false; return x; };
+    await pull('left', 60, 20); await p.mouse.move(2, 2); const spun = await photo(); await p.locator('.corner3d [aria-label="Recentrer la 3D"]').first().click(); await p.waitForTimeout(1000); assert.notEqual(spun, await photo(), `${name} : le clic gauche tourne`);
+  }
+});
+await test('n° 6 : bouton relâché sans que la page le sache, la 3D ne suit plus la souris et Recentrer répond', {}, async (p) => {
+  await smiles(p, 'CC(O)N'); await model(p); await p.waitForTimeout(900); const sel = '.stage canvas'; const zero = await drawn(p, sel);
+  const b = await p.locator(sel).first().boundingBox(); const c = [b.x + b.width / 2, b.y + b.height / 2];
+  await p.mouse.move(...c); await p.mouse.down({ button: 'right' }); await p.mouse.move(c[0] + 30, c[1] + 20, { steps: 3 });
+  // Le relâchement se perd : seul le mouvement suivant, sans bouton, le montre.
+  await p.evaluate(() => { const stop = (e) => { e.stopImmediatePropagation(); }; for (const t of ['pointerup', 'pointercancel']) addEventListener(t, stop, { capture: true, once: true }); });
+  await p.mouse.up({ button: 'right' }); await p.mouse.move(c[0] - 60, c[1] - 40, { steps: 3 }); await p.waitForTimeout(200);
+  const now = await drawn(p, sel); assert.ok(Math.abs(now.x0 - zero.x0 - 30) < 3 && Math.abs(now.y0 - zero.y0 - 20) < 3, `${JSON.stringify(zero)} puis ${JSON.stringify(now)}`);
+  await p.locator('.corner3d [aria-label="Recentrer la 3D"]').first().click(); await p.waitForTimeout(1000); await p.mouse.move(2, 2);
+  const home = await drawn(p, sel); assert.ok(Math.abs(home.x0 - zero.x0) < 3 && Math.abs(home.y0 - zero.y0) < 3, 'recentré');
+});
+if (REAL) await test('n° 6 : une vraie souris relâchée hors de la fenêtre, puis Recentrer, dans Firefox', {}, async (p) => {
+  await smiles(p, 'CC(O)N'); await model(p); await p.waitForTimeout(900); await p.bringToFront(); const sel = '.stage canvas'; await p.mouse.move(2, 2); const zero = await drawn(p, sel);
+  await p.evaluate(() => { window.seen = []; for (const t of ['pointerdown', 'pointerup', 'lostpointercapture', 'click']) addEventListener(t, (e) => window.seen.push(`${t} ${e.button}/${e.buttons} ${e.target.ariaLabel ?? e.target.tagName}`), true); });
+  const at = await onScreen(p, sel); await mouse(p, 'mousemove', ...at); await mouse(p, 'mousedown', '3');
+  for (const k of [20, 60, 300, 900]) await mouse(p, 'mousemove', String(Math.min(1910, Number(at[0]) + k)), String(Math.min(1190, Number(at[1]) + k)));
+  await mouse(p, 'mouseup', '3'); const far = await drawn(p, sel); assert.ok(far.x0 > zero.x0 + 20, 'la molécule a suivi');
+  await mouse(p, 'mousemove', ...await onScreen(p, '.corner3d [aria-label="Recentrer la 3D"]')); await mouse(p, 'click', '1'); await p.waitForTimeout(1100);
+  const home = await drawn(p, sel); const seen = (await p.evaluate(() => window.seen)).join(' | '); console.log(`    ${seen}`);
+  assert.ok(Math.abs(home.x0 - zero.x0) < 3 && Math.abs(home.y0 - zero.y0) < 3, `${JSON.stringify(zero)} puis ${JSON.stringify(home)}\n${seen}`);
+});
+await test('n° 6 : deux doigts déplacent et pincent la 3D ; un clic droit sans glisser ne choisit rien', { hasTouch: true }, async (p) => {
+  await smiles(p, 'CC(O)N'); await model(p); const sel = '.stage canvas'; await p.waitForTimeout(600); const zero = await drawn(p, sel);
+  const fingers = (list) => p.evaluate(async (steps) => { const el = document.querySelector('.stage canvas'); el.setPointerCapture = () => {}; const r = el.getBoundingClientRect(); const send = (t, id, [x, y]) => el.dispatchEvent(new PointerEvent(t, { pointerId: id, pointerType: 'touch', button: t === 'pointermove' ? -1 : 0, clientX: r.x + r.width / 2 + x, clientY: r.y + r.height / 2 + y, bubbles: true })); send('pointerdown', 11, steps[0][0]); send('pointerdown', 12, steps[0][1]); for (const s of steps.slice(1)) { send('pointermove', 11, s[0]); send('pointermove', 12, s[1]); await new Promise(requestAnimationFrame); } send('pointerup', 11, steps.at(-1)[0]); send('pointerup', 12, steps.at(-1)[1]); await new Promise((ok) => setTimeout(ok, 200)); }, list);
+  await fingers([[[-40, 0], [40, 0]], [[-30, 6], [50, 6]], [[-20, 12], [60, 12]]]); const moved = await drawn(p, sel);
+  assert.ok(Math.abs((moved.x0 + moved.x1 - zero.x0 - zero.x1) / 2 - 20) < 3 && Math.abs((moved.y0 + moved.y1 - zero.y0 - zero.y1) / 2 - 12) < 3, `${JSON.stringify(zero)} ${JSON.stringify(moved)}`);
+  await fingers([[[-60, 0], [60, 0]], [[-40, 0], [40, 0]]]); const small = await drawn(p, sel); assert.ok(small.x1 - small.x0 < (moved.x1 - moved.x0) * 0.85, 'pincer éloigne');
+  const b = await p.locator(sel).boundingBox(); await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2, { button: 'right' }); assert.equal(await p.locator('.canvas .rotate, .canvas .halo.sel, .canvas .selected').count(), 0);
+});
+
+const tabNames = (p) => p.evaluate(() => [...document.querySelectorAll('.docu')].map((d) => d.querySelector('input')?.value ?? d.querySelector('.name').textContent));
+const dirtyTabs = (p) => p.locator('.docu .dot').count();
+await test('les fichiers et les onglets de la 1.0.0 se rouvrent, sans rien perdre', {}, async (p) => {
+  const old = JSON.parse(await readFile(new URL('./exemples/seance-1.0.0.json', import.meta.url), 'utf8'));
+  await p.evaluate((o) => { window.garde = localStorage.setItem.bind(localStorage); }, old);
+  // La page range sa séance en partant : on pose l'ancienne séance juste avant le chargement suivant.
+  await p.addInitScript((o) => { if (!sessionStorage.getItem('pose')) { sessionStorage.setItem('pose', '1'); localStorage.setItem('covalium.onglets', JSON.stringify(o.onglets)); localStorage.setItem('covalium.reglages', JSON.stringify(o.reglages)); } }, old);
+  await p.reload(); await p.waitForSelector('.app > main:not(.waiting)');
+  assert.deepEqual(await tabNames(p), ['Synthèse du 30 décembre', 'Sans titre', 'Toluène', 'Sans titre', 'Sans titre']); assert.equal(await dirtyTabs(p), 4);
+  await p.waitForTimeout(900); const now = await p.evaluate(() => JSON.parse(localStorage.getItem('covalium.onglets')));
+  // La 1.0.1 ajoute à chaque pièce l'intensité de sa couleur : 1, la même teinte qu'avant.
+  const plain = (b) => b && { ...b, pieces: b.pieces.map(({ strength, ...x }) => { assert.ok(strength === undefined || strength === 1); return x; }) };
+  assert.deepEqual(now.docs.map((d) => [d.name, d.mode, d.clean, d.molecule, d.reagents, plain(d.bench), d.mechanism]), old.onglets.docs.map((d) => [d.name, d.mode, d.clean, d.molecule, d.reagents, d.bench, d.mechanism]));
+  assert.equal(now.active, old.onglets.active);
+  assert.deepEqual(await p.evaluate(() => { const r = JSON.parse(localStorage.getItem('covalium.reglages')); return [r.wheel, r.pad, r.scroll]; }), ['zoom', 'zoom', undefined]);
+  const file = await readFile(new URL('./exemples/synthese-1.0.0.covalium', import.meta.url), 'utf8');
+  await p.click('[aria-label="Fermer ou rouvrir des onglets"]'); await p.click('.docs-list >> text=Fermer tout'); await p.click('dialog >> text=Tout fermer sans enregistrer');
+  await p.setInputFiles('input[type=file]', { name: 'synthese-1.0.0.covalium', mimeType: 'application/json', buffer: Buffer.from(file) }); await p.waitForTimeout(900);
+  const back = await saved(p); const was = JSON.parse(file); for (const k of ['name', 'molecule', 'reagents', 'bench', 'mechanism']) assert.deepEqual(k === 'bench' ? plain(back[k]) : back[k], was[k], k);
+});
+await test('n° 7 : dix produits et exemples de suite n’ouvrent aucun onglet et ne touchent pas au dessin', {}, async (p) => {
+  await smiles(p, 'c1ccccc1'); await waitFormula(p, 'C6H6'); const start = (await saved(p)).molecule;
+  await go(p, 'Réactivité'); await p.waitForSelector('.bench2'); assert.equal(await p.locator('.study-bar').count(), 0, 'rien de plus à l’écran au départ');
+  const drawing = () => p.locator('.bench2 .mini, .bench2 svg').first().evaluate((e) => e.outerHTML.length); const own = await drawing();
+  let clicks = 0;
+  for (let i = 0; i < 6; i++) { const b = p.locator('.row .chip'); if (!(await b.count())) break; await b.nth(i % 4).click(); clicks++; await p.waitForTimeout(60); }
+  assert.equal(clicks, 6); assert.match(await p.locator('.empty-state').innerText(), /Toutes les places/); assert.equal((await tabNames(p)).length, 1);
+  for (let i = 0; i < 4; i++) { await p.click('.study-bar >> text=Revenir en arrière'); clicks++; } assert.equal(await p.locator('.legend-spots').count(), 1);
+  assert.deepEqual(await tabNames(p), ['Sans titre']); assert.deepEqual((await saved(p)).molecule, start, 'le dessin de départ est intact');
+  await p.click('.study-bar >> text=Remettre à zéro'); assert.equal(await p.locator('.study-bar').count(), 0); assert.equal(await drawing(), own);
+  // Un onglet seulement si on le demande : nom clair, pas « non enregistré », jamais deux fois le même.
+  await p.locator('.row .chip', { hasText: 'Br' }).click(); const dirty = await dirtyTabs(p);
+  await p.click('.study-bar >> text=Ouvrir dans un onglet'); await p.waitForSelector('.canvas svg'); assert.deepEqual(await tabNames(p), ['Sans titre', 'Produit bromé']); assert.equal(await dirtyTabs(p), dirty, 'pas marqué non enregistré');
+  await p.locator('.docu .name', { hasText: 'Sans titre' }).click(); await go(p, 'Réactivité'); assert.equal(await p.locator('.study-bar').count(), 1, 'l’étude attend sur son onglet');
+  await p.click('.study-bar >> text=Ouvrir dans un onglet'); assert.deepEqual(await tabNames(p), ['Sans titre', 'Produit bromé']); assert.equal(await p.locator('.docu.on input').inputValue(), 'Produit bromé');
+  // Dès qu'on y touche, il est marqué comme tout autre travail.
+  await p.locator('.docu.on input').fill('Mon produit'); await p.keyboard.press('Enter'); await p.waitForTimeout(100); assert.equal(await dirtyTabs(p), dirty + 1);
+});
+await test('n° 7 : Addition, Faces, Axes chiraux, Acides et bases, Cyclohexane, Complexes, tous sur place, avec retour et remise à zéro', {}, async (p) => {
+  await smiles(p, 'CC'); await waitFormula(p, 'C2H6'); const start = (await saved(p)).molecule;
+  const view = async (space, name) => { await go(p, space); const b = p.locator('.subnav button', { hasText: name }).first(); if (await b.count()) await b.click(); else { await p.click('.more > button'); await p.locator('.more-list button', { hasText: name }).click(); } };
+  for (const [space, name, example, proof] of [['Réactivité', 'Addition sur C=O', '2-Phénylpropanal', '.bench3'], ['Stéréochimie', 'Faces et syn/anti', 'Acide citrique', '.bench2 .mini'], ['Stéréochimie', 'Axes chiraux', 'Penta-2,3-diène', '.axis-view']]) {
+    await view(space, name); await p.locator('.empty-state button', { hasText: example }).click(); await p.waitForSelector(proof, { timeout: 15000 });
+    if (name === 'Axes chiraux') { await p.waitForSelector('.solid3d canvas'); await p.locator('.solid3d .corner3d').waitFor({ timeout: 20000 }); const d = p.locator('.axis-board .verdict strong'); const one = await d.innerText(); await p.click('text=Inverser l’axe'); await p.waitForFunction((x) => document.querySelector('.axis-board .verdict strong')?.textContent !== x, one); assert.equal(await p.locator('.study-bar').count(), 1); }
+    assert.equal((await tabNames(p)).length, 1, name); assert.deepEqual((await saved(p)).molecule, start, name);
+    await p.locator('.study-bar button', { hasText: 'Remettre à zéro' }).click(); await p.waitForSelector('.empty-state'); assert.equal(await p.locator('.study-bar').count(), 0, name);
+  }
+  await view('Réactivité', 'Acides et bases'); const line = () => p.locator('.acid-line').innerText(); const first = await line(); assert.equal(await p.locator('.study-bar').count(), 0);
+  await p.locator('.pk tbody tr').nth(2).locator('button').first().click(); const second = await line(); await p.locator('.pk tbody tr').nth(9).locator('button').last().click(); assert.notEqual(await line(), second);
+  await p.click('.study-bar >> text=Revenir en arrière'); assert.equal(await line(), second); await p.click('.study-bar >> text=Remettre à zéro'); assert.equal(await line(), first); assert.equal(await p.locator('.study-bar').count(), 0);
+  await go(p, 'Cyclohexane'); const chair = () => p.locator('.chair').first().evaluate((e) => e.textContent); const zero = await chair(); await p.locator('.families button').nth(2).click(); assert.notEqual(await chair(), zero); await p.click('.study-bar >> text=Revenir en arrière'); assert.equal(await chair(), zero);
+  await go(p, 'Complexes'); const formula2 = () => p.locator('.story').first().innerText(); const co = await formula2(); await p.locator('.families button').nth(4).click(); await p.waitForTimeout(200); assert.notEqual(await formula2(), co); await p.click('.study-bar >> text=Remettre à zéro'); await p.waitForTimeout(200); assert.equal(await formula2(), co);
+  assert.equal((await tabNames(p)).length, 1);
+});
+await test('n° 7 : vingt onglets fermés en deux clics, puis rouverts', {}, async (p) => {
+  await smiles(p, 'CCO'); await waitFormula(p, 'C2H6O');
+  await p.setInputFiles('input[type=file]', { name: 'a.smi', mimeType: 'text/plain', buffer: Buffer.from('C') }); await p.waitForTimeout(300);
+  // Dix-huit fichiers de plus : rien n'y est à perdre.
+  for (let i = 1; i <= 18; i++) { await p.setInputFiles('input[type=file]', { name: `f${i}.smi`, mimeType: 'text/plain', buffer: Buffer.from('C'.repeat(i + 1)) }); await p.waitForFunction((n) => document.querySelectorAll('.docu').length === n, i + 2, { timeout: 8000 }); }
+  assert.equal((await tabNames(p)).length, 20); assert.equal(await dirtyTabs(p), 1);
+  // Les autres : le seul travail non enregistré est dans l'onglet gardé, donc aucune question. Deux clics.
+  await p.locator('.docu .name').first().click(); await p.click('[aria-label="Fermer ou rouvrir des onglets"]'); await p.click('.docs-list >> text=Fermer les autres');
+  assert.deepEqual(await tabNames(p), ['Sans titre']); assert.equal(await p.locator('dialog[open]').count(), 0); assert.match(await p.locator('.notices').innerText(), /19 onglets fermés/);
+  await p.click('.notices >> text=Annuler'); assert.equal((await tabNames(p)).length, 20);
+  // Tout : une seule question, qui cite le dessin à perdre.
+  await p.click('[aria-label="Fermer ou rouvrir des onglets"]'); await p.click('.docs-list >> text=Fermer tout'); assert.match(await p.locator('dialog').innerText(), /Un de ces onglets n’est pas enregistré[\s\S]*Sans titre/);
+  await p.click('dialog >> text=Garder ouverts'); assert.equal((await tabNames(p)).length, 20);
+  await p.click('[aria-label="Fermer ou rouvrir des onglets"]'); await p.click('.docs-list >> text=Fermer tout'); await p.click('dialog >> text=Tout fermer sans enregistrer');
+  assert.deepEqual(await tabNames(p), ['Sans titre']); assert.equal(await p.locator('.docu .close').count(), 0, 'une feuille vierge');
+  await p.keyboard.press('Control+Shift+T'); assert.equal((await tabNames(p)).length, 20); await p.locator('.docu .name').first().click(); await waitFormula(p, 'C2H6O'); assert.equal(await dirtyTabs(p), 1, 'le dessin non enregistré revient tel quel');
+  await p.keyboard.press('Control+z'); await p.waitForFunction(() => !document.querySelector('.formula')); await p.keyboard.press('Control+y'); await waitFormula(p, 'C2H6O');
+});
+await test('n° 7 : Ctrl et clic de molette sur un onglet le ferment sans question, avec « Annuler »', {}, async (p) => {
+  await smiles(p, 'CCO'); await waitFormula(p, 'C2H6O'); await p.click('[aria-label="Nouveau dessin"]'); await smiles(p, 'CCN'); await waitFormula(p, 'C2H7N'); await p.click('[aria-label="Nouveau dessin"]'); await smiles(p, 'CCS'); await waitFormula(p, 'C2H6S');
+  assert.equal(await dirtyTabs(p), 3); const spot = async (i) => { const b = await p.locator('.docu').nth(i).boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); };
+  await spot(1); await p.mouse.click(...(await (async () => { const b = await p.locator('.docu').nth(1).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; })()), { button: 'middle' }); await p.waitForSelector('dialog[open]'); await p.click('dialog >> text=Garder ouvert'); assert.equal(await p.locator('.docu').count(), 3, 'sans Ctrl, la question reste');
+  await spot(1); await p.keyboard.down('Control'); await p.mouse.down({ button: 'middle' }); await p.mouse.up({ button: 'middle' }); await p.keyboard.up('Control');
+  // C'était l'onglet actif : sous Linux, le collage du clic arrive après sa fermeture, et ne doit rien faire.
+  assert.equal(await p.evaluate(() => { const d = new DataTransfer(); d.setData('text/plain', 'Le texte choisi ailleurs'); return document.body.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: d })); }), false);
+  assert.equal(await p.locator('dialog[open]').count(), 0); assert.equal(await p.locator('.docu').count(), 2); assert.match(await p.locator('.notices').innerText(), /Onglet fermé\s*Annuler/);
+  await p.click('.notices >> text=Annuler'); assert.equal(await p.locator('.docu').count(), 3); await waitFormula(p, 'C2H7N'); assert.equal(await p.locator('.docu').nth(1).getAttribute('class'), 'docu on');
+  // Plusieurs fermetures de suite se rouvrent dans l'ordre inverse.
+  for (let i = 0; i < 2; i++) { await spot(0); await p.keyboard.down('Control'); await p.mouse.down({ button: 'middle' }); await p.mouse.up({ button: 'middle' }); await p.keyboard.up('Control'); } assert.equal(await p.locator('.docu').count(), 1);
+  await p.keyboard.press('Control+Shift+T'); await waitFormula(p, 'C2H7N'); await p.keyboard.press('Control+Shift+T'); await waitFormula(p, 'C2H6O'); assert.equal(await p.locator('.docu').count(), 3);
+  // Le message s'efface tout seul ; le menu reste.
+  await p.waitForSelector('.notices p', { state: 'detached', timeout: 12000 });
+});
+await test('n° 7 : la bibliothèque ouvre un onglet si la feuille n’est pas vide, et jamais deux fois le même', {}, async (p) => {
+  await smiles(p, 'CCO'); await waitFormula(p, 'C2H6O'); const lib = async () => { await p.keyboard.press('Control+k'); await p.fill('.library .search input', 'caféine'); await p.waitForTimeout(300); await p.keyboard.press('Enter'); await p.waitForTimeout(400); };
+  await p.evaluate(() => document.activeElement.blur());
+  await lib(); const names = await tabNames(p); assert.equal(names.length, 2); assert.match(names[1], /[Cc]aféine/); assert.equal(await dirtyTabs(p), 1); await p.locator('.docu .name').first().click(); await lib(); assert.equal((await tabNames(p)).length, 2);
+});
+
+await test('n° 8 : le score se lit en toutes lettres, se remet à zéro, et un dessin sans centre le dit', {}, async (p) => {
+  await go(p, 'Stéréochimie'); await p.click('.more > button'); await p.locator('.more-list button', { hasText: 'Classer soi-même' }).click();
+  const title = () => p.locator('.empty-state h2').innerText(); assert.equal(await title(), 'Ta feuille est vide'); assert.equal(await p.locator('.score').count(), 0);
+  await p.click('.empty-state >> text=Dessiner'); await smiles(p, 'CC(C)O'); await waitFormula(p, 'C3H8O'); await go(p, 'Stéréochimie'); assert.equal(await title(), 'Ton dessin n’a pas de centre stéréogène');
+  await go(p, 'Molécule'); await smiles(p, 'CC(N)O'); await waitFormula(p, 'C2H7NO'); await go(p, 'Stéréochimie'); assert.equal(await title(), 'Il manque un relief sur ton dessin');
+  assert.match(await p.locator('.level').innerText(), /^Facile : .*une ou deux liaisons/); await p.click('.quiz-head >> text=Trois sphères ou plus'); assert.match(await p.locator('.level').innerText(), /^Difficile : .*trois liaisons/); await p.click('.quiz-head >> text=Deux sphères au plus');
+  await go(p, 'Molécule'); await smiles(p, 'C[C@H](N)O'); await waitFormula(p, 'C2H7NO'); await waitVerdict(p, /./).catch(() => {}); await go(p, 'Stéréochimie'); await p.waitForSelector('.quiz .slots');
+  // Une bonne réponse, une mauvaise, puis une seconde bonne : singulier et pluriel.
+  const answer = async (good) => {
+    const names = await p.locator('.slots button').evaluateAll((l) => l.map((b) => b.lastElementChild.textContent)); const order = ['OH', 'NH2', 'CH3', 'H'].map((n) => names.indexOf(n)); assert.ok(!order.includes(-1), names.join());
+    for (const i of good ? order : [...order].reverse()) await p.locator('.slots button').nth(i).click();
+    await p.locator('.segments.big button').first().click(); await p.click('text=Vérifier');
+  };
+  assert.equal(await p.locator('.score').count(), 0, 'pas de score avant la première réponse');
+  await answer(true); const score = () => p.locator('.score').innerText(); const first = await score(); const r = /Juste/.test(await p.locator('.feedback').innerText()) ? 1 : 0; const words = r ? '1 bonne réponse' : 'aucune bonne réponse'; assert.match(first, new RegExp(`^Ton score : ${words} sur 1`));
+  await p.click('text=Recommencer'); await answer(false); assert.match(await score(), new RegExp(`^Ton score : ${words} sur 2`));
+  await p.click('.score >> text=Remettre à zéro'); assert.equal(await p.locator('.score').count(), 0);
+  await p.evaluate(() => {}); await p.click('.quiz-head >> text=Au hasard'); await p.waitForSelector('.quiz .slots'); assert.equal(await p.locator('.score').count(), 0);
+});
+await test('n° 9 : « Miroir de A » et les noms reviennent quand tout est remis', {}, async (p) => {
+  await go(p, 'Stéréochimie'); await p.click('.subnav >> text=Comparer deux molécules');
+  const slot = (i) => p.locator('.slot').nth(i); const name = async (i) => (await slot(i).locator('h2').innerText()).replace(/^[AB]\s*/, '').trim(); const tags = (i) => slot(i).locator('.mini [role="button"].tag, .mini .tag[role="button"]');
+  await slot(0).locator('.combo input').fill('testostérone'); await slot(0).locator('.combo li').first().waitFor(); await p.keyboard.press('Enter'); await p.waitForFunction(() => /estostérone/.test(document.querySelector('.slot h2').textContent));
+  await slot(1).locator('.actions >> text=Miroir de A').click(); assert.equal(await name(1), 'Miroir de A'); const n = await tags(1).count(); assert.equal(n, 6);
+  const note = () => slot(1).innerText(); const flip = async (i, k) => { await tags(i).nth(k).click(); await p.waitForTimeout(80); };
+  await flip(1, 0); assert.equal(await name(1), 'Miroir de A, modifié'); await flip(1, 0); assert.equal(await name(1), 'Miroir de A'); assert.match(await note(), /Liée à A/);
+  for (const k of [0, 3, 5]) await flip(1, k); assert.equal(await name(1), 'Miroir de A, modifié'); for (const k of [3, 5, 0]) await flip(1, k); assert.equal(await name(1), 'Miroir de A'); assert.match(await note(), /Liée à A/);
+  // Le lien est revenu pour de bon : B suit de nouveau A. Et A, retouchée, ne ment plus sur son nom.
+  const B = () => tags(1).allTextContents(); const was = await B(); await flip(0, 2); assert.equal(await name(0), 'testostérone, modifiée'); assert.equal(await name(1), 'Miroir de A'); assert.notDeepEqual(await B(), was);
+  await flip(0, 2); assert.equal(await name(0), 'testostérone'); assert.deepEqual(await B(), was);
+  // Changer A peut aussi rendre à B son titre.
+  await flip(1, 1); assert.equal(await name(1), 'Miroir de A, modifié'); await flip(0, 1); assert.equal(await name(1), 'Miroir de A'); assert.equal(await name(0), 'testostérone, modifiée');
+  // Mon dessin : relié tant qu'il n'est pas retouché ici.
+  await go(p, 'Molécule'); await smiles(p, 'C[C@H](O)[C@@H](N)C(=O)O'); await waitFormula(p, 'C4H9NO3'); await go(p, 'Stéréochimie'); await slot(0).locator('.actions >> text=Mon dessin').click(); const own = await name(0);
+  await flip(0, 0); await flip(0, 1); assert.equal(await name(0), `${own}, modifié`); assert.equal(await slot(0).locator('.actions >> text=Mon dessin').count(), 1); await flip(0, 0); await flip(0, 1); assert.equal(await name(0), own); assert.equal(await slot(0).locator('.actions >> text=Mon dessin').count(), 0, 'de nouveau relié au dessin');
+  assert.match(await (await saved(p)).molecule.atoms.length.toString(), /8/);
+});
+
+await test('n° 10 : la formule est comprise dès la frappe, partout, avec ses indices', {}, async (p) => {
+  await go(p, 'Réactifs'); const box = 'input[placeholder="Ajouter un réactif"]'; const list = () => p.locator('.combo li').allInnerTexts(); const type = async (t) => { await p.fill(box, t); await p.waitForTimeout(120); };
+  await p.focus(box); await type('C2'); await p.waitForFunction(() => document.querySelectorAll('.combo li').length > 5, null, { timeout: 10000 });
+  let rows = await list(); assert.equal(rows.length, 8); assert.match(rows[7], /Ajouter « C2 » tel quel/); assert.equal(await p.locator('.combo li[aria-selected="true"]').innerText().then((t) => /tel quel/.test(t)), false, 'jamais choisi d’avance');
+  for (const r of rows.slice(0, 7)) assert.match(r, /C2/); assert.ok(await p.locator('.combo li').first().locator('sub').count() > 0, 'vrais indices dans la liste'); assert.equal(await p.locator('.typed sub').first().innerText(), '2', 'et dans la case');
+  for (const t of ['C₂H₆O', 'c2h6o', 'C2H6O', 'OH6C2']) { await type(t); assert.match((await list())[0], /éthanol/i, t); }
+  await type('(C2H5)2O'); assert.match((await list())[0], /éther diéthylique/i);
+  await type('co'); assert.match((await list())[0], /monoxyde de carbone/i);
+  // Un hydrate garde son eau et sa masse molaire ; une formule inconnue s'ajoute telle quelle.
+  await type('CuSO4·5H2O'); assert.match((await list())[0], /sulfate de cuivre\(II\), hydraté/i); await p.keyboard.press('Enter'); const first = p.locator('.line:not(.head)').first(); assert.equal(await first.getByLabel('Formule', { exact: true }).inputValue(), 'CuSO4·5H2O'); assert.match(await first.getByLabel('Masse molaire (g/mol)').inputValue(), /^249,6/);
+  await p.focus(box); await type('CoCl2'); assert.equal((await list()).length, 1); await p.keyboard.press('Enter'); assert.equal(await p.locator('.line:not(.head)').nth(1).getByLabel('Formule', { exact: true }).inputValue(), 'CoCl2');
+  await go(p, 'Molécule'); await p.keyboard.press('Control+k'); await p.fill('.library .search input', 'c2h6'); await p.waitForTimeout(200); const names = await p.locator('.library .examples strong').allInnerTexts(); assert.match(names[0], /éthane/i); assert.match(names[1], /éthanol/i); assert.equal(await p.locator('.library .typed').innerText().then((t) => t.replace(/\s/g, '')), 'C2H6');
+  await go(p, 'Stéréochimie'); await p.click('.subnav >> text=Comparer deux molécules'); const slot = p.locator('.slot').first().locator('.combo input'); await slot.fill('C2H6'); await p.waitForTimeout(150); assert.match(await p.locator('.slot .combo li').first().innerText(), /éthane/i);
+  await slot.fill('CCO'); await p.waitForTimeout(150); await p.keyboard.press('Enter'); await p.waitForFunction(() => document.querySelector('.slot h2').textContent.includes('CCO'), null, { timeout: 8000 });
+});
+
+for (const [w, h, lang] of [[1366, 768, 'fr'], [390, 844, 'en'], [844, 390, 'fr']]) await test(`n° 11 : la série spectrochimique est visible sous les diagrammes, avec le rôle π de chaque ligand, en ${w} × ${h}`, { viewport: { width: w, height: h }, hasTouch: w < 900 }, async (p) => {
+  if (lang === 'en') { await prefer(p, { lang }); await p.waitForFunction(() => document.documentElement.lang === 'en'); }
+  await p.locator('.spaces button').nth(4).click(); await p.waitForSelector('.complexlab'); const open = async () => { const b = p.locator('.subnav button').nth(3); if (await b.count()) await b.click(); else { await p.click('.more > button'); await p.locator('.more-list button').nth(0).click(); } await p.waitForSelector('.spectro'); }; await open();
+  const band = p.locator('.spectro .band'); await band.waitFor();
+  assert.equal(await p.locator('.spectro details').count(), 0, 'rien à déplier'); assert.equal(await p.locator('.role button').count(), 22);
+  // Sous les diagrammes, sans faire défiler la page de côté ; seule la bande défile sur un petit écran.
+  const place = await p.evaluate(() => { const f = (s) => document.querySelector(s).getBoundingClientRect(); return { under: f('.spectro').top >= f('.fields-two').bottom - 1, page: document.documentElement.scrollWidth <= innerWidth, work: document.querySelector('.work').scrollWidth <= document.querySelector('.work').clientWidth + 1, band: document.querySelector('.band').scrollWidth > document.querySelector('.band').clientWidth + 1, seen: f('.band .roles').bottom <= innerHeight + 2 }; });
+  assert.ok(place.under && place.page && place.work, JSON.stringify(place)); assert.equal(place.band, w < 1000); if (w === 1366) assert.ok(place.seen, 'visible sans défiler');
+  // La couleur et le texte disent la même chose.
+  const roles = await p.evaluate(() => [...document.querySelectorAll('.role')].map((r) => [r.firstElementChild.textContent, getComputedStyle(r.firstElementChild).color, r.querySelectorAll('button').length])); assert.deepEqual(roles.map((r) => r[2]), [12, 2, 2, 6]); assert.equal(new Set([roles[0], roles[2], roles[3]].map((r) => r[1])).size, 3);
+  assert.deepEqual(roles.map((r) => r[0]), lang === 'fr' ? ['Donneurs π', 'Accepteur π faible', 'σ seulement', 'Accepteurs π'] : ['π donors', 'Weak π acceptor', 'σ only', 'π acceptors']);
+  const pick = async (n) => { await p.locator('.role button').nth(n).click(); await p.waitForSelector('.effect'); return p.locator('.effect').innerText(); };
+  const level = () => p.evaluate(() => { const t = [...document.querySelectorAll('.shift .level')].map((l) => [Number(l.getAttribute('x1')), Number(l.getAttribute('y1'))]); return t.filter((q) => q[0] > 160 && q[1] > 60)[0][1] - t.filter((q) => q[0] < 80 && q[1] > 60)[0][1]; });
+  const cl = await pick(4); assert.match(cl, lang === 'fr' ? /chlorure[\s\S]*Donneur π\.[\s\S]*diminue[\s\S]*Fe\(II\)\s*:\s*spin haut probable/ : /chloride[\s\S]*π donor\.[\s\S]*smaller[\s\S]*Fe\(II\): probably high spin/i); assert.ok(await level() < 0, 't2g monte');
+  const co = await pick(21); assert.match(co, lang === 'fr' ? /Accepteur π\.[\s\S]*augmente[\s\S]*spin bas probable/ : /π acceptor\.[\s\S]*larger[\s\S]*probably low spin/i); assert.ok(await level() > 0, 't2g descend');
+  const nh3 = await pick(14); assert.match(nh3, lang === 'fr' ? /σ seulement[\s\S]*spin impossible à prévoir/ : /σ donor only[\s\S]*cannot be predicted/i); assert.equal(await level(), 0);
+  if (w !== 1366) return;
+  // Un métal de la deuxième série, un tétraèdre, puis un ion sans choix de spin.
+  await pick(4); await p.locator('.metals button', { hasText: /^Ru$/ }).click(); assert.match(await p.locator('.effect').innerText(), /spin bas probable\s*: dans les deuxième/); await p.locator('.metals button', { hasText: /^Fe$/ }).click(); await p.locator('.chip', { hasText: 'Tétraèdre' }).click(); assert.match(await p.locator('.effect').innerText(), /4\/9/); await p.locator('.chip', { hasText: 'Octaèdre' }).click();
+  // L'image exportée : les deux diagrammes et la série.
+  await p.click('text=Exporter'); await p.waitForSelector('dialog .sheet img'); const file = await download(p, () => p.click('dialog >> text=Enregistrer en SVG')); const svg = file.data.toString('utf8'); assert.match(svg, /Fe\(II\), d6, octaèdre/); assert.match(svg, /Série spectrochimique/); assert.match(svg, /Donneurs π/); assert.match(svg, /Champ fort, spin bas/);
+  const png = await download(p, () => p.click('dialog >> text=Enregistrer en PNG')); assert.ok(png.data.length > 20000); await p.keyboard.press('Escape');
+});
+await test('n° 11 : depuis Complexes, « Voir le champ de ces ligands » les entoure dans la série', {}, async (p) => {
+  await go(p, 'Complexes'); await p.locator('.families button').nth(1).click(); await p.waitForTimeout(300); await p.click('text=Voir le champ de ces ligands'); await p.waitForSelector('.spectro');
+  assert.deepEqual(await p.locator('.role button.mine').allInnerTexts(), ['Cl⁻', 'en']); assert.match(await p.locator('.effect').innerText(), /éthane-1,2-diamine/); assert.match(await p.locator('.spectro').innerText(), /Entourés : les ligands de ton complexe/); assert.match(await p.locator('.total').first().innerText(), /Co\(III\)/);
+  await p.click('.subnav >> text=Structure 3D'); await p.locator('.families button').nth(3).click(); await p.waitForTimeout(300); await p.click('text=Voir le champ de ces ligands'); assert.match(await p.locator('.spectro').innerText(), /Aucun ligand de ton complexe/); assert.equal(await p.locator('.effect').count(), 0);
+  // Les sources s'ouvrent ailleurs et sont citées.
+  assert.deepEqual(await p.locator('.spectro .small-note a').evaluateAll((l) => l.map((a) => new URL(a.href).host)), ['employees.csbsju.edu', 'chem.libretexts.org']);
 });
 
 console.log('Performances');

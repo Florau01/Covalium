@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import raw from '../../src/data/bibliotheque.json';
 import { EN } from '../../src/app/en';
-import { type RawCard, readLibrary, search } from '../../src/core/library';
+import { type Card, hydrate, plain, type RawCard, readLibrary, readTyped, search, typedFormulas } from '../../src/core/library';
 import { formulaOf, formulaText, graphOf } from '../../src/core/molecule';
 import { pack, unpack } from '../../src/core/pack';
 import { writeSmiles } from '../../src/core/smiles';
@@ -80,6 +80,71 @@ describe('recherche', () => {
     const t = performance.now();
     for (const q of ['a', 'ac', 'acide', 'ethyl', 'c6h12o6', '7']) search(cards, q);
     expect((performance.now() - t) / 6).toBeLessThan(20);
+  });
+});
+
+/** Retour n° 10 de la 1.0.0. */
+describe('recherche par formule, dès la frappe', () => {
+  const first = (q: string, n = 1) => search(cards, q, n).map((c) => c.name);
+  const carbons = (c: Card) => c.formula.parts.filter((p) => p.el === 'C').reduce((s, p) => s + p.count, 0);
+  const size = (c: Card) => c.formula.parts.reduce((s, p) => s + p.count, 0);
+  it('« C2 » : exactement deux carbones, puis on affine', () => {
+    const two = search(cards, 'C2');
+    expect(two.length).toBeGreaterThan(20);
+    for (const c of two) expect(carbons(c), c.name).toBe(2);
+    expect(two).toHaveLength(cards.filter((c) => carbons(c) === 2).length);
+    expect(search(cards, 'C2H6').map((c) => formulaText(c.formula))).toEqual(['C2H6', 'C2H6O', 'C2H6OS', 'C2H6O2'].sort((a, b) => a.length - b.length || 0));
+    expect(first('C2H6O')).toEqual(['éthanol']);
+  });
+  it('la formule exacte d’abord, puis des plus simples aux plus grosses', () => {
+    for (const q of ['C2', 'C6', 'C7H8', 'C4H10', 'C3H6O']) {
+      const hill = (c: Card) => formulaText(c.formula);
+      const r = search(cards, q);
+      const rest = r.filter((c) => hill(c) !== q);
+      expect(r.slice(0, r.length - rest.length).every((c) => hill(c) === q), q).toBe(true);
+      expect(rest.map(size), q).toEqual(rest.map(size).sort((a, b) => a - b));
+    }
+  });
+  it.each([
+    ['C₂H₆O', 'éthanol'], ['c2h6o', 'éthanol'], ['C2 H6 O', 'éthanol'], ['OH6C2', 'éthanol'], ['C2H5OH', 'éthanol'], ['CH3COOH', 'acide acétique'], ['H2SO4', 'acide sulfurique'], ['h2so4', 'acide sulfurique'],
+    ['(C2H5)2O', 'éther diéthylique'], ['[C2H5]2O', 'éther diéthylique'], ['(CH3)2CO', 'propanone'], ['(C2H5)3N', 'triéthylamine'], ['(CH3)3COH', '2-méthylpropan-2-ol'], ['CH3CH2CH2OH', 'propan-1-ol'], ['Ca(OH)2', 'hydroxyde de calcium'], ['ca(oh)2', 'hydroxyde de calcium'],
+    ['CO', 'monoxyde de carbone'], ['co', 'monoxyde de carbone'], ['Zn', 'zinc'], ['zn', 'zinc'], ['nacl', 'chlorure de sodium'], ['NaC', 'chlorure de sodium'],
+    ['NH4+', 'chlorure d\'ammonium'], ['NH₄⁺', 'chlorure d\'ammonium'], ['CuSO4·5H2O', 'sulfate de cuivre(II)'], ['CuSO4, 5 H2O', 'sulfate de cuivre(II)'], ['CuSO4.5', 'sulfate de cuivre(II)'],
+  ])('« %s » trouve d’abord %s', (q, want) => expect(first(q)).toEqual([want]));
+  it('un ion trouve ses sels', () => {
+    for (const q of ['SO4^2-', 'SO42-', 'SO₄²⁻']) expect(search(cards, q).map((c) => c.name).sort(), q).toEqual(['sulfate de cuivre(II)', 'sulfate de magnésium', 'sulfate de sodium']);
+  });
+  it('« co » peut être CO ou Co, « CO » et « Co » non', () => {
+    const texts = (q: string) => readTyped(q).map((r) => r.text).sort();
+    expect(texts('co')).toEqual(['CO', 'Co']);
+    expect(texts('CO')).toEqual(['CO']);
+    expect(texts('Co')).toEqual(['Co']);
+    expect(typedFormulas(cards, 'cocl2').map((r) => r.text).sort()).toEqual(['COCl2', 'CoCl2']);
+    // Le cobalt seul n'a pas de fiche : le monoxyde n'est pas proposé à sa place.
+    expect(search(cards, 'Co').map((c) => c.name)).not.toContain('monoxyde de carbone');
+  });
+  it('une formule complète et inconnue ne propose pas autre chose à sa place', () => { for (const q of ['CoCl2', 'cocl2', 'C99', 'B12', 'D2O']) expect(first(q), q).toEqual([]); });
+  it('un hydrate garde son eau', () => {
+    for (const q of ['CuSO4·5H2O', 'CuSO4.5H2O', 'CuSO4, 5 H2O', 'CuSO4 5H2O', 'cuso4·5h2o']) expect(hydrate(q), q).toBe('CuSO4·5H2O');
+    for (const q of ['CuSO4', 'H2O', 'CuSO4·5', 'éthanol']) expect(hydrate(q), q).toBeNull();
+  });
+  it('un SMILES valide n’est pas pris pour un début de formule', () => { for (const q of ['CCO', 'CCN', 'CN']) expect(search(cards, q, 6, true).filter((c) => !c.keys.some((k) => k.includes(plain(q)))).map((c) => formulaText(c.formula)), q).toEqual([]); });
+
+  /** Recherche par nom de la 1.0.0, recopiée pour comparer. */
+  const before = (query: string): string[] => {
+    const q = plain(query);
+    return cards.flatMap((card) => {
+      let score = Infinity;
+      if (card.cas === q) score = 0; else if (/^\d+-[\d-]*$/.test(q) && card.cas.startsWith(q)) score = 1;
+      card.keys.forEach((k, i) => { const at = k.indexOf(q); if (at >= 0) score = Math.min(score, (k === q ? 0 : at === 0 ? 1 : /[^a-z0-9]/.test(k[at - 1]) ? 2 : 3) + (i ? 0.3 : 0) + k.length / 1000); });
+      return score < Infinity ? [{ card, score }] : [];
+    }).sort((a, b) => a.score - b.score || a.card.name.localeCompare(b.card.name, 'fr')).slice(0, 60).map((f) => f.card.name);
+  };
+  it('la recherche par nom ne change pas', () => {
+    for (const c of cards) for (const q of [c.name, c.english, ...c.aliases, c.cas, c.name.slice(0, 3), c.name.slice(0, 5)]) {
+      // Un texte qui se lit aussi comme une formule, « co » ou « na », peut proposer des fiches en plus ; la première ne change que pour « co ».
+      if (readTyped(q).length) { if (plain(q) !== 'co') expect(search(cards, q)[0]?.name, q).toBe(before(q)[0]); } else expect(search(cards, q).map((x) => x.name), q).toEqual(before(q));
+    }
   });
 });
 

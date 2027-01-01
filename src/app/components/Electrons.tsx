@@ -6,9 +6,12 @@ import { metalEntry } from '../../core/metals';
 import { colon, dec, tr } from '../i18n';
 import { Icon } from './Icon';
 import { roman } from './Paths';
+import { Trail } from '../study';
+import { TrailBar } from './StudyBar';
 import { Fx } from './SubNav';
 
 const complex = signal<OrgComplex>(ORG_EXAMPLES[0].c);
+const complexTrail = new Trail(complex);
 const amas = signal({ metal: 'Os', n: 3, co: 12, h: 0, charge: 0 });
 const set = (p: Partial<OrgComplex>) => (complex.value = { ...complex.value, ...p });
 const FAMILIES: readonly (readonly [OrgFamily, string])[] = [['L', 'Ligands L : un doublet donné'], ['X', 'Ligands X : un électron partagé'], ['pi', 'Liés par leur système π'], ['multi', 'Liaisons multiples et cas à part']];
@@ -53,6 +56,7 @@ export function Electrons() {
       <div class="stack">
         <div class="pane" role="status">
           <p class="big-formula"><OrgFormula c={c} /></p>
+          <TrailBar trail={complexTrail} />
           {!ok ? <p class="warn">{n.d < 0 || n.state > n.group ? tr('Impossible : {m} n’a que {g} électrons de valence à engager.', { m: c.metal, g: n.group }) : tr('Improbable : le métal porterait plus de dix électrons d.')}</p> : (
             <>
               <p class="total"><strong>{n.total}</strong> <span>{tr(head)}</span></p>

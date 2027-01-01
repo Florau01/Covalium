@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // © 2026 Florentin RAUTU — https://github.com/Florau01/Covalium — termes additionnels : MENTIONS.md
-import { signal, useComputed } from '@preact/signals';
+import { signal, useComputed, useSignalEffect } from '@preact/signals';
 import { useRef } from 'preact/hooks';
 import { assignCip, type Ref } from '../../core/cip';
 import { condensedGroup } from '../../core/condensed';
@@ -9,11 +9,15 @@ import { cumulenes, isBiarylAxis, orthoCount } from '../../core/stereo';
 import { minus } from '../../core/space';
 import type { Viewer } from '../../view3d/viewer';
 import { tr } from '../i18n';
-import { cip, commit, defineAxis, loadSmiles, mol, model } from '../state';
+import type { CipResult } from '../../core/cip';
+import type { Model3D } from '../../worker/protocol';
+import { type Async, chemWorker, cip, commit, model, withAxis } from '../state';
+import { Study } from '../study';
 import { Duel, RANKS } from './Duel';
 import { halfWidth } from '../label';
 import { Icon } from './Icon';
 import { MiniMol } from './MiniMol';
+import { StudyBar } from './StudyBar';
 import { Stage, type Scene3D } from './Stage';
 
 interface Axis { readonly type: 'allene' | 'biaryl'; readonly bond: number; readonly foci: readonly [number, number]; readonly path: readonly number[]; readonly crowd: number }
@@ -48,18 +52,35 @@ function name(g: Graph, r: Ref, from: number): string {
   return own ? `C(${condensedGroup(g, own.atom, i)})` : g.implicitH[i] ? 'CH' : 'C';
 }
 
+export const axesStudy = new Study();
+/** Classement et géométrie de l'exemple étudié ; ceux du dessin sont déjà calculés. */
+const sample = signal<{ readonly cip: Async<CipResult>; readonly model: Async<Model3D> }>({ cip: { state: 'idle' }, model: { state: 'idle' } });
+const cipNow = () => (axesStudy.own.value ? cip.value : sample.value.cip);
+const modelNow = () => (axesStudy.own.value ? model.value : sample.value.model);
+/** Change la molécule étudiée : le dessin lui-même, avec son historique, ou l'exemple. */
+const alter = (m: Molecule): void => { if (axesStudy.own.value) commit(m); else axesStudy.adjust(m); };
+
 export function Axes() {
-  const m = mol.value;
+  const m = axesStudy.molecule.value;
+  useSignalEffect(() => {
+    const x = axesStudy.molecule.value;
+    if (axesStudy.own.value) return;
+    let value: CipResult;
+    try { value = assignCip(x); } catch (e) { sample.value = { cip: { state: 'error', message: (e as Error).message }, model: { state: 'idle' } }; return; }
+    sample.value = { cip: { state: 'ok', mol: x, value }, model: { state: 'busy' } };
+    const put = (r: Async<Model3D>) => { if (axesStudy.molecule.peek() === x) sample.value = { ...sample.peek(), model: r }; };
+    chemWorker.call('model3d', x).then((v) => put({ state: 'ok', mol: x, value: v }), (e: Error) => put({ state: 'error', message: e.message }));
+  });
   const g = graphOf(m);
   const list = axesOf(m);
   const a = list[Math.min(chosen.value, list.length - 1)];
   const label = assignCip(m).labels.find((l) => l.unit.kind === 'AX' && a && l.unit.bond === a.bond);
   const view = useRef<Viewer | null>(null);
   const scene = useComputed((): Scene3D | null => {
-    const base = model.value;
-    const c = cip.value;
-    if (base.state !== 'ok' || base.mol !== mol.value || c.state !== 'ok') return null;
-    const mm = mol.value;
+    const base = modelNow();
+    const c = cipNow();
+    const mm = axesStudy.molecule.value;
+    if (base.state !== 'ok' || base.mol !== mm || c.state !== 'ok') return null;
     const axis = axesOf(mm)[Math.min(chosen.value, axesOf(mm).length - 1)];
     const l = c.value.labels.find((x) => x.unit.kind === 'AX' && axis && x.unit.bond === axis.bond);
     const at = (id: number) => base.value.atoms.findIndex((x) => x.id === id);
@@ -86,7 +107,8 @@ export function Axes() {
     <div class="empty-state">
       <h2>{tr('Axes chiraux')}</h2>
       <p>{tr('Un allène ou deux cycles reliés par une liaison bloquée peuvent être chiraux sans aucun centre stéréogénique. La molécule dessinée n’a pas d’axe de ce type.')}</p>
-      <div class="actions">{EXAMPLES.map(([n, s]) => <button key={n} class="secondary" onClick={() => void loadSmiles(s, m.atoms.length ? 'tab' : 'here')}>{tr(n)}</button>)}</div>
+      <div class="actions">{EXAMPLES.map(([n, s]) => <button key={n} class="secondary" onClick={() => { chosen.value = 0; void axesStudy.example(s, tr(n)); }}>{tr(n)}</button>)}</div>
+      <StudyBar study={axesStudy} />
     </div>
   );
 
@@ -107,6 +129,7 @@ export function Axes() {
             molecule={m} label={tr('Choisis un axe')} bonds={list.map((x) => x.bond)} bond={a.bond} onBond={(i) => { chosen.value = list.findIndex((x) => x.bond === i); step.value = 0; }} labels={assignCip(m).labels}
             bondName={(i) => tr(list.find((x) => x.bond === i)?.type === 'allene' ? 'Allène' : 'Liaison entre deux cycles')} marked={new Set(a.path)}
           />
+          <StudyBar study={axesStudy} />
         </div>
         <div class="pane solid3d">
           <Stage scene={scene} label={tr('Vue 3D')} idle={tr('Calcul de la géométrie…')} ready={(v) => { view.current = v; look(false); }} />
@@ -119,7 +142,7 @@ export function Axes() {
             <div class="verdict">
               <strong class={`tag-${label.descriptor}`}>{label.descriptor}</strong>
               <p>{tr('Vus le long de l’axe, a, b puis c tournent dans le sens {s}. Même axe en notation hélicoïdale : {h}.', { s: tr(cw ? 'horaire' : 'antihoraire'), h: helix })}</p>
-              <button class="secondary" onClick={() => commit(invert(m, a))}><Icon name="flip-horizontal-2" size={17} />{tr('Inverser l’axe')}</button>
+              <button class="secondary" onClick={() => alter(invert(m, a))}><Icon name="flip-horizontal-2" size={17} />{tr('Inverser l’axe')}</button>
             </div>
             <svg class="proj axis-view" viewBox={`${-half} -118 ${2 * half} 236`} role="img" aria-label={tr('Vue dans l’axe')}>
               <line class="far" x1={-R} y1="0" x2={R} y2="0" /><circle class="rim" r="26" /><line class="fore-bond" x1="0" y1={-R} x2="0" y2={R} /><circle class="hub" r="5" />
@@ -142,13 +165,13 @@ export function Axes() {
             )}
           </>
         ) : a.type === 'allene' ? (
-          <Undefined text={tr('Le relief de cet allène n’est pas dessiné, ou une extrémité porte deux groupes identiques.')} act={() => defineAxis(a.bond, a.foci)} button={tr('Fixer le relief')} />
+          <Undefined text={tr('Le relief de cet allène n’est pas dessiné, ou une extrémité porte deux groupes identiques.')} act={() => alter(withAxis(m, a.bond, a.foci))} button={tr('Fixer le relief')} />
         ) : (
           <Undefined
             text={a.crowd >= 3 ? tr('{n} positions ortho sur 4 sont encombrées : la rotation est sans doute bloquée à température ambiante.', { n: a.crowd })
               : a.crowd === 2 ? tr('2 positions ortho sur 4 sont encombrées : le blocage dépend de la taille des groupes et de la température.')
                 : tr('Moins de deux positions ortho sont encombrées : cet axe tourne librement, il n’est pas chiral à température ambiante.')}
-            act={() => defineAxis(a.bond, a.foci)} button={tr('Considérer l’axe comme bloqué')}
+            act={() => alter(withAxis(m, a.bond, a.foci))} button={tr('Considérer l’axe comme bloqué')}
           />
         )}
       </div>
@@ -157,7 +180,7 @@ export function Axes() {
 }
 
 function Undefined({ text, act, button }: { text: string; act: () => void; button: string }) {
-  const a = cip.value;
+  const a = cipNow();
   // Un coin a été posé sans créer de stéréochimie : les deux groupes d'un bout sont identiques.
   const useless = a.state === 'ok' && a.value.notStereogenic.some((u) => u.kind === 'AX');
   return (

@@ -9,12 +9,14 @@ import { graphOf, type Molecule } from '../../core/molecule';
 import { zigzags } from '../../core/relative';
 import { adduct, type NucleophileKey, NUCLEOPHILES } from '../../draw/attack';
 import { tr } from '../i18n';
-import { loadSmiles, mol, openTab, title } from '../state';
+import { openOnce } from '../state';
+import { Study } from '../study';
 import { halfWidth } from '../label';
 import { ChargesSwitch, showCharges } from './Arenes';
 import { Icon } from './Icon';
 import { MiniMol } from './MiniMol';
 import { showExample } from './Mechanism';
+import { StudyBar } from './StudyBar';
 import { Suggest } from './SubNav';
 
 const EXAMPLES = [['2-Phénylpropanal', 'O=C[C@@H](C)c1ccccc1'], ['2-(Diméthylamino)pentanal', 'O=C[C@H](N(C)C)CCC'], ['2-Méthoxypropanal', 'O=C[C@H](OC)C'], ['3-Phénylbutan-2-one', 'CC(=O)[C@H](C)c1ccccc1']] as const;
@@ -28,12 +30,14 @@ const MODELS: Readonly<Record<Model, readonly [string, string, string]>> = {
   chelate: ['Cram chélaté', 'Le métal tient ensemble l’oxygène du C=O et le groupe donneur, dans le même plan. Le nucléophile arrive du côté le moins encombré.', 'Modèle de Cram chélaté'],
 };
 
+export const additionStudy = new Study();
+
 export function Addition() {
-  const m = mol.value;
+  const m = additionStudy.molecule.value;
   const all = useMemo(() => targets(m), [m]);
   const t = all[Math.min(site.value, all.length - 1)];
   if (!t) return (
-    <Suggest title="Quelle face du C=O est attaquée ?" examples={EXAMPLES} onPick={(s) => void loadSmiles(s, m.atoms.length ? 'tab' : 'here')}
+    <Suggest title="Quelle face du C=O est attaquée ?" examples={EXAMPLES} study={additionStudy}
       text="Il faut un aldéhyde ou une cétone, avec un centre stéréogénique juste à côté dont le relief est dessiné. L’outil prévoit alors l’alcool majoritaire." />
   );
   const g = graphOf(m);
@@ -50,7 +54,8 @@ export function Addition() {
     <div class="bench3">
       <div class="pane">
         <h2>{tr('Substrat')}{all.length > 1 && <button class="link" onClick={() => { site.value = (site.value + 1) % all.length; swap.value = false; }}>{tr('C=O suivant')}</button>}</h2>
-        <MiniMol molecule={m} label={title.value} labels={assignCip(m).labels} tints={new Map([[t.carbonyl, 'spot-major']])} deltas={showCharges.value ? new Map([[t.carbonyl, 'δ+'], [t.oxygen, 'δ−']]) : undefined} />
+        <MiniMol molecule={m} label={additionStudy.name.value} labels={assignCip(m).labels} tints={new Map([[t.carbonyl, 'spot-major']])} deltas={showCharges.value ? new Map([[t.carbonyl, 'δ+'], [t.oxygen, 'δ−']]) : undefined} />
+        <StudyBar study={additionStudy} />
         <label class="field-line">{tr('Nucléophile')}
           <select value={nu.value} onChange={(e) => (nu.value = e.currentTarget.value as NucleophileKey)}>{(Object.keys(NUCLEOPHILES) as NucleophileKey[]).map((k) => <option key={k} value={k}>{NUCLEOPHILES[k].reagent.replace(/\d/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[Number(d)])}</option>)}</select>
         </label>
@@ -72,7 +77,7 @@ export function Addition() {
         <h2>{tr('Alcool majoritaire')}<Relation m={major} t={t} from={m} /></h2>
         <MiniMol molecule={major} label={tr('Alcool majoritaire')} labels={assignCip(major).labels} />
         {!useful && <p class="warn"><Icon name="triangle-alert" size={16} />{tr('Le carbone formé porte deux groupes identiques : les deux faces donnent le même produit. Change de nucléophile.')}</p>}
-        <div class="row"><button class="secondary" onClick={() => openTab(major, title.value)}><Icon name="plus" size={16} />{tr('Ouvrir dans un onglet')}</button></div>
+        <div class="row"><button class="secondary" onClick={() => openOnce(major, tr('Alcool majoritaire'))}><Icon name="plus" size={16} />{tr('Ouvrir dans un onglet')}</button></div>
         {useful && <details><summary>{tr('Alcool minoritaire')}<Relation m={minor} t={t} from={m} /></summary><MiniMol molecule={minor} label={tr('Alcool minoritaire')} labels={assignCip(minor).labels} /></details>}
       </div>
     </div>

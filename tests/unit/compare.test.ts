@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../../src/data/bibliotheque.json';
 import { assignCip } from '../../src/core/cip';
-import { chiralityOf, compareMolecules, mirrored, type Relation } from '../../src/core/compare';
+import { chiralityOf, compareMolecules, mirrored, type Relation, sameMolecule } from '../../src/core/compare';
 import { type RawCard, readLibrary } from '../../src/core/library';
 import { graphOf, type Molecule } from '../../src/core/molecule';
 import { invertCentre } from '../../src/core/projection';
@@ -24,6 +24,47 @@ describe('relation entre deux molécules', () => {
     ['C[C@H](O)/C=C/C', 'C[C@@H](O)/C=C\\C', 'diastereomers'], ['C[C@H](O)/C=C/C', 'C[C@@H](O)/C=C/C', 'enantiomers'],
     ['[H]C(C)(C)O', 'CC(C)O', 'identical'],
   ])('%s et %s : %s', (a, b, want) => { expect(rel(a, b)).toBe(want); expect(rel(b, a)).toBe(want); });
+});
+
+/** Retour n° 9 de la 1.0.0 : un nom ne ment pas après des inversions, et revient quand tout est remis. */
+describe('molécule retouchée, puis remise', () => {
+  const testosterone = readLibrary(raw as unknown as RawCard[]).find((c) => c.name.toLowerCase() === 'testostérone')!.molecule;
+  const flip = (m: Molecule, list: readonly number[]) => list.reduce(invertCentre, m);
+  const centres = (m: Molecule) => assignCip(m).labels.flatMap((l) => (l.unit.kind === 'TH' ? [l.unit.focus] : []));
+  it('testostérone : six centres inversés un à un, puis remis dans un autre ordre', () => {
+    const c = centres(testosterone);
+    expect(c).toHaveLength(6);
+    let m = testosterone;
+    for (const [i, x] of c.entries()) { m = invertCentre(m, x); expect(sameMolecule(m, testosterone), `${i + 1} centres`).toBe(false); }
+    // Les six à la fois : c'est l'énantiomère, donc le miroir, mais pas la testostérone.
+    expect(sameMolecule(m, mirrored(testosterone))).toBe(true);
+    for (const [i, x] of [c[3], c[0], c[5], c[1], c[4], c[2]].entries()) { m = invertCentre(m, x); expect(sameMolecule(m, testosterone), `${i + 1} remis`).toBe(i === 5); }
+  });
+  it('composé méso : inverser les deux centres rend la même molécule, un seul non', () => {
+    const m = chem.fromSmiles('OC(=O)[C@H](O)[C@H](O)C(=O)O');
+    const [a, b] = centres(m);
+    expect(sameMolecule(m, mirrored(m))).toBe(true);
+    expect(sameMolecule(flip(m, [a]), m)).toBe(false);
+    expect(sameMolecule(flip(m, [a, b]), m)).toBe(true);
+  });
+  it('axe chiral et double liaison E/Z', () => {
+    const [allene, other] = ['CC=[C@]=CC', 'CC=[C@@]=CC'].map((x) => chem.fromSmiles(x));
+    expect(sameMolecule(mirrored(allene), allene)).toBe(false);
+    expect(sameMolecule(mirrored(allene), other)).toBe(true);
+    expect(sameMolecule(mirrored(mirrored(allene)), allene)).toBe(true);
+    const [e, z] = ['C[C@H](O)/C=C/C', 'C[C@H](O)/C=C\\C'].map((x) => chem.fromSmiles(x));
+    const [c] = centres(e);
+    expect(sameMolecule(e, z)).toBe(false);
+    expect(sameMolecule(flip(e, [c]), mirrored(e))).toBe(true);
+    expect(sameMolecule(flip(e, [c]), z)).toBe(false);
+    expect(sameMolecule(flip(e, [c, c]), e)).toBe(true);
+  });
+  it('un relief non dessiné n’empêche pas de reconnaître le même dessin', () => {
+    const m = chem.fromSmiles('CC(O)[C@H](N)C');
+    const c = m.atoms.findIndex((_, i) => m.bonds.some((b) => b.a === m.atoms[i].id && b.stereo !== 'none' && b.stereo !== 'either'));
+    expect(sameMolecule(flip(m, [c]), m)).toBe(false);
+    expect(sameMolecule(flip(m, [c, c]), m)).toBe(true);
+  });
 });
 
 describe('chiralité', () => {

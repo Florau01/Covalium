@@ -6,27 +6,39 @@ import { writeMolfile } from '../../core/molfile';
 import { LIGHT, tagPosition, toSvg } from '../../draw/scene';
 import { rasterise, saveFile } from '../platform';
 import { save } from '../files';
-import { cip, closeTab, formulaMode, mol, notify, setSetting, type Settings, settings, space, title } from '../state';
+import { cip, closeTabs, formulaMode, mol, notify, setSetting, type Settings, settings, space, title } from '../state';
 import { Elements } from './Elements';
 import { Modal } from './Modal';
+import { closeNow } from './Tabs';
 import { later } from './Later';
 import { extras } from '../spaces';
 import { tr } from '../i18n';
 
 export const dialog = signal<'export' | 'poster' | 'dossier' | 'help' | 'elements' | 'about' | null>(null);
 
-/** Onglet dont la fermeture attend une réponse. */
-export const closing = signal<{ id: number; name: string } | null>(null);
+/** Onglets dont la fermeture attend une réponse ; `names` cite ceux qui ne sont pas enregistrés. */
+export const closing = signal<{ readonly ids: ReadonlySet<number>; readonly names: readonly string[] } | null>(null);
 
-function Closing({ id, name }: { id: number; name: string }) {
+function Closing({ ids, names }: { ids: ReadonlySet<number>; names: readonly string[] }) {
   const done = () => (closing.value = null);
+  const [name] = names;
+  if (ids.size > 1) return (
+    <Modal title={tr('Fermer sans enregistrer ?')} onClose={done}>
+      <p>{names.length > 1 ? tr('{n} de ces onglets ne sont pas enregistrés dans un fichier :', { n: names.length }) : tr('Un de ces onglets n’est pas enregistré dans un fichier :')}</p>
+      <ul class="facts">{names.slice(0, 6).map((n, i) => <li key={i}>{n}</li>)}{names.length > 6 && <li>…</li>}</ul>
+      <div class="actions end">
+        <button class="secondary" onClick={done}>{tr('Garder ouverts')}</button>
+        <button class="secondary danger" onClick={() => { done(); closeNow(ids); }}>{tr('Tout fermer sans enregistrer')}</button>
+      </div>
+    </Modal>
+  );
   return (
     <Modal title={tr('Fermer sans enregistrer ?')} onClose={done}>
       <p>{tr('« {name} » n’est pas enregistré dans un fichier. Si tu fermes cet onglet, son contenu sera perdu.', { name })}</p>
       <div class="actions end">
         <button class="secondary" onClick={done}>{tr('Garder ouvert')}</button>
-        <button class="secondary danger" onClick={() => { done(); closeTab(id); }}>{tr('Fermer sans enregistrer')}</button>
-        <button class="primary" onClick={async () => { if (await save()) { done(); closeTab(id); } }}>{tr('Enregistrer et fermer')}</button>
+        <button class="secondary danger" onClick={() => { done(); closeNow(ids); }}>{tr('Fermer sans enregistrer')}</button>
+        <button class="primary" onClick={async () => { if (await save()) { done(); closeTabs(ids); } }}>{tr('Enregistrer et fermer')}</button>
       </div>
     </Modal>
   );
@@ -54,7 +66,8 @@ function Export() {
   const url = useSignal('');
   const setup = space.value === 'bench';
   const steps = space.value === 'mechanism';
-  const alone = !setup && !steps;
+  const field = space.value === 'complexes';
+  const alone = !setup && !steps && !field;
   const { svg, width, height } = drawing.value;
   useEffect(() => {
     const u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
@@ -80,7 +93,7 @@ function Export() {
       <div class={`sheet ${options.value.transparent ? 'clear' : ''}`}>{url.value && <img src={url.value} alt={tr('Aperçu de l’export')} />}</div>
       <div class="checks">
         {setup && box('plain', 'Noir et blanc')}
-        {!setup && box('color', steps ? 'En couleur' : 'Hétéroatomes en couleur')}
+        {!setup && box('color', steps || field ? 'En couleur' : 'Hétéroatomes en couleur')}
         {steps && box('titles', 'Titres des étapes')}
         {alone && box('tags', 'Descripteurs R/S et Z/E')}
         {alone && formulaMode.value === 'skeletal' && box('terminal', 'CH₃ terminaux')}
@@ -106,28 +119,30 @@ const About = later(() => import('./About').then((m) => m.About), () => null);
 const DossierDialog = later(() => import('./Poster').then((m) => m.DossierDialog), () => null);
 
 const KEYS: ReadonlyArray<readonly [string, string]> = [
-  ['V', 'Sélectionner'], ['X', 'Gommer'], ['Espace maintenu', 'Déplacer la feuille'], ['Molette', 'Zoomer'], ['Deux doigts sur le pavé tactile', 'Déplacer la feuille ; pincer pour zoomer'], ['Maj et clic', 'Ajouter à la sélection, ou retirer'], ['Double-clic', 'Sélectionner toute la molécule'],
+  ['V', 'Sélectionner'], ['X', 'Gommer'], ['Molette', 'Zoomer'], ['Clic droit ou molette enfoncée', 'Déplacer la feuille, ou la molécule en 3D'], ['Espace maintenu', 'Déplacer la feuille'], ['Deux doigts sur le pavé tactile', 'Déplacer la feuille ; pincer pour zoomer'], ['Maj et clic', 'Ajouter à la sélection, ou retirer'], ['Double-clic', 'Sélectionner toute la molécule'],
   ['1, 2, 3', 'Liaison simple, double, triple'], ['W, D', 'Coin plein, coin hachuré'], ['K', 'Chaîne'],
   ['A', 'Benzène'], ['5, 6, 7, 8', 'Cycles'], ['C, N, O, S, P, F, I, H', 'Atome ; remplace celui sous le pointeur'], ['L, B', 'Chlore, brome'], ['R', 'Groupe quelconque R'],
   ['+, −', 'Charge de l’atome sous le pointeur'], ['Suppr', 'Effacer la sélection'], ['Ctrl Z, Ctrl Y', 'Annuler, rétablir'],
   ['Ctrl C, X, V', 'Copier, couper, coller (SMILES compris)'], ['Ctrl D', 'Dupliquer la sélection'], ['Ctrl A', 'Tout sélectionner'], ['Ctrl S, Ctrl O', 'Enregistrer, ouvrir'], ['Ctrl K', 'Chercher une molécule'],
+  ['Ctrl et clic de molette sur un onglet', 'Le fermer sans question ni enregistrement'], ['Ctrl Maj T', 'Rouvrir le dernier onglet fermé'],
   ['Alt', 'Angle libre pendant un tracé'],
 ];
 const BENCH_KEYS: typeof KEYS = [
   ['Clic sur une pièce', 'L’emboîter sur la pièce choisie'], ['Glisser', 'Déplacer tout le montage'], ['Alt et glisser', 'Sortir une pièce du montage'], ['Double-clic', 'Écrire dans une légende, ou prendre tout le montage'], ['M', 'Déplacer la feuille sans toucher aux pièces'], ['T', 'Ajouter une légende'], ['R', 'Tourner de 15°'], ['Flèches', 'Déplacer finement'],
 ];
 
-/** Deux réglages de gestes, gardés d'une fois à l'autre. */
+/** Réglages de gestes, gardés d'une fois à l'autre. */
 function Gestures() {
-  const pick = <K extends 'select' | 'scroll'>(k: K, label: string, list: ReadonlyArray<readonly [Settings[K], string]>) => (
+  const pick = <K extends 'select' | 'wheel' | 'pad'>(k: K, label: string, list: ReadonlyArray<readonly [Settings[K], string]>) => (
     <div class="field"><span>{tr(label)}</span><div class="segments" role="group" aria-label={tr(label)}>{list.map(([v, n]) => <button key={v} aria-pressed={settings.value[k] === v} onClick={() => setSetting(k, v)}>{tr(n)}</button>)}</div></div>
   );
   return (
     <div class="gesture-settings">
       {pick('select', 'Sélection', [['auto', 'Automatique'], ['box', 'Rectangle'], ['lasso', 'Lasso']])}
       <p class="muted">{tr('Automatique : un rectangle à la souris, un tracé libre au stylet ou au doigt.')}</p>
-      {pick('scroll', 'Deux doigts sur un pavé tactile', [['auto', 'Automatique'], ['pan', 'Déplacer'], ['zoom', 'Zoomer']])}
-      <p class="muted">{tr('Automatique : le pavé tactile déplace, la molette d’une souris zoome. Choisis toi-même si ton appareil est mal reconnu.')}</p>
+      {pick('wheel', 'Molette de la souris', [['zoom', 'Zoomer'], ['pan', 'Faire défiler']])}
+      {pick('pad', 'Deux doigts sur le pavé tactile', [['pan', 'Déplacer'], ['zoom', 'Zoomer']])}
+      <p class="muted">{tr('Avec Ctrl, la molette zoome toujours. Si ton appareil est mal reconnu, donne le même geste aux deux.')}</p>
     </div>
   );
 }

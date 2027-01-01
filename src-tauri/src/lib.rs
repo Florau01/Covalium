@@ -223,11 +223,12 @@ mod android {
 }
 
 /// Sites des sources citées dans l'application. Un test compare cette liste à `src/app/links.ts`.
-const SOURCES: [&str; 25] = [
+const SOURCES: [&str; 26] = [
     "aflow.org",
     "chem.libretexts.org",
     "cxp.cengage.com",
     "doi.org",
+    "employees.csbsju.edu",
     "en.wikipedia.org",
     "eur-lex.europa.eu",
     "fr.wikipedia.org",

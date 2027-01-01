@@ -57,7 +57,15 @@ export const TOOLS = {
   },
   dewar: {
     name: 'Vase Dewar', category: 'vessels', layer: 4, level: 0.75,
-    build: () => built({ shapes: [shape('metal', outline([pt(38, 0), pt(38, 92), ...arc(33, 93, 5, 0, 90), pt(0, 98)]), true), shape('glass', outline([pt(30, 0), pt(30, 68), ...arc(0, 68, 30, 0, 90, 20)]))], cavity: outline([pt(30, 0), pt(30, 68), ...arc(0, 68, 30, 0, 90, 20)]), over: [line('edge', -38, 0, -30, 0), line('edge', 30, 0, 38, 0)], ports: [foot(98), port('intérieur', 'round', false, 0, 86, -90)] }),
+    build: () => built({ shapes: [shape('metal', outline([pt(38, 0), pt(38, 92), ...arc(33, 93, 5, 0, 90), pt(0, 98)]), true), shape('glass', outline([pt(30, 0), pt(30, 68), ...arc(0, 68, 30, 0, 90, 20)]))], cavity: outline([pt(30, 0), pt(30, 68), ...arc(0, 68, 30, 0, 90, 20)]), over: [line('edge', -38, 0, -30, 0), line('edge', 30, 0, 38, 0)], ports: [foot(98), port('intérieur', 'round', false, 0, 86, -90), mouth()] }),
+  },
+  lid: {
+    name: 'Couvercle de calorimètre', category: 'measure', layer: 5,
+    // Posé sans être serré : la pression reste celle de l'air. Deux trous : la sonde et un agitateur ou un ajout.
+    build: () => built({
+      shapes: [box('body', -42, -9, 84, 9, 3), box('body', -28.500, 0, 57, 8, 2)], over: [-13, 13].map((x) => box('rubber', x - 5, -13, 10, 5, 1.500)),
+      ports: [port('bord', 'open', true, 0, 0, 90), port('gauche', 'open', false, -13, -13, -90), port('droite', 'open', false, 13, -13, -90)],
+    }),
   },
 
   // ------------------------------------------------------------ pesée et solides
@@ -241,8 +249,8 @@ export const TOOLS = {
     build: () => built({ shapes: [shape('red', [pt(-12, -6), pt(-14, 0), pt(-11, 8)]), shape('red', [pt(12, -6), pt(14, 0), pt(11, 8)]), box('balloon', -13, -7, 26, 5, 2), box('balloon', -11, 5, 22, 5, 2)], ports: [port('joint', 'grip', true, 0, 0, 0)] }),
   },
   overhead: {
-    name: 'Agitateur mécanique', category: 'adapters', layer: 1,
-    build: () => built({ shapes: [box('body', -19, -150, 38, 62, 5), box('metal', -2.200, -88, 4.400, 172, 1), shape('metal', [pt(-20, 78), pt(20, 78), pt(16, 90), pt(-16, 90)], true)], over: [circle('knob', 0, -110, 8), screen(-13, -142, 26, 13), coneM(0, 0)], ports: [male('rodage', 0, 0), port('noix', 'grip', false, 0, -96, 180)] }),
+    name: 'Agitateur mécanique', category: 'adapters', layer: 3, size: { label: 'Hauteur du moteur', min: 88, max: 260, start: 88 },
+    build: (o) => { const m = o.size; return built({ shapes: [box('body', -19, -m - 62, 38, 62, 5), box('metal', -2.200, -m, 4.400, m + 84, 1), shape('metal', [pt(-20, 78), pt(20, 78), pt(16, 90), pt(-16, 90)], true)], over: [circle('knob', 0, -m - 22, 8), screen(-13, -m - 54, 26, 13), coneM(0, 0)], ports: [male('rodage', 0, 0), port('noix', 'grip', false, 0, -m - 8, 180)] }); },
   },
 
   // ------------------------------------------------------------ séparation
@@ -270,7 +278,7 @@ export const TOOLS = {
         spin(shape('glass', [pt(-W, 0), pt(-W, 34), ...arc(0, 66, 33, -105, 285 - 30).slice(1), pt(W, 34), pt(W, 0)], true), 52, 6, 62),
         spin(box('body', -17, -36, 34, 38, 4), 52, 14, 56), shape('glass', [pt(34, 34), pt(34, -96), pt(66, -96), pt(66, 34)], true), shape('glass', [pt(44, 34), pt(44, 58), ...arc(50, 92, 33, -100, 260).slice(1, -1), pt(56, 58), pt(56, 34)], true),
       ],
-      over: [shape('edge', Array.from({ length: 73 }, (_, i) => pt(50 + 11 * Math.sin((i / 72) * Math.PI * 12), -86 + (i / 72) * 104))), line('edge', -90, 118, -26, 118), box('frost', 42, 34, 16, 14, 1), screen(92, 128, 30, 14)],
+      over: [...nozzle(0, 0, 1).map((q) => spin(q, -90, 50, -96)), shape('edge', Array.from({ length: 73 }, (_, i) => pt(50 + 11 * Math.sin((i / 72) * Math.PI * 12), -86 + (i / 72) * 104))), line('edge', -90, 118, -26, 118), box('frost', 42, 34, 16, 14, 1), screen(92, 128, 30, 14)],
       ports: [port('pied', 'flat', true, 50, 164, 90)], nozzles: [{ x: 50, y: -96, along: -96, dir: -90, flow: 'vacuum' }],
     }),
   },
@@ -358,7 +366,7 @@ export const TOOLS = {
   },
   probe: {
     name: 'Sonde de température', category: 'measure', layer: 6, text: { label: 'Affichage', start: '25,0 °C' },
-    build: (o) => built({ shapes: [box('body', -18, -34, 36, 34, 4), box('metal', -1.500, 0, 3, 116, 1)], over: [box('paper', -14, -28, 28, 14, 2), circle('knob', 0, -7, 3.500)], texts: [{ at: pt(24, -18), text: o.text, anchor: 'start' }], ports: [held(78)] }),
+    build: (o) => built({ shapes: [box('body', -18, -34, 36, 34, 4), box('metal', -1.500, 0, 3, 116, 1)], over: [box('paper', -14, -28, 28, 14, 2), circle('knob', 0, -7, 3.500)], texts: [{ at: pt(24, -18), text: o.text, anchor: 'start' }], ports: [held(78), port('tige haute', 'open', true, 0, 34, 90)] }),
   },
   kofler: {
     name: 'Banc Kofler', category: 'measure', layer: 1,
@@ -393,6 +401,22 @@ export const TOOLS = {
   working: {
     name: 'Électrode de travail à disque', category: 'measure', layer: 6,
     build: () => built({ shapes: [shape('red', [pt(0, 0), pt(0, -18), ...arc(16, -18, 16, 180, 290)]), box('metal', -2, 0, 4, 12), box('body', -6, 12, 12, 96, 2)], over: [box('dark', -2.600, 104, 5.200, 4)], ports: [held(52)] }),
+  },
+  cell5: {
+    name: 'Cellule à électrodes avec arrivée de gaz', category: 'measure', layer: 2, level: 0.62, holds: true,
+    // Cinq passages : trois électrodes, l'arrivée du gaz et un évent toujours ouvert, sinon la pression monterait.
+    build: (o) => vessel([pt(50, 0), pt(50, 60), ...arc(28, 60, 22, 0, 90), pt(0, 82)], o, 82, {
+      over: [shape('glass', [pt(-43, 6), pt(-43, -24), pt(-37, -24), pt(-37, 6)]), box('body', -55, -7, 110, 9, 2), ...[-20, 0, 20].map((x) => box('rubber', x - 6.500, -12, 13, 6, 1.500)), box('rubber', -44, -12, 9, 6, 1.500), box('rubber', 35.500, -12, 9, 6, 1.500)],
+      ports: [port('centre', 'open', false, 0, -12, -90), port('gauche', 'open', false, -20, -12, -90), port('droite', 'open', false, 20, -12, -90), port('gaz', 'open', false, 40, -12, -90), port('pince', 'grip', false, 0, 12, 180)],
+    }),
+  },
+  sparger: {
+    name: 'Tube de barbotage', category: 'measure', layer: 6, size: { label: 'Longueur plongée', min: 20, max: 140, start: 66 }, text: { label: 'Gaz', start: 'N₂' },
+    build: (o) => { const e = o.size; return built({
+      shapes: [shape('glass', [pt(2.500, e - 8), pt(2.500, -30), ...arc(-8, -30, 10.500, 0, -90), pt(-34, -40.500), pt(-34, -35.500), ...arc(-8, -30, 5.500, -90, 0), pt(-2.500, e - 8)], true), ...nozzle(-21, -38, -1).slice(1)],
+      over: [box('sand', -3.500, e - 9, 7, 9, 2), ...[[-7, -4], [7, -8], [-6, -17], [8, -20], [-8, -28]].map(([x, y]) => circle('thin', x, e + y, 1.600))],
+      ports: [held(0)], nozzles: [{ x: -34, y: -38, along: -38, dir: 180, flow: 'supply' }],
+    }); },
   },
   rotating: {
     name: 'Électrode tournante', category: 'measure', layer: 6, text: { label: 'Vitesse', start: '1000 tr/min' },

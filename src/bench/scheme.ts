@@ -15,6 +15,8 @@ export interface Piece {
   /** Hauteur de liquide, de 0 (vide) à 1. */
   readonly level: number;
   readonly tint: Tint;
+  /** Intensité de la couleur, de 0 (incolore) à 1 : une solution diluée est plus pâle. */
+  readonly strength: number;
   /** Hauteur de la phase inférieure, comptée dans la même échelle. */
   readonly level2: number;
   readonly tint2: Tint;
@@ -43,7 +45,7 @@ export const MAX_ITEMS = 200;
 export function newPiece(kind: PieceKind, id: number, patch: Partial<Piece> = {}): Piece {
   const k = kindOf(kind);
   return {
-    id, kind, x: 0, y: 0, angle: 0, flip: false, level: k.level ?? 0, tint: k.tint ?? 'water', level2: k.phases ? (k.level ?? 0) * 0.55 : 0, tint2: 'yellow', inside: 'none', flow: false,
+    id, kind, x: 0, y: 0, angle: 0, flip: false, level: k.level ?? 0, tint: k.tint ?? 'water', strength: 1, level2: k.phases ? (k.level ?? 0) * 0.55 : 0, tint2: 'yellow', inside: 'none', flow: false,
     size: k.size?.start ?? 0, text: k.text?.start ?? '', ...patch,
   };
 }
@@ -237,7 +239,7 @@ export function parseScheme(raw: unknown): Scheme {
     if (!p || !isKind(p.kind)) return bad();
     const size = kindOf(p.kind).size;
     return {
-      id: unique(p.id), kind: p.kind, x: n(p.x, -1e5, 1e5), y: n(p.y, -1e5, 1e5), angle: wrap(n(p.angle, -360, 360)), flip: p.flip === true, level: n(p.level, 0, 1), tint: one(p.tint, TINTS), level2: n(p.level2, 0, 1), tint2: one(p.tint2, TINTS),
+      id: unique(p.id), kind: p.kind, x: n(p.x, -1e5, 1e5), y: n(p.y, -1e5, 1e5), angle: wrap(n(p.angle, -360, 360)), flip: p.flip === true, level: n(p.level, 0, 1), tint: one(p.tint, TINTS), strength: p.strength === undefined ? 1 : n(p.strength, 0, 1), level2: n(p.level2, 0, 1), tint2: one(p.tint2, TINTS),
       inside: one(p.inside, ['none', 'bar', 'stones']), flow: p.flow === true, size: size ? n(p.size, size.min, size.max) : 0, text: t(p.text, 200),
     };
   });

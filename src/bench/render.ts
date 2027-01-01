@@ -89,12 +89,12 @@ export function paint(p: Piece, c: Inks, words: Words): Painted {
     const poly = world(g.cavity);
     const ys = poly.map((q) => q.y);
     const [lo, hi] = [Math.min(...ys), Math.max(...ys)];
-    const layer = (level: number, tint: string) => {
+    const layer = (level: number, tint: string, strength = 1) => {
       const { body, surface } = fillBelow(poly, hi - level * (hi - lo));
-      marks.push({ d: path(body, true), fill: tint, stroke: null, width: 0, opacity: front ? 0.55 : 0.9 });
+      marks.push({ d: path(body, true), fill: tint, stroke: null, width: 0, opacity: (front ? 0.55 : 0.9) * strength });
       for (const [a, b] of surface) marks.push({ d: path([a, b], false), fill: null, stroke: c.ink, width: 0.9 });
     };
-    layer(p.level, c.tints[p.tint]);
+    layer(p.level, c.tints[p.tint], p.strength);
     if (kind.phases && p.level2 > 0) layer(Math.min(p.level2, p.level), c.tints[p.tint2]);
     // Le verre repasse par-dessus le liquide.
     for (const s of g.shapes) if (s.look === 'glass') marks.push({ d: path(world(s.pts), s.closed), fill: null, stroke: c.ink, width: 1.7 });
@@ -107,7 +107,7 @@ export function paint(p: Piece, c: Inks, words: Words): Painted {
     const depth = (n: Nozzle) => place(p, { x: 0, y: n.along }).y;
     const lowest = Math.max(...nozzles.map(depth));
     for (const n of nozzles) {
-      const entering = (n.flow === 'water' || n.flow === 'thermostat') && depth(n) === lowest;
+      const entering = n.flow === 'supply' || ((n.flow === 'water' || n.flow === 'thermostat') && depth(n) === lowest);
       const out = turn({ x: 1, y: 0 }, n.dir);
       const [near, far] = [4, 26].map((d) => ({ x: n.x + out.x * d, y: n.y + out.y * d }));
       const [from, to] = entering ? [far, near] : [near, far];
@@ -117,7 +117,7 @@ export function paint(p: Piece, c: Inks, words: Words): Painted {
       const right = out.x > 0.35; const left = out.x < -0.35;
       texts.push({
         at: { x: n.x + out.x * 31, y: n.y + out.y * 31 + (right || left ? 4.5 : out.y > 0 ? 13 : -4) }, anchor: right ? 'start' : left ? 'end' : 'middle', size: 13, key: true,
-        text: n.flow === 'water' ? (entering ? words.cold : words.drain) : n.flow === 'thermostat' ? (entering ? words.from : words.back) : n.flow === 'vacuum' ? words.vacuum : words.air,
+        text: n.flow === 'water' ? (entering ? words.cold : words.drain) : n.flow === 'thermostat' ? (entering ? words.from : words.back) : n.flow === 'vacuum' ? words.vacuum : n.flow === 'supply' ? p.text : words.air,
       });
     }
   }
@@ -174,7 +174,7 @@ export function schemeSvg(s: Scheme, textOf: (n: Note) => string, words: Words, 
   const b = sceneBox(s, painted, notes);
   const pad = 14;
   const [width, height] = [Math.ceil(b.w + 2 * pad), Math.ceil(b.h + 2 * pad)];
-  const mark = (m: Mark) => `<path d="${m.d}" fill="${m.fill ?? 'none'}"${m.stroke ? ` stroke="${m.stroke}" stroke-width="${m.width}"` : ''}${m.opacity ? ` fill-opacity="${m.opacity}"` : ''}/>`;
+  const mark = (m: Mark) => `<path d="${m.d}" fill="${m.fill ?? 'none'}"${m.stroke ? ` stroke="${m.stroke}" stroke-width="${m.width}"` : ''}${m.opacity !== undefined ? ` fill-opacity="${m.opacity}"` : ''}/>`;
   const body = [
     ...painted.map((p) => `<g>${p.marks.map(mark).join('')}</g>`),
     ...notes.flatMap((n) => (n.leader ? [`<path d="${path([n.leader.from, n.leader.to], false)}" fill="none" stroke="${o.inks.ink}" stroke-width="1"/><circle cx="${f(n.leader.to.x)}" cy="${f(n.leader.to.y)}" r="2" fill="${o.inks.ink}"/>`] : [])),

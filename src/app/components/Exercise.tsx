@@ -6,7 +6,7 @@ import { assignCip, type Comparison, decisivePath, type Label, type Ref } from '
 import { condensedGroup } from '../../core/condensed';
 import { type Graph, graphOf, type Molecule } from '../../core/molecule';
 import { lang, tr } from '../i18n';
-import { cipWorker, library, loadLibrary, mol, notify } from '../state';
+import { cipWorker, library, loadLibrary, mol, notify, space, tab } from '../state';
 import { Duel, RANKS } from './Duel';
 import { Icon } from './Icon';
 import { MiniMol } from './MiniMol';
@@ -69,13 +69,21 @@ export function Exercise() {
       <div class="segments" role="group" aria-label={tr('Difficulté')}>
         {([['easy', 'Deux sphères au plus'], ['hard', 'Trois sphères ou plus']] as const).map(([k, n]) => <button key={k} aria-pressed={level.value === k} onClick={() => { level.value = k; if (!own) void shuffle(); }}>{tr(n)}</button>)}
       </div>
-      {score.value.total > 0 && <span class="muted">{tr('{g} justes sur {n}', { g: score.value.good, n: score.value.total })}</span>}
+      {score.value.total > 0 && <span class="score" role="status">{tr(!score.value.good ? 'Ton score : aucune bonne réponse sur {n}' : score.value.good > 1 ? 'Ton score : {g} bonnes réponses sur {n}' : 'Ton score : {g} bonne réponse sur {n}', { g: score.value.good, n: score.value.total })} <button class="link" onClick={() => (score.value = { good: 0, total: 0 })}>{tr('Remettre à zéro')}</button></span>}
+      <p class="muted level">{tr(level.value === 'easy' ? 'Facile : les quatre groupes se distinguent à une ou deux liaisons du centre.' : 'Difficile : il faut aller à trois liaisons du centre, ou plus loin, pour les distinguer.')}</p>
     </div>
   );
+  // Un centre sans coin dessiné existe bien : il lui manque seulement son relief.
+  const flat = own && !l && assignCip(m).undefinedSites.some((u) => u.kind === 'TH');
   if (!l) return (
     <div class="exercise">{head}
-      <div class="empty-state"><h2>{tr('Classer soi-même')}</h2><p>{tr('L’application cache R et S. Tu classes les quatre groupes, tu donnes le descripteur, puis elle montre la sphère où ton raisonnement s’écarte.')}</p>
-        <div class="actions"><button class="primary" onClick={() => void shuffle()}>{tr('Tirer une molécule au hasard')}</button></div></div>
+      <div class="empty-state"><h2>{tr(own ? (!m.atoms.length ? 'Ta feuille est vide' : flat ? 'Il manque un relief sur ton dessin' : 'Ton dessin n’a pas de centre stéréogène') : 'Classer soi-même')}</h2>
+        {own && m.atoms.length > 0 && <p>{tr(flat ? 'Un centre stéréogène est bien là, mais sans coin plein ni hachuré : ajoute-le pour pouvoir le classer.' : 'Il faut un atome qui porte quatre groupes différents, avec un coin plein ou hachuré.')}</p>}
+        <p>{tr('L’application cache R et S. Tu classes les quatre groupes, tu donnes le descripteur, puis elle montre la sphère où ton raisonnement s’écarte.')}</p>
+        <div class="actions">
+          <button class="secondary" onClick={() => batch(() => { drawn.value = null; space.value = 'molecule'; tab.value = 'draw'; })}><Icon name="pencil" size={17} />{tr('Dessiner')}</button>
+          <button class="primary" onClick={() => void shuffle()}><Icon name="shuffle" size={17} />{tr('Au hasard')}</button>
+        </div></div>
     </div>
   );
 

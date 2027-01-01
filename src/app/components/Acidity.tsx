@@ -6,11 +6,15 @@ import { plain } from '../../core/library';
 import { SOURCES } from '../links';
 import { colon, dec, lang, percent, tr } from '../i18n';
 import { Icon } from './Icon';
+import { Trail } from '../study';
+import { TrailBar } from './StudyBar';
 import { Fx } from './SubNav';
 
 const find = (name: string) => PAIRS.find((p) => p.name === name)!;
-const acid = signal<Pair>(find('Cétone (H en α)'));
-const base = signal<Pair>(find('Diisopropylamine'));
+/** Acide et base étudiés ensemble. */
+const duo = signal<readonly [Pair, Pair]>([find('Cétone (H en α)'), find('Diisopropylamine')]);
+const duoTrail = new Trail(duo);
+const pick = (a: Pair, b: Pair): void => { if (a !== duo.value[0] || b !== duo.value[1]) duo.value = [a, b]; };
 const origin = signal<Origin | null>(null);
 const carrier = signal<Carrier | null>(null);
 const byName = signal(false);
@@ -30,7 +34,7 @@ export function Acidity() {
   const words = plain(query.value).split(/\s+/).filter(Boolean);
   const kept = PAIRS.filter((p) => (!origin.value || p.origin === origin.value) && (!carrier.value || p.carrier === carrier.value) && words.every((w) => plain([p.name, tr(p.name), p.acid, p.base, p.reagent ?? '', p.reagent ? tr(p.reagent) : ''].join(' ')).includes(w)));
   const list = byName.value ? [...kept].sort((p, q) => tr(p.name).localeCompare(tr(q.name), lang.value, { numeric: true })) : kept;
-  const [a, b] = [acid.value, base.value];
+  const [a, b] = duo.value;
   const { gap, reach, rough } = acidBase(a, b);
   const [verdict, why] = REACH[reach];
   const steps = stepsOf(a);
@@ -50,9 +54,9 @@ export function Acidity() {
             <thead><tr>{heading(tr('Acide'), true)}{heading('pKa', false)}<th>{tr('Base')}</th></tr></thead>
             <tbody>{list.map((p) => (
               <tr key={p.name}>
-                <td><button aria-pressed={p === a} title={tr('Prendre comme acide')} onClick={() => (acid.value = p)}><b><Fx text={p.acid} /></b><small>{tr(p.name)}</small></button></td>
+                <td><button aria-pressed={p === a} title={tr('Prendre comme acide')} onClick={() => pick(p, b)}><b><Fx text={p.acid} /></b><small>{tr(p.name)}</small></button></td>
                 <td class="number">{shownPk(p)}</td>
-                <td><button aria-pressed={p === b} title={tr('Prendre comme base')} onClick={() => (base.value = p)}><b><Fx text={p.base} /></b>{p.reagent && <small><Fx text={tr(p.reagent)} /></small>}</button></td>
+                <td><button aria-pressed={p === b} title={tr('Prendre comme base')} onClick={() => pick(a, p)}><b><Fx text={p.base} /></b>{p.reagent && <small><Fx text={tr(p.reagent)} /></small>}</button></td>
               </tr>
             ))}</tbody>
           </table>
@@ -61,6 +65,7 @@ export function Acidity() {
       </div>
       <div class="pane" role="status">
         <p class="acid-line"><span><Fx text={a.acid} /></span><i>+</i><span><Fx text={b.base} /></span><strong>{reach === 'complete' ? '→' : '⇌'}</strong><span><Fx text={a.base} /></span><i>+</i><span><Fx text={b.acid} /></span></p>
+        <TrailBar trail={duoTrail} />
         <h2 class={`reach-${reach}`}>{tr(verdict)}</h2>
         <p>{tr(why)}</p>
         <dl class="numbers">
@@ -68,10 +73,10 @@ export function Acidity() {
           <div><dt>K</dt><dd><b>10<sup>{dec(gap)}</sup></b></dd></div>
           {Math.abs(gap) < 4 && <div><dt>{tr('Acide déprotoné, à quantités égales')}</dt><dd><b>{percent(dec(deprotonated(gap) * 100, 1))}</b></dd></div>}
         </dl>
-        {steps.length > 1 && <div class="steps-acid"><h3>{tr('Acidités successives')}</h3><div class="chips">{steps.map((p) => <button key={p.name} class="chip" aria-pressed={p === a} title={tr(p.name)} onClick={() => (acid.value = p)}><Fx text={p.acid} /> <b>{shownPk(p)}</b></button>)}</div></div>}
+        {steps.length > 1 && <div class="steps-acid"><h3>{tr('Acidités successives')}</h3><div class="chips">{steps.map((p) => <button key={p.name} class="chip" aria-pressed={p === a} title={tr(p.name)} onClick={() => pick(p, b)}><Fx text={p.acid} /> <b>{shownPk(p)}</b></button>)}</div></div>}
         {b.pKa > 15.8 && a.pKa > 15.8 && <p class="muted">{tr('Impossible dans l’eau ou un alcool : cette base y arracherait d’abord un H au solvant. Choisis un solvant sans H acide, comme le THF.')}</p>}
         {rough && <p class="muted">{tr('Une valeur précédée de ≈ est extrapolée ou vient d’un autre solvant : compte une à deux unités d’incertitude.')}</p>}
-        {able.length > 0 && <details><summary>{tr('Bases qui déprotonent cet acide en entier')}<span class="count">{able.length}</span></summary><div class="chips">{able.map((p) => <button key={p.name} class="chip" aria-pressed={p === b} onClick={() => (base.value = p)}><Fx text={tr(p.reagent!)} /></button>)}</div></details>}
+        {able.length > 0 && <details><summary>{tr('Bases qui déprotonent cet acide en entier')}<span class="count">{able.length}</span></summary><div class="chips">{able.map((p) => <button key={p.name} class="chip" aria-pressed={p === b} onClick={() => pick(a, p)}><Fx text={tr(p.reagent!)} /></button>)}</div></details>}
         <p class="muted small-note">{tr(cited.length > 1 ? 'Sources' : 'Source')}{colon()}{cited.map((k, i) => <span key={k}>{i > 0 && ', '}<a href={SOURCES[k][1]} target="_blank" rel="noopener noreferrer">{tr(SOURCES[k][0])}</a></span>)}</p>
       </div>
     </div>

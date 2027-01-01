@@ -32,7 +32,7 @@ Un atelier de chimie complet, gratuit et sans publicité : dessiner des molécul
 - **Mécanismes** : flèches courbes vérifiées électron par électron, 159 exemples.
 - **Éléments** : 118 fiches complètes, isotopes, cristaux en 3D, tableau à exporter en PDF.
 - **Réactifs** : quantités, rendement, dilutions, étalonnage, cinétique, électrochimie.
-- **Montage** : plus de 140 pièces qui s’emboîtent, 36 montages prêts.
+- **Montage** : plus de 140 pièces qui s’emboîtent, 37 montages prêts.
 
 Tout existe en français et en anglais, en thème clair ou sombre, sur ordinateur, tablette et téléphone.
 
@@ -42,13 +42,13 @@ Les fichiers sont dans la page [**Releases**](https://github.com/Florau01/Covali
 
 | Appareil | Fichier |
 |---|---|
-| Windows 10 et 11 | `Covalium_1.0.0_x64-setup.exe` |
-| Mac, Apple Silicon ou Intel (macOS 12 ou plus récent) | `Covalium_1.0.0_universal.dmg` |
-| Android 7 ou plus récent | `Covalium_1.0.0_android.apk` |
-| Ubuntu, Debian, Pop!_OS, Mint | `Covalium_1.0.0_amd64.deb` |
-| Fedora, openSUSE | `Covalium-1.0.0-1.x86_64.rpm` |
-| Arch, Omarchy, EndeavourOS | `covalium-1.0.0-1-x86_64.pkg.tar.zst` |
-| Autre Linux | `Covalium_1.0.0_x86_64.flatpak` ou `Covalium_1.0.0_amd64.AppImage` |
+| Windows 10 et 11 | `Covalium_1.0.1_x64-setup.exe` |
+| Mac, Apple Silicon ou Intel (macOS 12 ou plus récent) | `Covalium_1.0.1_universal.dmg` |
+| Android 7 ou plus récent | `Covalium_1.0.1_android.apk` |
+| Ubuntu, Debian, Pop!_OS, Mint | `Covalium_1.0.1_amd64.deb` |
+| Fedora, openSUSE | `Covalium-1.0.1-1.x86_64.rpm` |
+| Arch, Omarchy, EndeavourOS | `covalium-1.0.1-1-x86_64.pkg.tar.zst` |
+| Autre Linux | `Covalium_1.0.1_x86_64.flatpak` ou `Covalium_1.0.1_amd64.AppImage` |
 | iPhone, iPad, ou sans rien installer | la version web, dès sa mise en ligne |
 
 Pour un PC Linux ARM, prendre le fichier `arm64` ou `aarch64`. Le guide complet est dans [INSTALLER.md](INSTALLER.md).

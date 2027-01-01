@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // © 2026 Florentin RAUTU — https://github.com/Florau01/Covalium — termes additionnels : MENTIONS.md
-import { computed, signal, useSignal, useSignalEffect } from '@preact/signals';
+import { computed, effect, signal, useSignal, useSignalEffect } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import { assignCip } from '../../core/cip';
-import { mirrored, type Relation } from '../../core/compare';
+import { mirrored, type Relation, sameMolecule } from '../../core/compare';
 import { search } from '../../core/library';
 import { graphOf, type Molecule } from '../../core/molecule';
 import { invertCentre } from '../../core/projection';
@@ -12,20 +12,54 @@ import type { Ops } from '../../worker/protocol';
 import { tr, trMessage } from '../i18n';
 import { chemWorker, cipWorker, library, loadLibrary, mol, notify, openMolecules, title } from '../state';
 import { Icon } from './Icon';
-import { cardName } from './Library';
+import { cardName, FormulaText, Typed } from './Library';
 import { MiniMol } from './MiniMol';
 
-interface Side { readonly molecule: Molecule; readonly name: string }
-/** `drawing` : A suit le dessin en cours. `mirror` : B reste l'image de A dans un miroir, quoi qu'il arrive à A. `null` : case vidée. */
+interface Side {
+  readonly molecule: Molecule;
+  readonly name: string;
+  /** Molécule de départ de cette case : tant qu'on ne l'a pas retrouvée, le nom dit « modifiée ». */
+  readonly base: Molecule;
+  /** Case partie du dessin ou du miroir de A : elle s'y relie de nouveau dès qu'elle lui redevient identique. */
+  readonly from?: 'drawing' | 'mirror';
+}
+/** B suit le miroir de A. `drawing` garde le dessin que l'on vient de retoucher, tant que A est `of`. */
+interface Mirror { readonly of: Molecule | null; readonly drawing: Molecule | null }
+const MIRROR: Mirror = { of: null, drawing: null };
+const isMirror = (b: Side | Mirror | null): b is Mirror => b !== null && 'of' in b;
+/** `drawing` : A suit le dessin en cours. `null` : case vidée. */
 const START = { a: 'drawing', b: null } as const;
-const slots = signal<{ readonly a: Side | 'drawing' | null; readonly b: Side | 'mirror' | null }>(START);
+const slots = signal<{ readonly a: Side | 'drawing' | null; readonly b: Side | Mirror | null }>(START);
+/** Nom d'une case, avec « modifié » tant que la molécule n'est plus celle de départ. */
+const nameOf = (s: Side): string => (sameMolecule(s.molecule, s.base) ? s.name : s.from === 'mirror' ? tr('Miroir de A, modifié') : tr(s.from ? '{name}, modifié' : '{name}, modifiée', { name: s.name }));
 const left = computed((): Side | null => {
   const { a } = slots.value;
-  return a === 'drawing' ? (mol.value.atoms.length ? { molecule: mol.value, name: title.value } : null) : a;
+  return a === 'drawing' ? (mol.value.atoms.length ? { molecule: mol.value, name: title.value, base: mol.value } : null) : a && { ...a, name: nameOf(a) };
 });
 const right = computed((): Side | null => {
   const { b } = slots.value;
-  return b === 'mirror' ? left.value && { molecule: mirrored(left.value.molecule), name: tr('Miroir de A') } : b;
+  if (!isMirror(b)) return b && { ...b, name: nameOf(b) };
+  const a = left.value?.molecule;
+  if (!a) return null;
+  const molecule = b.drawing && b.of === a ? b.drawing : mirrored(a);
+  return { molecule, name: tr('Miroir de A'), base: molecule };
+});
+/** Inverse un centre d'une case. Si l'on retrouve ainsi le dessin, ou le miroir de A, la case s'y relie. */
+function turn(which: 'a' | 'b', focus: number): void {
+  const side = (which === 'a' ? left : right).value!;
+  const raw = slots.value[which];
+  const molecule = invertCentre(side.molecule, focus);
+  if (which === 'a') {
+    const from = raw === 'drawing' ? { name: title.value, base: mol.value, from: 'drawing' as const } : (raw as Side);
+    slots.value = { ...slots.value, a: from.from === 'drawing' && sameMolecule(molecule, mol.value) ? 'drawing' : { ...from, molecule } };
+  } else slots.value = { ...slots.value, b: { ...(isMirror(raw as Side) ? { name: side.name, base: side.molecule, from: 'mirror' as const } : (raw as Side)), molecule } };
+}
+/** Après chaque changement de A ou de B, un miroir retouché est comparé au vrai miroir de A. */
+effect(() => {
+  const { b } = slots.value;
+  const a = left.value?.molecule;
+  if (!a || !b || isMirror(b) || b.from !== 'mirror') return;
+  if (sameMolecule(b.molecule, mirrored(a))) slots.value = { ...slots.peek(), b: { of: a, drawing: b.molecule } };
 });
 
 const RELATIONS: Readonly<Record<Relation, readonly [string, string]>> = {
@@ -90,10 +124,11 @@ export function Compare() {
 function Slot({ which, side, marked, chirality }: { which: 'a' | 'b'; side: Side | null; marked?: ReadonlySet<number>; chirality?: keyof typeof CHIRALITY | null }) {
   const q = useSignal('');
   useEffect(() => { void loadLibrary(); }, []);
-  const put = (s: Side | 'drawing' | 'mirror' | null) => { slots.value = { ...slots.value, [which]: s }; q.value = ''; };
-  const linked = which === 'b' && slots.value.b === 'mirror';
+  const put = (s: Omit<Side, 'base'> | 'drawing' | Mirror | null) => { slots.value = { ...slots.value, [which]: s && typeof s === 'object' && 'molecule' in s ? { ...s, base: s.molecule } : s }; q.value = ''; };
+  const linked = which === 'b' && isMirror(slots.value.b);
   const filled = slots.value[which] !== null && (side !== null || linked);
-  const found = q.value.trim() ? search(library.value, q.value, 6) : [];
+  // Un SMILES valide, comme « CCO », n'est pas une formule en cours de frappe.
+  const found = q.value.trim() ? search(library.value, q.value, 6, smilesError(q.value.trim()) === null) : [];
   const paste = async () => {
     const text = q.value.trim();
     if (smilesError(text)) { notify('Ni une fiche de la bibliothèque, ni un SMILES lisible', 'error'); return; }
@@ -111,18 +146,19 @@ function Slot({ which, side, marked, chirality }: { which: 'a' | 'b'; side: Side
       {side && (
         <MiniMol
           molecule={side.molecule} label={side.name} labels={labels} marked={marked}
-          onLabel={(l) => { if (l.unit.kind === 'TH') put({ molecule: invertCentre(side.molecule, l.unit.focus), name: linked ? tr('Miroir de A, modifié') : side.name }); }}
+          onLabel={(l) => { if (l.unit.kind === 'TH') turn(which, l.unit.focus); }}
         />
       )}
-      {side && labels.some((l) => l.unit.kind === 'TH') && <p class="muted">{tr(linked ? 'Touche R ou S pour inverser ce centre : B ne suivra plus A.' : 'Touche R ou S pour inverser ce centre, ici seulement.')}</p>}
+      {side && labels.some((l) => l.unit.kind === 'TH') && <p class="muted">{tr(linked ? 'Touche R ou S pour inverser ce centre : B ne suivra plus A, jusqu’à redevenir son miroir.' : 'Touche R ou S pour inverser ce centre, ici seulement.')}</p>}
       <div class="combo">
         <Icon name="search" size={17} />
         <input type="text" value={q.value} placeholder={tr('Nom, formule, CAS ou SMILES')} aria-label={tr('Choisir la molécule {x}', { x: which.toUpperCase() })} spellcheck={false} autocomplete="off" maxLength={2000}
           onInput={(e) => (q.value = e.currentTarget.value)} onKeyDown={(e) => { if (e.key === 'Enter') { if (found[0]) put({ molecule: found[0].molecule, name: cardName(found[0]) }); else void paste(); } if (e.key === 'Escape') q.value = ''; }} />
-        {found.length > 0 && <ul>{found.map((c) => <li key={c.identity} onPointerDown={(e) => { e.preventDefault(); put({ molecule: c.molecule, name: cardName(c) }); }}><strong>{cardName(c)}</strong></li>)}</ul>}
+        {found.length > 0 && <Typed q={q.value} />}
+        {found.length > 0 && <ul>{found.map((c) => <li key={c.identity} onPointerDown={(e) => { e.preventDefault(); put({ molecule: c.molecule, name: cardName(c) }); }}><strong>{cardName(c)}</strong><small><FormulaText f={c.formula} /></small></li>)}</ul>}
       </div>
       <div class="actions">
-        {which === 'b' && !linked && left.value && <button class="secondary" onClick={() => put('mirror')}><Icon name="flip-horizontal-2" size={16} />{tr('Miroir de A')}</button>}
+        {which === 'b' && !linked && left.value && <button class="secondary" onClick={() => put(MIRROR)}><Icon name="flip-horizontal-2" size={16} />{tr('Miroir de A')}</button>}
         {which === 'a' && slots.value.a !== 'drawing' && <button class="secondary" onClick={() => put('drawing')}>{tr('Mon dessin')}</button>}
         {tabs.slice(0, 6).map((t) => <button key={t.id} class="secondary" onClick={() => put({ molecule: t.molecule, name: t.name })}>{t.name}</button>)}
       </div>

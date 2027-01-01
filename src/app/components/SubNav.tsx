@@ -4,7 +4,9 @@ import { type Signal, useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import { colon, tr } from '../i18n';
 import { type Source, SOURCES } from '../links';
+import type { Study } from '../study';
 import { Icon } from './Icon';
+import { StudyBar } from './StudyBar';
 
 /** Vues d'un espace : les premières en boutons, les autres dans un menu « Plus » pour garder l'écran calme. */
 export function SubNav<K extends string>({ label, views, shown, view }: { label: string; views: readonly (readonly [K, string])[]; shown: number; view: Signal<K> }) {
@@ -32,13 +34,14 @@ export function SubNav<K extends string>({ label, views, shown, view }: { label:
   );
 }
 
-/** Rien à étudier dans le dessin : on propose des exemples. */
-export function Suggest({ title, text, examples, onPick }: { title: string; text: string; examples: readonly (readonly [string, string])[]; onPick: (smiles: string) => void }) {
+/** Rien à étudier dans la molécule : on propose des exemples, étudiés sur place. */
+export function Suggest({ title, text, examples, study }: { title: string; text: string; examples: readonly (readonly [string, string])[]; study: Study }) {
   return (
     <div class="empty-state">
       <h2>{tr(title)}</h2>
       <p>{tr(text)}</p>
-      <div class="actions">{examples.map(([n, s]) => <button key={n} class="secondary" onClick={() => onPick(s)}>{tr(n)}</button>)}</div>
+      <div class="actions">{examples.map(([n, s]) => <button key={n} class="secondary" onClick={() => void study.example(s, tr(n))}>{tr(n)}</button>)}</div>
+      <StudyBar study={study} />
     </div>
   );
 }

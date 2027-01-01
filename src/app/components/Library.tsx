@@ -3,13 +3,14 @@
 import { useComputed, useSignal } from '@preact/signals';
 import { useEffect, useMemo, useRef } from 'preact/hooks';
 import raw from '../../data/exemples.json';
-import { type Card, search } from '../../core/library';
+import { type Card, search, typedFormulas } from '../../core/library';
 import { type Formula, type Molecule, parseMolecule } from '../../core/molecule';
 import { buildScene, DARK, LABEL_FONT, LIGHT } from '../../draw/scene';
 import { lang, num, tr } from '../i18n';
 import { written } from '../../core/generic';
-import { dark, library, loadLibrary, openTab, panel, searchFocus, tab } from '../state';
+import { dark, library, loadLibrary, openOnce, panel, searchFocus, tab } from '../state';
 import { shapeNodes } from './Canvas';
+import { Chem } from './Chem';
 import { Icon } from './Icon';
 
 const EXAMPLES = raw.map((e) => ({ name: e.name, why: e.why, molecule: parseMolecule(e.molecule) }));
@@ -29,6 +30,12 @@ function Thumb({ molecule }: { molecule: Molecule }) {
 
 export const cardName = (c: Card) => (lang.value === 'fr' ? c.name : c.english);
 
+/** Au bout de la case de recherche : la formule comprise, avec ses vrais indices. */
+export function Typed({ q }: { q: string }) {
+  const list = typedFormulas(library.value, q);
+  return list.length ? <span class="typed" aria-hidden="true">{list.map((r, i) => <span key={r.text}>{i > 0 && <i>{tr('ou')}</i>}<Chem text={r.text} /></span>)}</span> : null;
+}
+
 export function FormulaText({ f }: { f: Formula }) {
   return (
     <>
@@ -41,7 +48,7 @@ export function FormulaText({ f }: { f: Formula }) {
 }
 
 function open(molecule: Molecule, name: string): void {
-  openTab(molecule, name, true);
+  openOnce(molecule, name);
   panel.value = 'why';
   tab.value = 'draw';
 }
@@ -85,6 +92,7 @@ export function Library() {
             if (e.key === 'Escape') { query.value = ''; e.currentTarget.blur(); }
           }}
         />
+        <Typed q={query.value} />
       </div>
       <div class="scroll" ref={list}>
         {q ? (

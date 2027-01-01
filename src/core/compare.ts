@@ -198,3 +198,13 @@ export function chiralityOf(mol: Molecule): 'chiral' | 'achiral' | 'meso' | null
   if (compareMolecules(mol, mirrored(mol)).relation !== 'identical') return 'chiral';
   return chiral.some((l) => /[RS]$/.test(l.descriptor)) ? 'meso' : 'achiral';
 }
+
+/** Même molécule ? Deux dessins identiques trait pour trait le sont, même si un relief « ? » empêche de comparer. */
+export function sameMolecule(a: Molecule, b: Molecule): boolean {
+  if (a === b) return true;
+  // Les places des atomes comptent : ce sont elles qui disent Z ou E.
+  const plain = (m: Molecule) => JSON.stringify([m.atoms, m.bonds]);
+  if (plain(a) === plain(b)) return true;
+  if (formulaText(formulaOf(a)) !== formulaText(formulaOf(b))) return false;
+  try { return compareMolecules(a, b).relation === 'identical'; } catch { return false; }
+}

@@ -9,6 +9,7 @@ import { activeLabel, aim, cip, dark, full3d, hoverAtoms, mol, model, sameSite, 
 import { CentersPanel } from './Analysis';
 import { Controls3D } from './Controls3D';
 import { calm } from './Later';
+import { grabs } from '../gestures';
 import { tr, trMessage } from '../i18n';
 
 const RANKS = ['a', 'b', 'c', 'd'];
@@ -83,6 +84,7 @@ export function View3D() {
           const s = { kind: 'atom', id } as const;
           if (c.value.labels.some((l) => sameSite(siteOf(c.mol, l), s))) site.value = s;
         },
+        grabs,
       });
       status.value = 'ready';
     }).catch(() => { if (alive.current) status.value = 'failed'; });
@@ -92,6 +94,8 @@ export function View3D() {
     viewer.current?.dispose();
     viewer.current = null;
   }, []);
+
+  useEffect(() => { viewer.current?.reserve(full3d.value ? 50 : 0, full3d.value ? 54 : 0); }, [full3d.value]);
 
   const rough = useRef<Molecule | null>(null);
   /** Visée demandée avant que le modèle à jour ne soit prêt. */
@@ -158,7 +162,7 @@ export function View3D() {
   const many = open && cip.value.state === 'ok' && cip.value.value.undefinedSites.length > 1;
   return (
     <section class={`view3d${full3d.value ? ' full' : ''}`} aria-label={tr('Vue 3D')}>
-      <div class="stage" ref={host} data-behind={tr('derrière')} />
+      <div class="stage" ref={host} onContextMenu={(e) => e.preventDefault()} data-behind={tr('derrière')} />
       {status.value === 'failed' && (
         <p class="cover">{tr('La 3D ne démarre pas sur cet appareil. Vérifie que l’accélération graphique (WebGL) est activée.')}</p>
       )}

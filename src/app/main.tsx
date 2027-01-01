@@ -7,6 +7,7 @@ import { loadAhead } from './components/Later';
 import { watchPlaces } from './places';
 import { isNative, standalone } from './platform';
 import { notify, readyLang, space, start } from './state';
+import { washDrawings } from './wash';
 import './style.css';
 
 start();
@@ -14,6 +15,7 @@ await readyLang();
 let host = document.getElementById('root')!;
 render(<App />, host);
 watchPlaces();
+washDrawings(document.body);
 
 /** L'écran correspond-il à l'espace choisi ? Une erreur d'affichage, ou une extension qui modifie la page, peut les désaccorder. */
 const healthy = () => {

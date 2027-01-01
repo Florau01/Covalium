@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // © 2026 Florentin RAUTU — https://github.com/Florau01/Covalium — termes additionnels : MENTIONS.md
-import { remember } from '../spaces';
+import { extras, remember } from '../spaces';
 import { batch, computed, signal, useComputed } from '@preact/signals';
 import type { ComponentChildren } from 'preact';
 import { useRef } from 'preact/hooks';
@@ -12,12 +12,14 @@ import { findSymmetry, groupNamed } from '../../core/symmetry';
 import type { Decor, Viewer } from '../../view3d/viewer';
 import { colon, tr } from '../i18n';
 import { dark, space } from '../state';
-import { CrystalField, showField } from './CrystalField';
+import { CrystalField, fieldPicture, showField } from './CrystalField';
 import { Electrons } from './Electrons';
 import { Icon } from './Icon';
 import { Paths, roman } from './Paths';
 import { Phosphines } from './Phosphines';
 import { type Scene3D, Stage } from './Stage';
+import { Trail } from '../study';
+import { TrailBar } from './StudyBar';
 import { SubNav } from './SubNav';
 import { GroupName, pose, showStage, symmetryView, tableGroup } from './Symmetry';
 
@@ -45,6 +47,7 @@ const hull = signal(true);
 const composing = signal(false);
 const allStates = signal(false);
 const choose = (c: Composition) => batch(() => { composition.value = c; selected.value = 0; flipped.value = new Set(); reading.value = 'none'; mirror.value = false; });
+const compositionTrail = new Trail(composition, choose);
 /** Ouvre un complexe de ce métal : un exemple connu s'il y en a un, sinon des ligands simples dans sa géométrie habituelle. */
 export function openMetal(el: string): void {
   tab.value = 'structure';
@@ -214,6 +217,7 @@ function Structure() {
         </div>
         <div class="pane story" role="status">
           <p class="big-formula"><Formula c={c} /></p>
+          <TrailBar trail={compositionTrail} />
           {free.value > 0 ? <p class="muted">{free.value === 1 ? tr('Il reste un site à occuper.') : tr('Il reste {n} sites à occuper.', { n: free.value })}</p> : !me ? <p class="warn">{tr('Ces ligands ne peuvent pas occuper ce polyèdre ensemble.')}</p> : (
             <>
               <p class="muted">{metalOf(c.metal).el}({roman(metalOf(c.metal).charge)}){dElectrons(metalOf(c.metal).el, metalOf(c.metal).charge) !== null && <>, d<sup>{dElectrons(metalOf(c.metal).el, metalOf(c.metal).charge)}</sup></>}, {tr(SHAPE_NAMES[c.shape]).toLowerCase()}{electrons(c, metalOf(c.metal)) !== null && tr(', {n} électrons', { n: electrons(c, metalOf(c.metal))! })}. {all.length === 1 ? tr('Un seul stéréoisomère.') : `${tr('{n} stéréoisomères', { n: all.length })}${pairs ? `, ${pairs === 1 ? tr('dont une paire d’énantiomères') : tr('dont {p} paires d’énantiomères', { p: pairs })}` : ''}.`}</p>
@@ -240,7 +244,7 @@ function Structure() {
               )}
               <Folds s={s!} kinds={c.kinds} />
               <p class="chirality-line">{me.iso.chiral ? tr('Chiral.') : tr('Achiral.')} {point && <>{tr('Groupe ponctuel')}{colon()}<GroupName name={point} />{groupNamed(point) && <button class="link" onClick={() => batch(() => { tableGroup.value = point; symmetryView.value = 'tables'; space.value = 'symmetry'; })}>{tr('voir sa table')}</button>}</>}</p>
-              {fieldOf && <button class="link" onClick={() => batch(() => { showField(metalOf(c.metal).el, metalOf(c.metal).charge, fieldOf); tab.value = 'field'; })}>{tr('Voir ses orbitales d (champ cristallin)')}</button>}
+              {fieldOf && <button class="link" onClick={() => batch(() => { showField(metalOf(c.metal).el, metalOf(c.metal).charge, fieldOf, [...new Set(c.kinds)].map(ligandOf)); tab.value = 'field'; })}>{tr('Voir le champ de ces ligands')}</button>}
               <p class="muted small-note">{tr('Structure idéalisée : longueurs et angles usuels, sans calcul d’énergie. Les ligands à une dent comptent comme des points pour le groupe ponctuel.')}</p>
             </>
           )}
@@ -252,6 +256,7 @@ function Structure() {
 const VIEWS = [['structure', 'Structure 3D'], ['count', 'Décompte d’électrons'], ['paths', 'Étapes et cycles'], ['field', 'Champ cristallin'], ['tolman', 'Phosphines et CO']] as const;
 const tab = signal<(typeof VIEWS)[number][0]>('structure');
 remember('complexes', { get: () => tab.value, set: (v) => { tab.value = v as typeof tab.value; } });
+extras.complexes = { ready: () => tab.value === 'field', draw: (o) => (tab.value === 'field' ? fieldPicture(o) : null) };
 export function Complexes() {
   const v = tab.value;
   return (

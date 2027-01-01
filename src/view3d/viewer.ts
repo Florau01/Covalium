@@ -3,7 +3,7 @@
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   AmbientLight, BackSide, BufferAttribute, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
-  MeshBasicMaterial, MeshStandardMaterial, NeutralToneMapping, PerspectiveCamera, PMREMGenerator, Quaternion, Ray, Scene, SphereGeometry, type Texture, Vector3,
+  MeshBasicMaterial, MeshStandardMaterial, NeutralToneMapping, PerspectiveCamera, PMREMGenerator, Quaternion, Ray, Scene, SphereGeometry, type Texture, Vector2, Vector3,
   WebGLRenderer,
 } from 'three';
 import type { Model3D } from '../worker/protocol';
@@ -49,6 +49,8 @@ export interface Sight {
 export interface ViewerOptions {
   readonly onPick: (atom: number | null) => void;
   readonly onHover: (atom: number | null) => void;
+  /** Vrai pour un appui qui déplace la molécule au lieu de la tourner. */
+  readonly grabs: (e: PointerEvent) => boolean;
 }
 
 const UP = new Vector3(0, 1, 0);
@@ -161,12 +163,20 @@ export class Viewer {
   private distance = 20;
   private frame = 0;
   private gone = false;
-  private animation: { from: Quaternion; to: Quaternion; t0: number; /** Zoom au départ et à l'arrivée, quand il change aussi. */ near?: readonly [number, number] } | null = null;
+  private animation: { from: Quaternion; to: Quaternion; t0: number; /** Zoom au départ et à l'arrivée, quand il change aussi. */ near?: readonly [number, number]; /** Décalage de départ, ramené à zéro. */ shift?: { x: number; y: number } } | null = null;
   /** Orientation à l'ouverture, retrouvée par « Recentrer ». */
   private readonly home = new Quaternion();
   private readonly pointers = new Map<number, { x: number; y: number }>();
   private travelled = 0;
   private spread = 0;
+  /** Milieu des deux doigts. */
+  private middle = { x: 0, y: 0 };
+  /** Déplacement de l'image, en pixels ; la molécule garde sa forme et tourne toujours autour d'elle-même. */
+  private readonly shift = { x: 0, y: 0 };
+  /** Hauteur prise en haut et en bas par des boutons : la molécule se cadre entre les deux. */
+  private readonly edge = { top: 0, bottom: 0 };
+  /** Le geste en cours déplace au lieu de tourner. */
+  private dragging = false;
 
   constructor(private readonly host: HTMLElement, private readonly options: ViewerOptions) {
     this.renderer = this.engine.renderer;
@@ -224,6 +234,7 @@ export class Viewer {
     if (!model) return;
     this.radius = Math.max(2, ...model.atoms.map((a) => Math.hypot(a.x, a.y, a.z) + 0.9));
     this.animation = null;
+    this.shift.x = this.shift.y = 0;
     this.pivot.quaternion.copy(this.home.copy(bestView(model)));
     this.fit();
   }
@@ -250,10 +261,10 @@ export class Viewer {
     else { this.pivot.quaternion.copy(this.home.copy(to)); this.invalidate(); }
   }
 
-  /** Rend la vue de l'ouverture, zoom compris. La flèche de lecture R/S n'y a plus de sens : elle s'efface. */
+  /** Rend la vue de l'ouverture, zoom et position compris. La flèche de lecture R/S n'y a plus de sens : elle s'efface. */
   recentre(): void {
     this.forgetSight();
-    this.turnTo(this.home.clone(), [this.distance, this.whole()]);
+    this.turnTo(this.home.clone(), [this.distance, this.whole()], { ...this.shift });
   }
 
   /** Zoom des boutons : au-dessus de 1, on s'éloigne. */
@@ -351,9 +362,18 @@ export class Viewer {
     this.fit();
   }
 
+  /** Laisse la place des boutons posés sur la vue. */
+  reserve(top: number, bottom: number): void {
+    if (this.edge.top === top && this.edge.bottom === bottom) return;
+    Object.assign(this.edge, { top, bottom });
+    this.fit();
+  }
+
   /** Distance d'où l'on voit tout. */
   private whole(): number {
-    return (this.radius * 0.98) / Math.sin((this.camera.fov * Math.PI) / 360) / Math.min(1, this.camera.aspect);
+    const h = this.host.clientHeight || 1;
+    const free = Math.max(0.4, 1 - (this.edge.top + this.edge.bottom) / h);
+    return ((this.radius * 0.98) / Math.sin((this.camera.fov * Math.PI) / 360)) * Math.max(1 / free, 1 / this.camera.aspect);
   }
 
   fit(): void {
@@ -386,14 +406,15 @@ export class Viewer {
     this.clearSense();
   }
 
-  private turnTo(to: Quaternion, near?: readonly [number, number]): void {
+  private turnTo(to: Quaternion, near?: readonly [number, number], shift?: { x: number; y: number }): void {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.pivot.quaternion.copy(to);
       if (near) this.distance = near[1];
+      if (shift) this.shift.x = this.shift.y = 0;
       this.invalidate();
       return;
     }
-    this.animation = { from: this.pivot.quaternion.clone(), to, t0: performance.now(), ...(near ? { near } : {}) };
+    this.animation = { from: this.pivot.quaternion.clone(), to, t0: performance.now(), ...(near ? { near } : {}), ...(shift ? { shift } : {}) };
     this.invalidate();
   }
 
@@ -541,16 +562,33 @@ export class Viewer {
       const e = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
       this.pivot.quaternion.slerpQuaternions(this.animation.from, this.animation.to, Math.max(0, e));
       if (this.animation.near) this.distance = this.animation.near[0] + (this.animation.near[1] - this.animation.near[0]) * Math.max(0, e);
+      if (this.animation.shift) { this.shift.x = this.animation.shift.x * (1 - Math.max(0, e)); this.shift.y = this.animation.shift.y * (1 - Math.max(0, e)); }
       if (t >= 1) this.animation = null;
       else this.invalidate();
     }
     this.camera.position.z = this.distance;
     this.camera.updateMatrixWorld();
     this.pivot.updateMatrixWorld();
+    this.place();
     this.renderer.render(this.scene, this.camera);
     this.placeTags();
     this.drawSense();
   };
+
+  /** Décale l'image, en gardant toujours un morceau de la molécule dans le cadre. */
+  private place(): void {
+    const { shift, camera } = this;
+    const { clientWidth: w, clientHeight: h } = this.host;
+    if (camera.view?.enabled) camera.clearViewOffset();
+    const rise = (this.edge.top - this.edge.bottom) / 2;
+    if ((!shift.x && !shift.y && !rise) || !w || !h) return;
+    const scale = h / (2 * Math.tan((camera.fov * Math.PI) / 360) * this.distance);
+    const spots = this.visible.length ? this.visible.map((i) => ({ ...this.project(i), r: this.reach(i) * scale })) : [{ x: w / 2, y: h / 2, r: this.radius * 0.4 * scale }];
+    const margin = 14;
+    const seen = () => spots.some((p) => p.x + shift.x + p.r > margin && p.x + shift.x - p.r < w - margin && p.y + rise + shift.y + p.r > margin && p.y + rise + shift.y - p.r < h - margin);
+    for (let i = 0; i < 80 && (shift.x || shift.y) && !seen(); i++) { shift.x *= 0.95; shift.y *= 0.95; }
+    camera.setViewOffset(w, h, -shift.x, -shift.y - rise, w, h);
+  }
 
   private project(i: number): { x: number; y: number; z: number } {
     const v = this.position(i).applyMatrix4(this.pivot.matrixWorld);
@@ -653,6 +691,8 @@ export class Viewer {
   private resize(): void {
     const { clientWidth: w, clientHeight: h } = this.host;
     if (!w || !h) return;
+    const old = this.renderer.getSize(new Vector2()).y;
+    if (old) { this.shift.x *= h / old; this.shift.y *= h / old; }
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
@@ -666,7 +706,8 @@ export class Viewer {
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     this.travelled = 0;
     this.animation = null;
-    if (this.pointers.size === 2) this.spread = this.fingerSpread();
+    this.dragging = this.options.grabs(e);
+    if (this.pointers.size === 2) { this.spread = this.fingerSpread(); this.middle = this.fingerMiddle(); }
   };
 
   private fingerSpread(): number {
@@ -674,7 +715,16 @@ export class Viewer {
     return Math.hypot(a.x - b.x, a.y - b.y) || 1;
   }
 
+  /** Milieu des deux doigts, compté depuis la place ordinaire de la molécule. */
+  private fingerMiddle(): { x: number; y: number } {
+    const [a, b] = [...this.pointers.values()];
+    const box = this.host.getBoundingClientRect();
+    return { x: (a.x + b.x - 2 * box.left - box.width) / 2, y: (a.y + b.y - 2 * box.top - box.height - this.edge.top + this.edge.bottom) / 2 };
+  }
+
   private readonly moved = (e: PointerEvent): void => {
+    // Bouton relâché hors de la fenêtre, sans que la page l'ait su : le geste est fini, et la souris rendue aux autres boutons.
+    if (e.pointerType === 'mouse' && !e.buttons && this.pointers.delete(e.pointerId)) this.renderer.domElement.releasePointerCapture(e.pointerId);
     const p = this.pointers.get(e.pointerId);
     if (!p) {
       if (e.pointerType !== 'touch') this.options.onHover(this.pick(e));
@@ -685,9 +735,19 @@ export class Viewer {
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     this.travelled += Math.abs(dx) + Math.abs(dy);
     if (this.pointers.size === 2) {
-      const s = this.fingerSpread();
+      // Le point tenu entre les doigts reste entre les doigts : on déplace et on zoome d'un même geste.
+      const [s, m, before] = [this.fingerSpread(), this.fingerMiddle(), this.distance];
       this.zoom(this.spread / s);
-      this.spread = s;
+      const k = before / this.distance;
+      this.shift.x = m.x - (this.middle.x - this.shift.x) * k;
+      this.shift.y = m.y - (this.middle.y - this.shift.y) * k;
+      [this.spread, this.middle] = [s, m];
+      return;
+    }
+    if (this.dragging) {
+      this.shift.x += dx;
+      this.shift.y += dy;
+      this.invalidate();
       return;
     }
     if (this.travelled < 4) return;
@@ -701,7 +761,7 @@ export class Viewer {
   };
 
   private readonly up = (e: PointerEvent): void => {
-    if (this.pointers.delete(e.pointerId) && e.type === 'pointerup' && this.travelled < 4 && !this.pointers.size) {
+    if (this.pointers.delete(e.pointerId) && e.type === 'pointerup' && !this.dragging && this.travelled < 4 && !this.pointers.size) {
       this.options.onPick(this.pick(e));
     }
   };

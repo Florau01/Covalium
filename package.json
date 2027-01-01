@@ -1,7 +1,7 @@
 {
   "name": "covalium",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dessin moléculaire, 3D et stéréochimie : tout est calculé sur l'appareil",
   "author": "Florentin RAUTU",
   "homepage": "https://github.com/Florau01/Covalium",

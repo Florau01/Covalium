@@ -240,13 +240,51 @@ export function openTab(molecule: Molecule = EMPTY, name = UNNAMED, clean = fals
   }
 }
 
-export function closeTab(id: number): void {
+/**
+ * Ouvre un dessin fait par l'application : il porte un nom clair, et n'est pas « non enregistré » tant qu'on n'y touche pas.
+ * S'il est déjà ouvert, on y va au lieu d'en ouvrir un second.
+ */
+export function openOnce(molecule: Molecule, name: string): void {
+  const same = (c: Content) => c.name === name && !c.reagents.length && !c.bench.pieces.length && !c.mechanism.steps.length && JSON.stringify([c.mol.atoms, c.mol.bonds]) === JSON.stringify([molecule.atoms, molecule.bonds]);
+  const there = docs.value.find((d) => same(d.id === activeDoc.value ? live.value : contentOf(d)));
+  if (there) switchTab(there.id);
+  else openTab(molecule, name, true);
+  space.value = 'molecule';
+}
+
+/** Onglets fermés pendant cette séance, du plus ancien au plus récent ; un groupe fermé d'un coup revient d'un coup. */
+const closed = signal<readonly { readonly list: readonly { readonly doc: Doc; readonly at: number }[]; readonly active: number }[]>([]);
+export const canReopen = computed(() => closed.value.length > 0);
+
+export function closeTabs(ids: ReadonlySet<number>): void {
   store();
-  const i = docs.value.findIndex((d) => d.id === id);
-  const rest = docs.value.filter((d) => d.id !== id);
+  const active = activeDoc.value;
+  const gone = docs.value.flatMap((doc, at) => (ids.has(doc.id) && !isEmpty(contentOf(doc)) ? [{ doc, at }] : []));
+  if (gone.length) closed.value = [...closed.value.slice(-19), { list: gone, active }];
+  const i = docs.value.findIndex((d) => d.id === active);
+  const next = docs.value.slice(i).find((d) => !ids.has(d.id))?.id;
+  const rest = docs.value.filter((d) => !ids.has(d.id));
   if (!rest.length) rest.push(blank(nextDoc++));
   docs.value = rest;
-  if (id === activeDoc.value) show(rest[Math.min(i, rest.length - 1)]);
+  if (ids.has(active)) show(rest.find((d) => d.id === next) ?? rest[rest.length - 1]);
+}
+export const closeTab = (id: number): void => closeTabs(new Set([id]));
+
+/** Rouvre le dernier onglet fermé, ou le dernier groupe, à sa place et avec son historique. */
+export function reopenTabs(): void {
+  const last = closed.value.at(-1);
+  if (!last) return;
+  store();
+  // La feuille vierge laissée par « Fermer tout » s'efface.
+  const list = docs.value.filter((d) => docs.value.length > 1 || !isEmpty(contentOf(d)) || d.past.length);
+  const room = MAX_TABS - list.length;
+  if (room <= 0) return notify(`${MAX_TABS} onglets au maximum : ferme-en un d’abord`, 'error');
+  const back = last.list.slice(0, room);
+  for (const { doc, at } of back) list.splice(Math.min(at, list.length), 0, doc);
+  const rest = last.list.slice(room);
+  closed.value = [...closed.value.slice(0, -1), ...(rest.length ? [{ list: rest, active: last.active }] : [])];
+  docs.value = list;
+  show(back.find((x) => x.doc.id === last.active)?.doc ?? back[0].doc);
 }
 
 // ---------------------------------------------------------------- vue
@@ -309,10 +347,11 @@ export interface Settings {
   finger: boolean;
   /** Forme de la sélection : rectangle à la souris et lasso au stylet ou au doigt, sauf choix contraire. */
   select: 'auto' | 'box' | 'lasso';
-  /** Deux doigts sur un pavé tactile, ou molette : reconnaître l'appareil, toujours déplacer, toujours zoomer. */
-  scroll: 'auto' | 'pan' | 'zoom';
+  /** Molette d'une souris, puis deux doigts sur un pavé tactile. Avec Ctrl, les deux zooment. */
+  wheel: 'zoom' | 'pan';
+  pad: 'pan' | 'zoom';
 }
-const DEFAULTS: Settings = { theme: 'auto', lang: 'fr', color: true, terminal: false, tags: true, stereo: true, hydrogens3d: true, style3d: 'balls', energy: true, pairs: true, points: false, overlap: true, finger: false, select: 'auto', scroll: 'auto' };
+const DEFAULTS: Settings = { theme: 'auto', lang: 'fr', color: true, terminal: false, tags: true, stereo: true, hydrogens3d: true, style3d: 'balls', energy: true, pairs: true, points: false, overlap: true, finger: false, select: 'auto', wheel: 'zoom', pad: 'pan' };
 
 function loadSettings(): Settings {
   const raw = (read('reglages') ?? {}) as Record<string, unknown>;
@@ -332,7 +371,9 @@ function loadSettings(): Settings {
     overlap: bool(raw.overlap, DEFAULTS.overlap),
     finger: bool(raw.finger, DEFAULTS.finger),
     select: one(raw.select, ['auto', 'box', 'lasso'], DEFAULTS.select),
-    scroll: one(raw.scroll, ['auto', 'pan', 'zoom'], DEFAULTS.scroll),
+    wheel: one(raw.wheel, ['zoom', 'pan'], DEFAULTS.wheel),
+    // Jusqu'à la 1.0.0, un seul réglage, `scroll`, parlait du pavé tactile.
+    pad: one(raw.pad ?? raw.scroll, ['pan', 'zoom'], DEFAULTS.pad),
     style3d: one(raw.style3d, ['balls', 'sticks', 'space'], DEFAULTS.style3d),
   };
 }
@@ -464,12 +505,20 @@ const runSmiles = latest(async (m) => {
   if (m === mol.peek()) smiles.value = s;
 }, 0);
 
-export const notice = signal<{ text: string; kind: 'info' | 'error' } | null>(null);
+/** `undo` : ce que fait le bouton « Annuler » du message. */
+export const notice = signal<{ text: string; kind: 'info' | 'error'; undo?: () => void } | null>(null);
 let noticeTimer: ReturnType<typeof setTimeout> | undefined;
 export function notify(text: string, kind: 'info' | 'error' = 'info'): void {
   notice.value = { text, kind };
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(() => (notice.value = null), kind === 'error' ? 7000 : 3000);
+}
+/** Dit ce qui vient d'être fait, avec de quoi l'annuler pendant quelques secondes. */
+export function notifyUndo(text: string, undo: () => void): void {
+  notify(text);
+  notice.value = { text, kind: 'info', undo: () => { notice.value = null; undo(); } };
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => (notice.value = null), 8000);
 }
 
 // ---------------------------------------------------------------- stéréochimie
@@ -534,13 +583,19 @@ export function defineSite(focus: number): void {
 /** Donne un relief à un axe : le premier substituant de sa seconde extrémité passe vers l'avant. */
 export function defineAxis(bond: number, foci: readonly [number, number], stereo: 'up' | 'down' = 'up'): void {
   const m = mol.value;
+  const next = withAxis(m, bond, foci, stereo);
+  if (next === m) return;
+  site.value = { kind: 'bond', id: m.bonds[bond].id };
+  commit(next);
+}
+/** La même molécule, avec cet axe en relief. */
+export function withAxis(m: Molecule, bond: number, foci: readonly [number, number], stereo: 'up' | 'down' = 'up'): Molecule {
   const g = graphOf(m);
   const [, end] = foci;
   const n = g.neighbors[end].find((x) => m.bonds[x.bond].order === 1 && x.bond !== bond) ?? g.neighbors[end].find((x) => x.bond !== bond);
-  if (!n) return;
-  site.value = { kind: 'bond', id: m.bonds[bond].id };
+  if (!n) return m;
   const order = m.bonds[n.bond].order;
-  commit(updateBond(m, m.bonds[n.bond].id, { order, stereo, a: m.atoms[end].id, b: m.atoms[n.atom].id }));
+  return updateBond(m, m.bonds[n.bond].id, { order, stereo, a: m.atoms[end].id, b: m.atoms[n.atom].id });
 }
 
 // ---------------------------------------------------------------- bibliothèque

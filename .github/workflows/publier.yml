@@ -1,0 +1,82 @@
+# Publie une version : les fichiers mêmes qui ont été fabriqués et essayés par versions.yml, sans les refaire.
+# À lancer à la main, sur main, avec le numéro de la fabrication. Un seul essai en échec, et rien n'est publié.
+name: Publier
+on:
+  workflow_dispatch:
+    inputs:
+      fabrication: { description: 'Numéro de la fabrication « Versions » à publier', required: true }
+permissions: {}
+concurrency:
+  group: publier
+  cancel-in-progress: false
+env:
+  GH_TOKEN: '${{ github.token }}'
+  GH_REPO: '${{ github.repository }}'
+  FABRICATION: '${{ inputs.fabrication }}'
+  # Certificat de l'APK de la 1.0.0 (une donnée publique, lisible dans l'APK). Une autre clé empêcherait la mise à jour.
+  CERTIFICAT: 1a685d56c8ebe5518efab99b6ad18fb833b55310b91a1e1fa483f8675434b915
+jobs:
+  publier:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: { contents: write, actions: read }
+    steps:
+      - name: Tous les essais ont réussi, sur ce code exactement
+        run: |
+          stop() { echo "::error::$1"; exit 1; }
+          [[ "$FABRICATION" =~ ^[0-9]+$ ]] || stop 'Numéro de fabrication incorrect.'
+          f="$(gh api "repos/$GH_REPO/actions/runs/$FABRICATION" --jq '[.path, .head_sha, .conclusion] | join(" ")')"
+          [ "$f" = ".github/workflows/versions.yml $GITHUB_SHA success" ] || stop "Fabrication refusée : $f"
+          t="$(gh api "repos/$GH_REPO/actions/runs/$FABRICATION/jobs?per_page=100" --jq '.jobs[] | "\(.name)=\(.conclusion)"')"; echo "$t"
+          ! grep -qv '=success$' <<< "$t" || stop 'Un essai manque ou a échoué.'
+          for j in dependances web 'linux (x64' 'linux (arm64' arch 'flatpak (x64' 'flatpak (arm64' windows mac android android-essai; do grep -q "^$j[=,]" <<< "$t" || stop "Essai absent : $j"; done
+          # Chromium, Firefox et WebKit : le dernier passage complet sur ce code. Un passage limité à quelques essais ne compte pas.
+          v=''
+          for r in $(gh api "repos/$GH_REPO/actions/workflows/verifier.yml/runs?head_sha=$GITHUB_SHA&status=completed&per_page=30" --jq '.workflow_runs[] | select(.conclusion != "cancelled") | .id'); do
+            b="$(gh api "repos/$GH_REPO/actions/runs/$r/jobs?per_page=100" --jq '.jobs[] | "\(.name)=\(.conclusion)"' | grep -E '^(calculs|interface \((chromium|firefox|webkit), [123]/3\))=' || true)"
+            [ "$(grep -c . <<< "$b")" = 10 ] || continue
+            grep -v '=success$' <<< "$b" || v=ok
+            break
+          done
+          [ "$v" = ok ] || stop 'Essais des navigateurs absents, incomplets ou en échec.'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { path: tout, run-id: '${{ inputs.fabrication }}', github-token: '${{ github.token }}' }
+      - name: Range les fichiers
+        run: |
+          stop() { echo "::error::$1"; exit 1; }
+          mkdir fichiers
+          for d in web linux-x64 linux-arm64 arch flatpak-x64 flatpak-arm64 windows mac android; do find "tout/$d" -type f -exec cp -v {} fichiers/ \;; done
+          n=$(ls fichiers | wc -l); [ "$n" = 14 ] || stop "$n fichiers au lieu de 14."
+          v=$(ls fichiers | sed -n 's/^Covalium_\([0-9.]*\)_web\.zip$/\1/p'); [ -n "$v" ] || stop 'Numéro de version illisible.'
+          ! ls fichiers | grep -vF -e "_${v}_" -e "-${v}-" || stop 'Un fichier porte un autre numéro.'
+          # Une version publiée ne change plus jamais.
+          ! gh api "repos/$GH_REPO/git/ref/tags/v$v" > /dev/null 2>&1 || stop "La version $v existe déjà."
+          outils=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$outils/apksigner" verify --print-certs "fichiers/Covalium_${v}_android.apk" | tee cle.txt
+          [ "$(sed -n 's/.*certificate SHA-256 digest: //p' cle.txt | sort -u)" = "$CERTIFICAT" ] || stop 'L’APK n’a pas la clé de la 1.0.0.'
+          (cd fichiers && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - name: Publie
+        run: |
+          v=$VERSION
+          # Liste courte de ce qui change, si elle a été écrite pour cette version.
+          changes="$(gh api "repos/$GH_REPO/contents/docs/versions/$v.md?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' 2>/dev/null || true)"
+          notes="$(cat <<FIN
+          ${changes}
+
+          Quel fichier prendre, et comment passer les avertissements de Windows et de macOS : [README](https://github.com/$GH_REPO#quel-fichier-prendre-), [INSTALLER.md](https://github.com/$GH_REPO/blob/main/INSTALLER.md).
+          Which file to take, and how to get past the Windows and macOS warnings: [README](https://github.com/$GH_REPO/blob/main/README.en.md#which-file-should-i-take).
+
+          - Windows : \`Covalium_${v}_x64-setup.exe\`
+          - Mac : \`Covalium_${v}_universal.dmg\`
+          - Android : \`Covalium_${v}_android.apk\`
+          - Ubuntu, Debian, Pop!_OS : \`Covalium_${v}_amd64.deb\`
+          - Fedora : \`Covalium-${v}-1.x86_64.rpm\`
+          - Arch, Omarchy : \`covalium-${v}-1-x86_64.pkg.tar.zst\`
+          - Autre Linux / other Linux : Flatpak, AppImage
+
+          Fabriqué depuis le code / built from $GITHUB_SHA. GNU GPL v3, © 2026 Florentin RAUTU.
+          FIN
+          )"
+          gh release create "v$v" --target "$GITHUB_SHA" --title "Covalium $v" --notes "$notes" fichiers/*

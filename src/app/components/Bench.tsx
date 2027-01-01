@@ -14,7 +14,7 @@ import { colon, english, known, lang, loadEnglish, percent, semicolon, tr } from
 import { inPolygon } from '../../draw/geometry';
 import { bench, dark, notify, picked, reagents, settings, tab } from '../state';
 import { Contacts, eraserEnd } from '../contacts';
-import { boxSelection, readScroll } from '../gestures';
+import { boxSelection, grabs, readScroll } from '../gestures';
 import { extras } from '../spaces';
 import { Icon } from './Icon';
 import { WideSheet } from './WideSheet';
@@ -264,7 +264,7 @@ function BenchCanvas() {
     if (contacts.size > 2) return;
     const s = bench.value.value;
     const hit = document.elementsFromPoint(e.clientX, e.clientY).map((x) => x.closest<SVGElement>('[data-item], [data-aim]')).find((x) => x);
-    if (e.button === 1 || held.current || hand.value) { gesture.current = { kind: 'pan', at: p }; return; }
+    if (grabs(e) || held.current || hand.value) { gesture.current = { kind: 'pan', at: p }; return; }
     if (eraserEnd(e)) { if (hit?.dataset.item) { picked.value = new Set([Number(hit.dataset.item)]); erase(); } return; }
     if (e.button !== 0) return;
     if (hit?.dataset.aim) { gesture.current = { kind: 'aim', note: Number(hit.dataset.aim), base: s }; return; }
@@ -499,6 +499,7 @@ function PieceForm({ p }: { p: Piece }) {
         <>
           <Slider label={kd.phases ? 'Niveau total' : 'Niveau de liquide'} min={0} max={1} step={0.01} value={p.level} onValue={(v) => set(p, { level: v }, 'niveau')} />
           {p.level > 0 && <Colors label={kd.phases ? 'Couleur de la phase du haut' : 'Couleur du liquide'} value={p.tint} onPick={(t) => set(p, { tint: t })} />}
+          {p.level > 0 && !kd.phases && <Slider label="Intensité de la couleur" min={0} max={1} step={0.05} value={p.strength} onValue={(v) => set(p, { strength: v }, 'intensité')} />}
         </>
       )}
       {kd.phases && p.level > 0 && (
@@ -516,7 +517,7 @@ function PieceForm({ p }: { p: Piece }) {
       )}
       {kd.size && <Slider label={kd.size.label} min={kd.size.min} max={kd.size.max} step={1} value={p.size} onValue={(v) => resize(p, v)} />}
       {kd.text && <label class="field"><span>{tr(kd.text.label)}</span><input type="text" value={p.text} maxLength={200} spellcheck={false} onInput={(e) => set(p, { text: clean(e.currentTarget.value, 200) }, 'texte')} /></label>}
-      {flows && <label class="switch"><input type="checkbox" role="switch" checked={p.flow} onChange={(e) => set(p, { flow: e.currentTarget.checked })} />{tr(flows === 'water' || flows === 'thermostat' ? 'Circulation de l’eau' : flows === 'vacuum' ? 'Vers le vide' : 'Mise à l’air')}</label>}
+      {flows && <label class="switch"><input type="checkbox" role="switch" checked={p.flow} onChange={(e) => set(p, { flow: e.currentTarget.checked })} />{tr(flows === 'water' || flows === 'thermostat' ? 'Circulation de l’eau' : flows === 'vacuum' ? 'Vers le vide' : flows === 'supply' ? 'Arrivée du gaz' : 'Mise à l’air')}</label>}
       {flows === 'water' && p.flow && <p class="muted">{tr('L’eau entre par le bas du réfrigérant, pour que le manchon reste plein.')}</p>}
       <button class="secondary" onClick={() => write()}><Icon name="type" size={17} />{tr('Ajouter une légende')}</button>
     </div>

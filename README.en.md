@@ -32,7 +32,7 @@ A complete chemistry workshop, free and without ads: draw molecules, see them in
 - **Mechanisms**: curly arrows checked electron by electron, 159 examples.
 - **Elements**: 118 full sheets, isotopes, crystals in 3D, table to export as PDF.
 - **Reagents**: amounts, yield, dilutions, calibration, kinetics, electrochemistry.
-- **Apparatus**: more than 140 pieces that snap together, 36 ready-made setups.
+- **Apparatus**: more than 140 pieces that snap together, 37 ready-made setups.
 
 Everything exists in French and English, in light or dark theme, on computers, tablets and phones.
 
@@ -42,13 +42,13 @@ The files are on the [**Releases**](https://github.com/Florau01/Covalium/release
 
 | Device | File |
 |---|---|
-| Windows 10 and 11 | `Covalium_1.0.0_x64-setup.exe` |
-| Mac, Apple Silicon or Intel (macOS 12 or later) | `Covalium_1.0.0_universal.dmg` |
-| Android 7 or later | `Covalium_1.0.0_android.apk` |
-| Ubuntu, Debian, Pop!_OS, Mint | `Covalium_1.0.0_amd64.deb` |
-| Fedora, openSUSE | `Covalium-1.0.0-1.x86_64.rpm` |
-| Arch, Omarchy, EndeavourOS | `covalium-1.0.0-1-x86_64.pkg.tar.zst` |
-| Other Linux | `Covalium_1.0.0_x86_64.flatpak` or `Covalium_1.0.0_amd64.AppImage` |
+| Windows 10 and 11 | `Covalium_1.0.1_x64-setup.exe` |
+| Mac, Apple Silicon or Intel (macOS 12 or later) | `Covalium_1.0.1_universal.dmg` |
+| Android 7 or later | `Covalium_1.0.1_android.apk` |
+| Ubuntu, Debian, Pop!_OS, Mint | `Covalium_1.0.1_amd64.deb` |
+| Fedora, openSUSE | `Covalium-1.0.1-1.x86_64.rpm` |
+| Arch, Omarchy, EndeavourOS | `covalium-1.0.1-1-x86_64.pkg.tar.zst` |
+| Other Linux | `Covalium_1.0.1_x86_64.flatpak` or `Covalium_1.0.1_amd64.AppImage` |
 | iPhone, iPad, or nothing to install | the web version, once it is online |
 
 On an ARM Linux computer, take the `arm64` or `aarch64` file. More details in [INSTALLER.md](INSTALLER.md#english).

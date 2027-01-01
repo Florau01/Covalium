@@ -126,7 +126,7 @@ describe('montages de départ', () => {
   });
   it('distillation : le réservoir du thermomètre est au niveau de la tubulure latérale', () => {
     const stills = PRESETS.filter((p) => /istillation/.test(p.name));
-    expect(stills).toHaveLength(5);
+    expect(stills).toHaveLength(6);
     for (const p of stills) {
       const s = p.build((t) => t);
       const th = s.pieces.find((p) => p.kind === 'thermometer')!; const head = s.pieces.find((p) => p.kind === 'head')!;
@@ -148,7 +148,7 @@ describe('montages de départ', () => {
       const s = p.build((t) => t);
       if (!s.pieces.some((x) => ['mantle', 'stirrer'].includes(x.kind)) || !s.pieces.some((x) => x.kind.startsWith('flask'))) continue;
       const busy = new Set(links(s).flatMap((l) => [`${l.a.piece}:${l.a.index}`, `${l.b.piece}:${l.b.index}`]));
-      const open = s.pieces.some((x) => x.kind === 'bend' || x.kind === 'guard' || x.kind === 'balloon' || portsOf(x).some((q) => q.fit === 'cone' && !q.male && !busy.has(`${x.id}:${q.index}`)));
+      const open = s.pieces.some((x) => x.kind === 'bend' || (x.kind === 'cow' && s.pieces.some((y) => y.kind === 'vacuumPump')) || x.kind === 'guard' || x.kind === 'balloon' || portsOf(x).some((q) => q.fit === 'cone' && !q.male && !busy.has(`${x.id}:${q.index}`)));
       expect(open, p.name).toBe(true);
     }
   });

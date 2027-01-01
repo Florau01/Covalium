@@ -131,7 +131,7 @@ describe('n° 8 : tout groupe du cyclohexane est accepté', () => {
 
 it('n° 17 : la distillation sous vide a de quoi éviter les à-coups, un piège et un manomètre', () => {
   const list = PRESETS.filter((p) => p.name.startsWith('Distillation sous pression réduite'));
-  expect(list).toHaveLength(2);
+  expect(list).toHaveLength(3);
   for (const p of list) {
     const s = p.build((t) => t);
     const has = (k: string) => s.pieces.some((x) => x.kind === k);

@@ -29,20 +29,39 @@ function flask(r: number, necks: readonly number[], o: Look3): Built {
   });
 }
 
-/** Réfrigérant : tube intérieur (droit ou à boules) dans son manchon à eau. */
-function condenser(inner: readonly Pt[], length: number, half: number): Built {
+/** Ballon tricol à cols verticaux : les cols de côté sont décalés de `gap`, sans pencher. */
+function parallel(r: number, gap: number, o: Look3): Built {
+  const [top, low] = [-(r + 36), -(r + 26)];
+  const on = (x: number) => -Math.sqrt(r * r - x * x);
+  const neck = (x: number, y: number) => [pt(x - W, on(x - W)), pt(x - W, y + J), pt(x - F, y), pt(x + F, y), pt(x + W, y + J), pt(x + W, on(x + W))];
+  const deg = (x: number) => Math.atan2(on(x), x) / RAD;
+  const ring = [
+    ...neck(-gap, low), ...arc(0, 0, r, deg(-gap + W), deg(-W)), ...neck(0, top), ...arc(0, 0, r, deg(W), deg(gap - W)), ...neck(gap, low),
+    ...arc(0, 0, r, deg(gap + W), 360 + deg(-gap - W)),
+  ];
+  const rims = [[0, top], [gap, low], [-gap, low]] as const;
+  return built({
+    shapes: [shape('glass', ring, true)], over: [...inside(o.inside, r - 2), ...rims.map(([x, y]) => line('thin', x - W, y + J, x + W, y + J))], cavity: ring,
+    ports: [...rims.map(([x, y], i) => female(['centre', 'droite', 'gauche'][i], x, y)), port('fond', 'round', true, 0, r, 90), port('col', 'grip', false, 0, -r - 7, 180)],
+  });
+}
+
+/** Réfrigérant : tube intérieur (droit ou à boules) dans son manchon à eau, embouts opposés ou du même côté. */
+function condenser(inner: readonly Pt[], length: number, half: number, upper: 1 | -1 = -1): Built {
   const [top, bottom] = [36, length - 22];
   return built({
     shapes: [
-      ...nozzle(half, bottom - 13, 1), ...nozzle(-half, top + 13, -1),
+      ...nozzle(half, bottom - 13, 1), ...nozzle(upper * half, top + 13, upper),
       shape('glass', outline([pt(W, top), pt(half, top + 5), pt(half, bottom - 5), pt(W, bottom)]), true),
       ...revolve('glass', [pt(F, 0), pt(W, J), pt(W, top - 2), ...inner, pt(W, bottom + 2), pt(W, length)], true),
     ],
     over: [line('thin', -W, J, W, J), line('edge', -F, 0, F, 0), coneM(0, length)],
     ports: [female('haut', 0, 0), male('bas', 0, length), port('milieu', 'grip', false, 0, (top + bottom) / 2, 180)],
-    nozzles: [{ x: half + 13, y: bottom - 13, along: bottom, dir: 0, flow: 'water' }, { x: -half - 13, y: top + 13, along: top, dir: 180, flow: 'water' }],
+    nozzles: [{ x: half + 13, y: bottom - 13, along: bottom, dir: 0, flow: 'water' }, { x: upper * (half + 13), y: top + 13, along: top, dir: upper < 0 ? 180 : 0, flow: 'water' }],
   });
 }
+
+const bulbs = Array.from({ length: 5 }, (_, i) => arc(5, 52 + i * 21, 9, -76, 76)).flat().map((p) => pt(Math.min(p.x, 14), p.y));
 
 /** Pente du bras de distillation, en degrés sous l'horizontale. */
 const SLOPE = 20;
@@ -63,6 +82,7 @@ export const KINDS = {
   flask1: { name: 'Ballon', category: 'vessels', layer: 2, level: 0.45, holds: true, build: (o) => flask(36, [0], o) },
   flask2: { name: 'Ballon bicol', category: 'vessels', layer: 2, level: 0.45, holds: true, build: (o) => flask(38, [0, 42], o) },
   flask3: { name: 'Ballon tricol', category: 'vessels', layer: 2, level: 0.45, holds: true, build: (o) => flask(40, [-48, 0, 48], o) },
+  flask3p: { name: 'Ballon tricol à cols parallèles', category: 'vessels', layer: 2, level: 0.45, holds: true, build: (o) => parallel(44, 34, o) },
   erlenmeyer: {
     name: 'Erlenmeyer', category: 'vessels', layer: 2, level: 0.35, holds: true,
     build: (o) => vessel(erlenmeyer, o, 91, { ports: [port('col', 'open', false, 0, 0, -90), port('pince', 'grip', false, 0, 14, 180)] }),
@@ -90,8 +110,9 @@ export const KINDS = {
   liebig: { name: 'Réfrigérant droit', category: 'columns', layer: 2, build: () => condenser([], 176, 14) },
   allihn: {
     name: 'Réfrigérant à boules', category: 'columns', layer: 2,
-    build: () => condenser(Array.from({ length: 5 }, (_, i) => arc(5, 52 + i * 21, 9, -76, 76)).flat().map((p) => pt(Math.min(p.x, 14), p.y)), 188, 20),
+    build: () => condenser(bulbs, 188, 20),
   },
+  allihnSide: { name: 'Réfrigérant à boules, embouts du même côté', category: 'columns', layer: 2, build: () => condenser(bulbs, 188, 20, 1) },
   vigreux: {
     name: 'Colonne de Vigreux', category: 'columns', layer: 2,
     build: () => {
@@ -150,6 +171,29 @@ export const KINDS = {
         over: [shape('thin', [at(26, W), at(26, -W)]), line('thin', 14, 11.8, 14, 20.2), line('thin', 18, 11.8, 18, 20.2), coneM(0, 46)],
         ports: [female('entrée', rim.x, rim.y, 180 + SLOPE), male('sortie', 0, 46)],
         nozzles: [{ x: 22, y: 16, along: 16, dir: 0, flow: 'gas' }],
+      });
+    },
+  },
+  cow: {
+    name: 'Allonge à trois ballons', category: 'adapters', layer: 2,
+    // Trois sorties écartées de 40° : la tourner autour du réfrigérant change de ballon sans casser le vide.
+    build: () => {
+      const back = turn(pt(-1, 0), SLOPE); const n = turn(pt(0, 1), SLOPE);
+      const at = (s: number, w: number) => pt(back.x * s + n.x * w, back.y * s + n.y * w);
+      const [L, R] = [44, 17]; const lean = [40, 0, -40]; const half = Math.asin(W / R) / RAD; const root = Math.sqrt(R * R - W * W);
+      const out = (t: number, side: number, along: number) => turn(pt(side, along), t);
+      const rim = at(46, 0);
+      const ring = [
+        at(46, F), at(26, W), at(root, W), ...arc(0, 0, R, 180 + SLOPE - half, 130 + half),
+        // Entre deux sorties voisines, les parois se rejoignent.
+        ...lean.flatMap((t) => [out(t, -W, L), out(t, W, L), ...(t > -40 ? [turn(pt(0, W / Math.sin(20 * RAD)), t - 20)] : [])]),
+        ...arc(0, 0, R, 50 - half, SLOPE - 180 + half), at(root, -W), at(26, -W), at(46, -F),
+      ];
+      const ends = lean.map((t) => ({ t, ...out(t, 0, L) }));
+      return built({
+        shapes: [...nozzle(R - 1, -4, 1), shape('glass', ring, true)], over: [shape('thin', [at(26, W), at(26, -W)]), ...ends.map((e) => coneM(e.x, e.y, 90 + e.t))],
+        ports: [female('entrée', rim.x, rim.y, 180 + SLOPE), ...ends.map((e, i) => male(`sortie ${i + 1}`, e.x, e.y, 90 + e.t)), port('pince', 'grip', false, at(20, 0).x, at(20, 0).y, 180), ...ends.map((e, i) => port(`clip ${i + 1}`, 'grip', false, e.x, e.y, 180))],
+        nozzles: [{ x: R + 12, y: -4, along: -4, dir: 0, flow: 'vacuum' }],
       });
     },
   },

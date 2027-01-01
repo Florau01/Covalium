@@ -14,13 +14,14 @@ import { aldolProduct, readRing, ringMolecule, treeOf } from '../../draw/chair';
 import type { Viewer } from '../../view3d/viewer';
 import type { Model3D } from '../../worker/protocol';
 import { num, percent, tr } from '../i18n';
-import { chairRing, mol, notify, openTab, space, symbols } from '../state';
+import { chairRing, mol, notify, openOnce, symbols } from '../state';
 import { halfWidth } from '../label';
 import { Icon } from './Icon';
 import { MiniMol } from './MiniMol';
 import { SourceLink } from './SubNav';
 import { Chem, sig } from './Reagents';
 import { Stage, type Scene3D } from './Stage';
+import { TrailBar } from './StudyBar';
 
 const VIEWS = [['chair', 'Chaises'], ['e2', 'E2'], ['sn2', 'SN2'], ['epoxide', 'Époxyde'], ['aldol', 'Aldol, Zimmerman-Traxler']] as const;
 export const chairView = signal<(typeof VIEWS)[number][0]>('chair');
@@ -250,6 +251,9 @@ export function CyclohexaneSpace() {
   );
 }
 
+/** Annuler reprend le groupe précédent ; remettre à zéro enlève tous les groupes. */
+const ringTrail = { back: () => chairRing.undo(), reset: () => chairRing.commit([]), moved: computed(() => chairRing.value.value.length > 0 || chairRing.canUndo.value), still: computed(() => !chairRing.canUndo.value) };
+
 function Palette({ v }: { v: 'chair' | 'e2' | 'sn2' | 'epoxide' }) {
   const keys = (Object.keys(GROUPS) as GroupKey[]).filter((k) => v !== 'epoxide' || !groupOf(k).leaving);
   const chip = (k: GroupKey) => <button key={k} class="chip" aria-pressed={brush.value === k} title={tr(groupOf(k).name)} onClick={() => (brush.value = k)}><Chem text={groupOf(k).label} /></button>;
@@ -261,7 +265,7 @@ function Palette({ v }: { v: 'chair' | 'e2' | 'sn2' | 'epoxide' }) {
         <button class="chip" aria-pressed={brush.value === null} title={tr('Remettre un hydrogène')} aria-label={tr('Remettre un hydrogène')} onClick={() => (brush.value = null)}><Icon name="eraser" size={17} /></button>
       </div>
       <details class="more-groups"><summary>{tr('Plus de groupes')}</summary><div class="chips" role="group" aria-label={tr('Plus de groupes')}>{keys.filter((k) => groupOf(k).rare).map(chip)}</div></details>
-      {ring.value.length > 0 && <button class="link" onClick={() => chairRing.commit([])}>{tr('Tout remettre à zéro')}</button>}
+      <TrailBar trail={ringTrail} />
       <h2>{tr('Exemples')}</h2>
       <ul class="families">{EXAMPLES[v].map(([n, s]) => <li key={n}><button onClick={() => { if (v === 'epoxide') epoxideFace.value = 'up'; load(make(s)); }}>{tr(n)}</button></li>)}</ul>
       {v !== 'epoxide' && mol.value.atoms.length > 0 && <button class="secondary" onClick={fromDrawing}><Icon name="hexagon" size={16} />{tr('Prendre la molécule dessinée')}</button>}
@@ -395,7 +399,7 @@ function Product({ title, m, name }: { title: string; m: Molecule; name?: string
     <div class="product-card">
       <h3>{title}</h3>
       <MiniMol molecule={m} label={title} labels={assignCip(m).labels} />
-      <button class="secondary" onClick={() => { openTab(m, name ?? title); space.value = 'molecule'; }}><Icon name="hexagon" size={16} />{tr('Ouvrir dans Molécule')}</button>
+      <button class="secondary" onClick={() => openOnce(m, name ?? title)}><Icon name="hexagon" size={16} />{tr('Ouvrir dans Molécule')}</button>
     </div>
   );
 }

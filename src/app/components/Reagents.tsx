@@ -3,16 +3,17 @@
 import { remember } from '../spaces';
 import { signal, useComputed, useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
-import { search, type Card } from '../../core/library';
+import { type Card, hydrate, search, typedFormulas } from '../../core/library';
 import { formulaOf, formulaText, graphOf } from '../../core/molecule';
 import { parseFormula, usualFormula } from '../../core/formula';
 import { balance, imbalance, type Line, MAX_ROWS, newReagent, type Reagent, report, type Role } from '../../core/stoichiometry';
 import { lang, percent, tr } from '../i18n';
 import { saveFile } from '../platform';
 import { known, library, loadLibrary, mol, notify, reagents, symbols, title } from '../state';
+import { Chem } from './Chem';
 import { Icon } from './Icon';
 import { Calibration, Electrochemistry, Kinetics, Solutions } from './Lab';
-import { cardName } from './Library';
+import { cardName, Typed } from './Library';
 import { SubNav } from './SubNav';
 
 /** Nombre à quatre chiffres significatifs, sans zéros inutiles. */
@@ -48,16 +49,7 @@ export function NumberField({ label, unit, value, given, onValue, digits = 4, di
   );
 }
 
-export const Chem = ({ text }: { text: string }) => {
-  // « CH2… » : premier atome d'un groupe qui se referme en cycle.
-  if (text.endsWith('…')) return <><Chem text={text.slice(0, -1)} />…</>;
-  const c = parseFormula(text);
-  if (!c) return <>{text}</>;
-  // Les indices suivent un élément ou une parenthèse ; un nombre en tête (·5H₂O) reste sur la ligne.
-  const m = /(?:\^(\d*[+-])|([+-]+))$/.exec(text.replace(/−/g, '-'));
-  const body = m ? text.slice(0, m.index) : text;
-  return <>{body.split(/(?<=[A-Za-z)\]])(\d+)/).map((p, i) => (i % 2 ? <sub key={i}>{p}</sub> : p.replace('*', '·')))}{m && <sup>{(m[1] ?? m[2]).replace('-', '−')}</sup>}</>;
-};
+export { Chem };
 
 const patch = (id: number, p: Partial<Reagent>, key = '') => reagents.commit(reagents.value.value.map((r) => (r.id === id ? { ...r, ...p } : r)), key && `${id}:${key}`);
 const nextId = () => Math.max(0, ...reagents.value.value.map((r) => r.id)) + 1;
@@ -83,8 +75,17 @@ function AddRow({ role, label }: { role: Role; label: string }) {
   const at = useSignal(0);
   const list = useComputed(() => (q.value.trim() ? search(library.value, q.value, 7) : []));
   const close = () => { q.value = ''; at.value = 0; };
-  const pick = (c: Card) => { add(role, fromCard(c)); close(); };
-  const free = () => { const t = q.value.trim(); add(role, parseFormula(t) && /\d|^[A-Z][a-z]?[A-Z]/.test(t) ? { formula: t } : { name: t }); close(); };
+  // La bibliothèque a le sel sans son eau : la ligne garde alors la formule tapée, et sa masse molaire.
+  const wet = useComputed(() => hydrate(q.value));
+  const named = (c: Card) => (wet.value ? tr('{name}, hydraté', { name: cardName(c) }) : cardName(c));
+  const pick = (c: Card) => { add(role, wet.value ? { name: named(c), formula: wet.value } : fromCard(c)); close(); };
+  const free = () => {
+    const t = q.value.trim();
+    const read = typedFormulas(library.value, t);
+    const formula = parseFormula(t) && /\d|^[A-Z][a-z]?[A-Z]/.test(t) ? wet.value ?? t : read.length === 1 && parseFormula(read[0].text) ? read[0].text : null;
+    add(role, formula ? { formula } : { name: t });
+    close();
+  };
   const drawn = mol.value.atoms.length > 0 && graphOf(mol.value).neighbors.length > 0;
   return (
     <div class="add">
@@ -103,11 +104,12 @@ function AddRow({ role, label }: { role: Role; label: string }) {
             else if (e.key === 'Enter' && q.value.trim()) { const c = list.value[at.value]; if (c) pick(c); else free(); }
           }}
         />
+        <Typed q={q.value} />
         {q.value.trim() && (
           <ul id={`choix-${role}`} role="listbox" aria-label={tr(label)}>
             {list.value.map((c, i) => (
               <li key={c.identity} id={`choix-${role}-${i}`} role="option" aria-selected={at.value === i} onPointerDown={(e) => { e.preventDefault(); pick(c); }}>
-                <strong>{cardName(c)}</strong><small><Chem text={cardFormula(c)} /></small>
+                <strong>{named(c)}</strong><small><Chem text={wet.value ?? cardFormula(c)} /></small>
               </li>
             ))}
             <li id={`choix-${role}-${list.value.length}`} role="option" aria-selected={at.value === list.value.length} onPointerDown={(e) => { e.preventDefault(); free(); }}>
